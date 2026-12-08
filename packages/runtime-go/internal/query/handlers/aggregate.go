@@ -1,0 +1,68 @@
+package handlers
+
+import (
+	"fmt"
+	"math/big"
+
+	"github.com/widal001/common-query/packages/runtime-go/internal/query/value"
+)
+
+func evaluateCount(argument any, context Context) (any, error) {
+	values, err := evaluateListArgument(argument, context, "$count")
+	if err != nil {
+		return nil, err
+	}
+	return float64(len(values)), nil
+}
+
+func evaluateSum(argument any, context Context) (any, error) {
+	values, err := evaluateListArgument(argument, context, "$sum")
+	if err != nil {
+		return nil, err
+	}
+	total := new(big.Rat)
+	for _, item := range values {
+		if value.IsBlank(item) {
+			continue
+		}
+		number, err := value.Decimal(item, context.Location)
+		if err != nil {
+			return nil, err
+		}
+		total.Add(total, number)
+	}
+	return value.AsNumber(total, context.Location)
+}
+
+func evaluateMultiply(argument any, context Context) (any, error) {
+	values, err := evaluateListArgument(argument, context, "$multiply")
+	if err != nil {
+		return nil, err
+	}
+	for _, item := range values {
+		if value.IsBlank(item) {
+			return value.Missing, nil
+		}
+	}
+	result := big.NewRat(1, 1)
+	for _, item := range values {
+		number, err := value.Decimal(item, context.Location)
+		if err != nil {
+			return nil, err
+		}
+		result.Mul(result, number)
+	}
+	return value.AsNumber(result, context.Location)
+}
+
+func evaluateListArgument(argument any, context Context, word string) ([]any, error) {
+	result, err := context.Evaluate(argument, context.Scope, context.Location+"."+word)
+	if err != nil {
+		return nil, err
+	}
+	values, ok := result.([]any)
+	if !ok {
+		return nil, fmt.Errorf("%s: %s expects a list", context.Location, word)
+	}
+	return values, nil
+}

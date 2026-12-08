@@ -1,0 +1,28 @@
+[build-system]
+requires = ["uv_build==0.13.13"]
+build-backend = "uv_build"
+
+[project]
+name = "common-query"
+version = "0.0.1"
+description = "Python runtime for CommonQuery"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+    "jsonschema==4.26.0",
+    "referencing==0.37.0",
+]
+
+[project.urls]
+Repository = "https://github.com/widal001/common-query"
+
+[tool.uv.build-backend]
+module-name = "common_query"
+
+[dependency-groups]
+dev = ["pytest==9.2.0", "ruff==0.17.6"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

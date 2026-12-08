@@ -1,0 +1,9 @@
+{
+  "missing": false,
+  "nullValue": true,
+  "emptyText": true,
+  "emptyList": true,
+  "zero": true,
+  "unavailable": true,
+  "emptyObject": true
+}

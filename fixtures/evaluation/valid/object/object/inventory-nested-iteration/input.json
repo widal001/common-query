@@ -1,0 +1,17 @@
+{
+  "warehouses": [
+    {
+      "name": "North",
+      "items": [
+        {
+          "sku": "A"
+        },
+        {}
+      ]
+    },
+    {
+      "name": "South",
+      "items": []
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Trim whitespace"
+  },
+  "requires": {
+    "transforms": {
+      "trim": {
+        "value": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "query": {
+    "$transform": {
+      "name": "trim",
+      "value": {
+        "$field": "$$CURRENT"
+      }
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Compare numeric order and thresholds"
+  },
+  "query": {
+    "lessThanHigherThreshold": {
+      "$compare": {
+        "value": {
+          "$field": "quantity"
+        },
+        "op": "<",
+        "to": 11
+      }
+    },
+    "lessThanEqualThreshold": {
+      "$compare": {
+        "value": {
+          "$field": "quantity"
+        },
+        "op": "<",
+        "to": 10
+      }
+    },
+    "atMostEqualThreshold": {
+      "$compare": {
+        "value": {
+          "$field": "quantity"
+        },
+        "op": "<=",
+        "to": 10
+      }
+    },
+    "atMostLowerThreshold": {
+      "$compare": {
+        "value": {
+          "$field": "quantity"
+        },
+        "op": "<=",
+        "to": 9
+      }
+    },
+    "greaterThanLowerThreshold": {
+      "$compare": {
+        "value": {
+          "$field": "quantity"
+        },
+        "op": ">",
+        "to": 9
+      }
+    },
+    "greaterThanEqualThreshold": {
+      "$compare": {
+        "value": {
+          "$field": "quantity"
+        },
+        "op": ">",
+        "to": 10
+      }
+    },
+    "atLeastEqualThreshold": {
+      "$compare": {
+        "value": {
+          "$field": "quantity"
+        },
+        "op": ">=",
+        "to": 10
+      }
+    },
+    "atLeastHigherThreshold": {
+      "$compare": {
+        "value": {
+          "$field": "quantity"
+        },
+        "op": ">=",
+        "to": 11
+      }
+    }
+  }
+}

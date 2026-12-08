@@ -1,0 +1,38 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Group rows by warehouse"
+  },
+  "requires": {
+    "transforms": {
+      "group-sum": {
+        "value": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "params": {
+          "key": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "query": {
+    "$transform": {
+      "name": "group-sum",
+      "value": {
+        "$field": "$$ROOT"
+      },
+      "params": {
+        "key": "warehouse",
+        "amount": "quantity"
+      }
+    }
+  }
+}

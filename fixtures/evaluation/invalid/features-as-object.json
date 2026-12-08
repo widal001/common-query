@@ -1,0 +1,11 @@
+{
+  "query": {
+    "commonQueryVersion": "0.1.0",
+    "query": null,
+    "requires": {
+      "features": {}
+    }
+  },
+  "input": null,
+  "error": "required features must be an array"
+}

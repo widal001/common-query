@@ -1,0 +1,16 @@
+{
+  "internalNotes": "draft",
+  "rows": [
+    {
+      "id": "A",
+      "internalNotes": "check"
+    },
+    {
+      "id": "B",
+      "detail": {
+        "internalNotes": "review",
+        "count": 2
+      }
+    }
+  ]
+}

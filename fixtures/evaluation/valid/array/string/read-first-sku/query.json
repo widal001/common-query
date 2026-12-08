@@ -1,0 +1,9 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Read first sku"
+  },
+  "query": {
+    "$field": "[0].item_code"
+  }
+}

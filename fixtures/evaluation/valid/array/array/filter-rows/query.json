@@ -1,0 +1,27 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Filter rows"
+  },
+  "requires": {
+    "features": [
+      "filter"
+    ]
+  },
+  "query": {
+    "$filter": {
+      "items": {
+        "$field": "$$ROOT"
+      },
+      "where": {
+        "$compare": {
+          "value": {
+            "$field": "quantity"
+          },
+          "op": "<",
+          "to": 10
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Convert text to upper and lower case"
+  },
+  "requires": {
+    "transforms": {
+      "lowercase": {
+        "value": {
+          "type": "string"
+        }
+      },
+      "uppercase": {
+        "value": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "query": {
+    "displayCode": {
+      "$transform": {
+        "name": "uppercase",
+        "value": {
+          "$field": "$$CURRENT"
+        }
+      }
+    },
+    "lookupKey": {
+      "$transform": {
+        "name": "lowercase",
+        "value": {
+          "$field": "$$CURRENT"
+        }
+      }
+    }
+  }
+}

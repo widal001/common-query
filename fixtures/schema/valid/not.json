@@ -1,0 +1,12 @@
+{
+  "sample": {
+    "$not": {
+      "$exists": {
+        "$field": "bin"
+      }
+    }
+  },
+  "literal": {
+    "$not": false
+  }
+}

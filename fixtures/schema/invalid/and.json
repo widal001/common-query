@@ -1,0 +1,7 @@
+{
+  "sample": {
+    "$and": {
+      "$unknown": true
+    }
+  }
+}

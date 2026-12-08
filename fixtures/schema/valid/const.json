@@ -1,0 +1,20 @@
+{
+  "sample": {
+    "$const": {
+      "$field": "literal"
+    }
+  },
+  "list": {
+    "$const": [
+      1,
+      false,
+      null
+    ]
+  },
+  "scalar": {
+    "$const": 42
+  },
+  "empty": {
+    "$const": null
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Inventory presence"
+  },
+  "query": {
+    "missing": {
+      "$exists": {
+        "$field": "missing"
+      }
+    },
+    "nullValue": {
+      "$exists": {
+        "$field": "nullValue"
+      }
+    },
+    "emptyText": {
+      "$exists": {
+        "$field": "emptyText"
+      }
+    },
+    "emptyList": {
+      "$exists": {
+        "$field": "emptyList"
+      }
+    },
+    "zero": {
+      "$exists": {
+        "$field": "zero"
+      }
+    },
+    "unavailable": {
+      "$exists": {
+        "$field": "unavailable"
+      }
+    },
+    "emptyObject": {
+      "$exists": {
+        "$field": "emptyObject"
+      }
+    }
+  }
+}

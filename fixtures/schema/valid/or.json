@@ -1,0 +1,21 @@
+{
+  "sample": {
+    "$or": [
+      false,
+      {
+        "$and": [
+          true,
+          false
+        ]
+      }
+    ]
+  },
+  "singleton": {
+    "$or": [
+      true
+    ]
+  },
+  "empty": {
+    "$or": []
+  }
+}

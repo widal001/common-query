@@ -1,0 +1,32 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Format a number as text"
+  },
+  "requires": {
+    "transforms": {
+      "format-decimal": {
+        "value": {
+          "type": "number"
+        },
+        "params": {
+          "places": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  },
+  "query": {
+    "$transform": {
+      "name": "format-decimal",
+      "value": {
+        "$field": "$$ROOT"
+      },
+      "params": {
+        "places": 2
+      }
+    }
+  }
+}

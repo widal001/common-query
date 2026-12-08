@@ -1,0 +1,8 @@
+{
+  "sample": {
+    "$transform": {
+      "name": "",
+      "value": "A"
+    }
+  }
+}

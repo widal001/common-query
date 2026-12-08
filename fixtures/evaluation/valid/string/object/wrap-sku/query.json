@@ -1,0 +1,11 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Wrap sku"
+  },
+  "query": {
+    "sku": {
+      "$field": "$$CURRENT"
+    }
+  }
+}

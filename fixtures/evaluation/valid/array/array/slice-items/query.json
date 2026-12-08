@@ -1,0 +1,9 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Take a range of array items"
+  },
+  "query": {
+    "$field": "$$ROOT[1:3]"
+  }
+}

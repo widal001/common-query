@@ -1,0 +1,19 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Calculate dependent invoice fields"
+  },
+  "requires": { "features": ["target-references"] },
+  "query": {
+    "balanceDue": {
+      "$subtract": {
+        "from": { "$field": "$$TARGET.total" },
+        "amounts": [{ "$field": "deposit" }]
+      }
+    },
+    "total": {
+      "$sum": [{ "$field": "$$TARGET.subtotal" }, { "$field": "tax" }]
+    },
+    "subtotal": { "$sum": [{ "$field": "materials" }, { "$field": "labor" }] }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Inventory branch selection"
+  },
+  "query": {
+    "selected": {
+      "$when": {
+        "condition": true,
+        "then": {
+          "$const": [
+            "A",
+            "B"
+          ]
+        },
+        "else": {
+          "$each": {
+            "items": {"$field": "invalidItems"}
+          }
+        }
+      }
+    },
+    "omitted": {
+      "$when": {
+        "condition": false,
+        "then": "A"
+      }
+    },
+    "blank": {
+      "$when": {
+        "condition": {
+          "$field": "missing"
+        },
+        "then": "A",
+        "else": "B"
+      }
+    },
+    "fallback": {
+      "$when": {
+        "condition": false,
+        "then": {
+          "$each": {
+            "items": {"$field": "invalidItems"}
+          }
+        },
+        "else": "B"
+      }
+    }
+  }
+}

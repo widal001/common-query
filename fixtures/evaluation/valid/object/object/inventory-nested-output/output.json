@@ -1,0 +1,13 @@
+{
+  "item": {
+    "code": "B456"
+  },
+  "summary": [
+    "B456",
+    12
+  ],
+  "metadata": {
+    "$field": "literal",
+    "origin": "warehouse"
+  }
+}

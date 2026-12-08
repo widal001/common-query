@@ -1,0 +1,41 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Rename a key and keep unknown fields"
+  },
+  "requires": {
+    "transforms": {
+      "rename-key": {
+        "value": {
+          "type": "object"
+        },
+        "params": {
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "onCollision": {
+            "enum": [
+              "error"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "query": {
+    "$transform": {
+      "name": "rename-key",
+      "value": {
+        "$field": "$$ROOT"
+      },
+      "params": {
+        "from": "item_code",
+        "to": "sku",
+        "onCollision": "error"
+      }
+    }
+  }
+}

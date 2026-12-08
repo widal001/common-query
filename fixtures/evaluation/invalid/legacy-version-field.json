@@ -1,0 +1,8 @@
+{
+  "query": {
+    "version": "0.1.0",
+    "query": null
+  },
+  "input": null,
+  "error": "unsupported commonquery version"
+}

@@ -1,0 +1,41 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Merge defaults and overrides"
+  },
+  "requires": {
+    "transforms": {
+      "merge-objects": {
+        "value": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "params": {
+          "precedence": {
+            "enum": [
+              "last"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "query": {
+    "$transform": {
+      "name": "merge-objects",
+      "value": [
+        {
+          "$field": "defaults"
+        },
+        {
+          "$field": "overrides"
+        }
+      ],
+      "params": {
+        "precedence": "last"
+      }
+    }
+  }
+}

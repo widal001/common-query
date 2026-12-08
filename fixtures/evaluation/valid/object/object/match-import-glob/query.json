@@ -1,0 +1,55 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Match paths with a glob"
+  },
+  "requires": {
+    "transforms": {
+      "glob-match": {
+        "value": {
+          "type": "string"
+        },
+        "params": {
+          "pattern": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "query": {
+    "topLevelCsv": {
+      "$transform": {
+        "name": "glob-match",
+        "value": {
+          "$field": "topLevelCsv"
+        },
+        "params": {
+          "pattern": "inbound/*.csv"
+        }
+      }
+    },
+    "nestedCsv": {
+      "$transform": {
+        "name": "glob-match",
+        "value": {
+          "$field": "nestedCsv"
+        },
+        "params": {
+          "pattern": "inbound/*.csv"
+        }
+      }
+    },
+    "topLevelJson": {
+      "$transform": {
+        "name": "glob-match",
+        "value": {
+          "$field": "topLevelJson"
+        },
+        "params": {
+          "pattern": "inbound/*.csv"
+        }
+      }
+    }
+  }
+}

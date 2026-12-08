@@ -1,0 +1,40 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Inventory nested iteration"
+  },
+  "query": {
+    "bins": {
+      "$each": {
+        "items": {
+          "$field": "warehouses"
+        },
+        "map": {
+          "name": {
+            "$field": "name"
+          },
+          "codes": {
+            "$each": {
+              "items": {
+                "$field": "items"
+              },
+              "map": {
+                "$when": {
+                  "condition": {
+                    "$exists": {
+                      "$field": "sku"
+                    }
+                  },
+                  "then": {
+                    "$field": "sku"
+                  },
+                  "else": "unassigned"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

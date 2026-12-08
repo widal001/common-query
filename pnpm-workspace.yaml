@@ -1,0 +1,13 @@
+packages:
+  - packages/typespec
+  - packages/runtime-ts
+  - website
+
+catalog:
+  "@types/node": 26.6.11
+  typescript: 7.0.2
+
+allowBuilds:
+  esbuild: true
+  sharp: true
+  workerd: true

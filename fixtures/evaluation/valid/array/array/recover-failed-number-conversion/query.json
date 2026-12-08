@@ -1,0 +1,30 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Recover from an invalid numeric value"
+  },
+  "requires": {
+    "transforms": {
+      "parse-number-or-diagnostic": {
+        "value": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "query": {
+    "$each": {
+      "items": {
+        "$field": "$$ROOT"
+      },
+      "map": {
+        "$transform": {
+          "name": "parse-number-or-diagnostic",
+          "value": {
+            "$field": "$$CURRENT"
+          }
+        }
+      }
+    }
+  }
+}

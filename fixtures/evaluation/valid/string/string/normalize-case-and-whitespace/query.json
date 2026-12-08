@@ -1,0 +1,33 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Trim and normalize case"
+  },
+  "requires": {
+    "transforms": {
+      "lowercase": {
+        "value": {
+          "type": "string"
+        }
+      },
+      "trim": {
+        "value": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "query": {
+    "$transform": {
+      "name": "lowercase",
+      "value": {
+        "$transform": {
+          "name": "trim",
+          "value": {
+            "$field": "$$CURRENT"
+          }
+        }
+      }
+    }
+  }
+}

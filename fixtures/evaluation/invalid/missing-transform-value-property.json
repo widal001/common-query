@@ -1,0 +1,50 @@
+{
+  "query": {
+    "commonQueryVersion": "0.1.0",
+    "requires": {
+      "transforms": {
+        "format-row": {
+          "value": {
+            "type": "object",
+            "required": [
+              "row"
+            ],
+            "properties": {
+              "row": {
+                "$ref": "#/$defs/row"
+              }
+            },
+            "$defs": {
+              "row": {
+                "type": "object",
+                "required": [
+                  "sku"
+                ],
+                "properties": {
+                  "sku": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "query": {
+      "$transform": {
+        "name": "format-row",
+        "value": {
+          "$field": "$$ROOT"
+        }
+      }
+    }
+  },
+  "input": {
+    "row": {}
+  },
+  "error": "value does not match its schema",
+  "register": [
+    "format-row"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "sample": {
+    "$position": {}
+  },
+  "number": {
+    "$position": {
+      "start": 0,
+      "step": 2,
+      "format": "number"
+    }
+  },
+  "letter": {
+    "$position": {
+      "format": "letter"
+    }
+  },
+  "roman": {
+    "$position": {
+      "format": "roman"
+    }
+  }
+}

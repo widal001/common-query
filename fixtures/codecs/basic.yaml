@@ -1,0 +1,4 @@
+title: Inventory
+fields:
+  - sku
+  - quantity

@@ -1,0 +1,9 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Read display name"
+  },
+  "query": {
+    "$field": "item.name"
+  }
+}

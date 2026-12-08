@@ -1,0 +1,27 @@
+{
+  "sample": {
+    "$sum": [
+      {
+        "$field": "quantity"
+      },
+      "1.25"
+    ]
+  },
+  "fieldList": {
+    "$sum": {
+      "$field": "quantities"
+    }
+  },
+  "each": {
+    "$sum": {
+      "$each": {
+        "items": {
+          "$field": "items"
+        },
+        "map": {
+          "$field": "quantity"
+        }
+      }
+    }
+  }
+}

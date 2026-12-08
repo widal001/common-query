@@ -1,0 +1,61 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Missing and blank values"
+  },
+  "query": {
+    "missing": {
+      "$field": "missing"
+    },
+    "null": {
+      "$field": "null"
+    },
+    "emptyText": {
+      "$field": "emptyText"
+    },
+    "emptyList": {
+      "$field": "emptyList"
+    },
+    "nested": {
+      "missing": {
+        "$field": "missing"
+      }
+    },
+    "list": [
+      {
+        "$field": "missing"
+      },
+      {
+        "$field": "emptyText"
+      }
+    ],
+    "mapped": {
+      "$each": {
+        "items": {
+          "$field": "items"
+        },
+        "map": {
+          "$field": "value"
+        }
+      }
+    },
+    "exists": {
+      "$exists": {
+        "$field": "emptyText"
+      }
+    },
+    "noAlternative": {
+      "$when": {
+        "condition": false,
+        "then": true
+      }
+    },
+    "nullAlternative": {
+      "$when": {
+        "condition": false,
+        "then": true,
+        "else": null
+      }
+    }
+  }
+}

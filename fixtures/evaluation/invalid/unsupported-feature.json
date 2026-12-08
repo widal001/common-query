@@ -1,0 +1,13 @@
+{
+  "query": {
+    "commonQueryVersion": "0.1.0",
+    "query": null,
+    "requires": {
+      "features": [
+        "definitions"
+      ]
+    }
+  },
+  "input": null,
+  "error": "unsupported required feature"
+}

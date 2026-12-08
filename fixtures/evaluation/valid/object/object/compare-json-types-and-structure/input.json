@@ -1,0 +1,12 @@
+{
+  "numericId": 1,
+  "textId": "1",
+  "before": {
+    "sku": "A123",
+    "onHand": 4
+  },
+  "after": {
+    "onHand": 4,
+    "sku": "A123"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Sort rows descending and preserve ties"
+  },
+  "requires": {
+    "features": [
+      "sort"
+    ]
+  },
+  "query": {
+    "$sort": {
+      "items": {
+        "$field": "$$ROOT"
+      },
+      "by": {
+        "$field": "quantity"
+      },
+      "order": "desc"
+    }
+  }
+}

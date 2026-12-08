@@ -1,0 +1,18 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Project single field objects"
+  },
+  "query": {
+    "$each": {
+      "items": {
+        "$field": "$$ROOT"
+      },
+      "map": {
+        "item_code": {
+          "$field": "item_code"
+        }
+      }
+    }
+  }
+}

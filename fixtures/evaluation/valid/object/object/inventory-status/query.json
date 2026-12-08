@@ -1,0 +1,29 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Inventory status"
+  },
+  "query": {
+    "status": {
+      "$when": {
+        "condition": {
+          "$field": "available"
+        },
+        "then": "in stock",
+        "else": "out of stock"
+      }
+    },
+    "quantity": {
+      "$field": "quantity"
+    },
+    "available": {
+      "$field": "available"
+    },
+    "substitutes": {
+      "$field": "substitutes"
+    },
+    "nextShipment": {
+      "$field": "nextShipment"
+    }
+  }
+}

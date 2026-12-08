@@ -1,0 +1,15 @@
+{
+  "bins": [
+    {
+      "name": "North",
+      "codes": [
+        "A",
+        "unassigned"
+      ]
+    },
+    {
+      "name": "South",
+      "codes": []
+    }
+  ]
+}

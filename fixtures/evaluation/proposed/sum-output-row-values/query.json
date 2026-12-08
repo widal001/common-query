@@ -1,0 +1,42 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Return calculated rows and sum their values"
+  },
+  "requires": {
+    "features": ["target-references"]
+  },
+  "query": {
+    "total": {
+      "$sum": {
+        "$each": {
+          "items": {
+            "$field": "$$TARGET.lines"
+          },
+          "map": {
+            "$field": "lineTotal"
+          }
+        }
+      }
+    },
+    "lines": {
+      "$each": {
+        "items": {
+          "$field": "lines"
+        },
+        "map": {
+          "lineTotal": {
+            "$multiply": [
+              {
+                "$field": "quantity"
+              },
+              {
+                "$field": "unitPrice"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

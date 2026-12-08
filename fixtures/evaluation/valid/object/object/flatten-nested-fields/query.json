@@ -1,0 +1,14 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Flatten nested fields"
+  },
+  "query": {
+    "warehouseCode": {
+      "$field": "warehouse.code"
+    },
+    "state": {
+      "$field": "warehouse.address.state"
+    }
+  }
+}

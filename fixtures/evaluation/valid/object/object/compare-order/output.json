@@ -1,0 +1,10 @@
+{
+  "lessThanHigherThreshold": true,
+  "lessThanEqualThreshold": false,
+  "atMostEqualThreshold": true,
+  "atMostLowerThreshold": false,
+  "greaterThanLowerThreshold": true,
+  "greaterThanEqualThreshold": false,
+  "atLeastEqualThreshold": true,
+  "atLeastHigherThreshold": false
+}

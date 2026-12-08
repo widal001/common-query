@@ -1,0 +1,37 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Zip arrays by position"
+  },
+  "requires": {
+    "transforms": {
+      "zip": {
+        "value": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": true
+          }
+        },
+        "params": {
+          "unequalLength": {
+            "enum": [
+              "null-pad"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "query": {
+    "$transform": {
+      "name": "zip",
+      "value": {
+        "$field": "$$ROOT"
+      },
+      "params": {
+        "unequalLength": "null-pad"
+      }
+    }
+  }
+}

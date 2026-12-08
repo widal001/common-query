@@ -1,0 +1,10 @@
+{
+  "id": "S1",
+  "shipment": {
+    "status": "pending",
+    "carrier": "Ground"
+  },
+  "metadata": {
+    "batch": 1
+  }
+}

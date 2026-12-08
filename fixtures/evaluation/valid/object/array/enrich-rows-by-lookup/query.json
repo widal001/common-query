@@ -1,0 +1,50 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Enrich rows from a lookup"
+  },
+  "requires": {
+    "transforms": {
+      "enrich-by-lookup": {
+        "value": {
+          "type": "object",
+          "properties": {
+            "products": {
+              "type": "object"
+            },
+            "lines": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            }
+          },
+          "required": [
+            "products",
+            "lines"
+          ]
+        },
+        "params": {
+          "key": {
+            "type": "string"
+          },
+          "into": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "query": {
+    "$transform": {
+      "name": "enrich-by-lookup",
+      "value": {
+        "$field": "$$ROOT"
+      },
+      "params": {
+        "key": "sku",
+        "into": "productName"
+      }
+    }
+  }
+}

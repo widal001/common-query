@@ -1,0 +1,44 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Index rows by a field"
+  },
+  "requires": {
+    "transforms": {
+      "index-by": {
+        "value": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "params": {
+          "key": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "onDuplicate": {
+            "enum": [
+              "error"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "query": {
+    "$transform": {
+      "name": "index-by",
+      "value": {
+        "$field": "$$ROOT"
+      },
+      "params": {
+        "key": "sku",
+        "value": "quantity",
+        "onDuplicate": "error"
+      }
+    }
+  }
+}

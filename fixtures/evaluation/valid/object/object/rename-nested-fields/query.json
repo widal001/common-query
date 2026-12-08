@@ -1,0 +1,16 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Rename nested fields"
+  },
+  "query": {
+    "shipping": {
+      "zip": {
+        "$field": "shipping.postal_code"
+      },
+      "city": {
+        "$field": "shipping.city"
+      }
+    }
+  }
+}

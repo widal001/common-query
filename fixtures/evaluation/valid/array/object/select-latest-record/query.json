@@ -1,0 +1,34 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Select a whole record by its maximum field"
+  },
+  "requires": {
+    "features": [
+      "sort"
+    ],
+    "transforms": {
+      "last": {
+        "value": {
+          "type": "array",
+          "items": true
+        }
+      }
+    }
+  },
+  "query": {
+    "$transform": {
+      "name": "last",
+      "value": {
+        "$sort": {
+          "items": {
+            "$field": "$$ROOT"
+          },
+          "by": {
+            "$field": "shippedAt"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Check whether a string contains text"
+  },
+  "requires": {
+    "transforms": {
+      "contains-text": {
+        "value": {
+          "type": "string"
+        },
+        "params": {
+          "text": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "query": {
+    "$transform": {
+      "name": "contains-text",
+      "value": {
+        "$field": "$$CURRENT"
+      },
+      "params": {
+        "text": "A123"
+      }
+    }
+  }
+}

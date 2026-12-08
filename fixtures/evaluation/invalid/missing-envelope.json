@@ -1,0 +1,7 @@
+{
+  "query": {
+    "$field": "$$ROOT"
+  },
+  "input": null,
+  "error": "expected a query object"
+}

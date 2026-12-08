@@ -1,0 +1,20 @@
+{
+  "query": {
+    "commonQueryVersion": "0.1.0",
+    "query": null,
+    "requires": {
+      "transforms": {
+        "trim": {
+          "value": {
+            "type": 18
+          }
+        }
+      }
+    }
+  },
+  "input": "sku",
+  "error": "invalid schema for transform",
+  "register": [
+    "trim"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "region": "east",
+  "allowedRegions": [
+    "east",
+    "west"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "common-query-workspace",
+  "private": true,
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "docs:dev": "pnpm --filter @common-query/website dev",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write \"packages/{typespec,runtime-ts}/{src,test}/**/*.ts\" \"website/src/**/*.ts\" website/astro.config.mjs eslint.config.mjs",
+    "format:check": "prettier --check \"packages/{typespec,runtime-ts}/{src,test}/**/*.ts\" \"website/src/**/*.ts\" website/astro.config.mjs eslint.config.mjs"
+  },
+  "type": "module",
+  "imports": {
+    "#fixture-transforms": "./fixtures/evaluation/transforms.tsp"
+  },
+  "devDependencies": {
+    "@common-query/typespec": "workspace:*",
+    "@eslint/js": "10.0.1",
+    "@types/node": "catalog:",
+    "eslint": "10.16.0",
+    "prettier": "3.10.2",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "5.1.2"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "query": {
+    "commonQueryVersion": "0.1.0",
+    "query": {
+      "$transform": {
+        "name": "pad",
+        "value": {
+          "$field": "$$ROOT"
+        },
+        "params": {
+          "unknown": 8
+        }
+      }
+    },
+    "requires": {
+      "transforms": {
+        "pad": {
+          "value": {
+            "type": "string"
+          },
+          "params": {
+            "width": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "input": "sku",
+  "error": "parameters do not match their declaration",
+  "register": [
+    "pad"
+  ]
+}

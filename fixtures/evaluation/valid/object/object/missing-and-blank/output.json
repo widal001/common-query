@@ -1,0 +1,16 @@
+{
+  "null": null,
+  "emptyText": "",
+  "emptyList": [],
+  "nested": {},
+  "list": [
+    null,
+    ""
+  ],
+  "mapped": [
+    null,
+    ""
+  ],
+  "exists": true,
+  "nullAlternative": null
+}

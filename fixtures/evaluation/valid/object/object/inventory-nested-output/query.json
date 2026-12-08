@@ -1,0 +1,30 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Inventory nested output"
+  },
+  "query": {
+    "item": {
+      "code": {
+        "$field": "product.sku"
+      },
+      "bin": {
+        "$field": "product.bin"
+      }
+    },
+    "summary": [
+      {
+        "$field": "product.sku"
+      },
+      {
+        "$field": "product.quantity"
+      }
+    ],
+    "metadata": {
+      "$const": {
+        "$field": "literal",
+        "origin": "warehouse"
+      }
+    }
+  }
+}

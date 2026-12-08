@@ -1,0 +1,21 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Double numbers"
+  },
+  "query": {
+    "$each": {
+      "items": {
+        "$field": "$$ROOT"
+      },
+      "map": {
+        "$multiply": [
+          {
+            "$field": "$$CURRENT"
+          },
+          2
+        ]
+      }
+    }
+  }
+}

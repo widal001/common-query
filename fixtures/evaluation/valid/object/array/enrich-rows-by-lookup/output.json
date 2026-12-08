@@ -1,0 +1,11 @@
+[
+  {
+    "sku": "A123",
+    "quantity": 2,
+    "productName": "Adapter"
+  },
+  {
+    "sku": "B456",
+    "quantity": 1
+  }
+]

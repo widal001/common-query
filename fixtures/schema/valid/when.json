@@ -1,0 +1,21 @@
+{
+  "sample": {
+    "$when": {
+      "condition": {
+        "$exists": {
+          "$field": "bin"
+        }
+      },
+      "then": {
+        "$field": "bin"
+      },
+      "else": "unassigned"
+    }
+  },
+  "withoutAlternative": {
+    "$when": {
+      "condition": true,
+      "then": 1
+    }
+  }
+}

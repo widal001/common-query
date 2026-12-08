@@ -1,0 +1,25 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Inventory variant scope"
+  },
+  "query": {
+    "labels": {
+      "$each": {
+        "items": {
+          "$field": "variants"
+        },
+        "map": {
+          "$field": "label"
+        }
+      }
+    },
+    "originalVariants": {
+      "$each": {
+        "items": {
+          "$field": "variants"
+        }
+      }
+    }
+  }
+}

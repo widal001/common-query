@@ -1,0 +1,7 @@
+{
+  "sample": {
+    "$position": {
+      "format": "binary"
+    }
+  }
+}

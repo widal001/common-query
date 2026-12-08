@@ -1,0 +1,14 @@
+[
+  {
+    "sku": "B456",
+    "quantity": 9
+  },
+  {
+    "sku": "C789",
+    "quantity": 9
+  },
+  {
+    "sku": "A123",
+    "quantity": 4
+  }
+]

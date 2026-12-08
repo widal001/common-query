@@ -1,0 +1,34 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Flatten order lines"
+  },
+  "requires": {
+    "transforms": {
+      "flatten-one": {
+        "value": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": true
+          }
+        }
+      }
+    }
+  },
+  "query": {
+    "$transform": {
+      "name": "flatten-one",
+      "value": {
+        "$each": {
+          "items": {
+            "$field": "$$ROOT"
+          },
+          "map": {
+            "$field": "lines"
+          }
+        }
+      }
+    }
+  }
+}

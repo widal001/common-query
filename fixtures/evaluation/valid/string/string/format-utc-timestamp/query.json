@@ -1,0 +1,37 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Reformat a UTC timestamp"
+  },
+  "requires": {
+    "transforms": {
+      "format-utc-timestamp": {
+        "value": {
+          "type": "string"
+        },
+        "params": {
+          "pattern": {
+            "type": "string"
+          },
+          "locale": {
+            "enum": [
+              "en"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "query": {
+    "$transform": {
+      "name": "format-utc-timestamp",
+      "value": {
+        "$field": "$$ROOT"
+      },
+      "params": {
+        "pattern": "MMM dd, yyyy HH:mm 'UTC'",
+        "locale": "en"
+      }
+    }
+  }
+}

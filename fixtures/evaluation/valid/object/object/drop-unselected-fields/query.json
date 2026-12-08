@@ -1,0 +1,14 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Drop unselected fields"
+  },
+  "query": {
+    "sku": {
+      "$field": "sku"
+    },
+    "name": {
+      "$field": "name"
+    }
+  }
+}

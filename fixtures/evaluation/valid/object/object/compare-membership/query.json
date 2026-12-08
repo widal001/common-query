@@ -1,0 +1,46 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Check membership in either direction"
+  },
+  "query": {
+    "regionAllowed": {
+      "$compare": {
+        "value": {
+          "$field": "region"
+        },
+        "op": "in",
+        "to": {
+          "$field": "allowedRegions"
+        }
+      }
+    },
+    "centralAllowed": {
+      "$compare": {
+        "value": "central",
+        "op": "in",
+        "to": {
+          "$field": "allowedRegions"
+        }
+      }
+    },
+    "listContainsEast": {
+      "$compare": {
+        "value": {
+          "$field": "allowedRegions"
+        },
+        "op": "contains",
+        "to": "east"
+      }
+    },
+    "listContainsCentral": {
+      "$compare": {
+        "value": {
+          "$field": "allowedRegions"
+        },
+        "op": "contains",
+        "to": "central"
+      }
+    }
+  }
+}

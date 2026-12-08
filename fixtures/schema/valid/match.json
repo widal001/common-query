@@ -1,0 +1,23 @@
+{
+  "sample": {
+    "$match": {
+      "value": {
+        "$field": "status"
+      },
+      "case": {
+        "active": {
+          "$field": "sku"
+        }
+      },
+      "default": "unassigned"
+    }
+  },
+  "withoutDefault": {
+    "$match": {
+      "value": "active",
+      "case": {
+        "active": true
+      }
+    }
+  }
+}

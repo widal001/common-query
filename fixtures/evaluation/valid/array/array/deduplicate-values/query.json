@@ -1,0 +1,24 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Deduplicate values"
+  },
+  "requires": {
+    "transforms": {
+      "unique-stable": {
+        "value": {
+          "type": "array",
+          "items": true
+        }
+      }
+    }
+  },
+  "query": {
+    "$transform": {
+      "name": "unique-stable",
+      "value": {
+        "$field": "$$ROOT"
+      }
+    }
+  }
+}

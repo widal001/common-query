@@ -1,0 +1,23 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Read the current row and the root"
+  },
+  "query": {
+    "$each": {
+      "items": {
+        "$field": "lines"
+      },
+      "map": {
+        "$multiply": [
+          {
+            "$field": "$$CURRENT.amount"
+          },
+          {
+            "$field": "$$ROOT.rate"
+          }
+        ]
+      }
+    }
+  }
+}

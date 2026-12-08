@@ -1,0 +1,31 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Split a string into values"
+  },
+  "requires": {
+    "transforms": {
+      "split-literal": {
+        "value": {
+          "type": "string"
+        },
+        "params": {
+          "separator": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "query": {
+    "$transform": {
+      "name": "split-literal",
+      "value": {
+        "$field": "$$CURRENT"
+      },
+      "params": {
+        "separator": "|"
+      }
+    }
+  }
+}

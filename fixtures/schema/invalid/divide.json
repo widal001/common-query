@@ -1,0 +1,7 @@
+{
+  "sample": {
+    "$divide": {
+      "dividend": 6
+    }
+  }
+}

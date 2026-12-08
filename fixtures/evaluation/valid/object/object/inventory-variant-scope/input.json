@@ -1,0 +1,14 @@
+{
+  "label": "Outer label",
+  "variants": [
+    {
+      "label": "Small"
+    },
+    {
+      "sku": "M"
+    },
+    {
+      "label": "Large"
+    }
+  ]
+}

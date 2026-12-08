@@ -1,0 +1,10 @@
+{
+  "defaults": {
+    "region": "east",
+    "retries": 3
+  },
+  "overrides": {
+    "region": null,
+    "timeout": 10
+  }
+}

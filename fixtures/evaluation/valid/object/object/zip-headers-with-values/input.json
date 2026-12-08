@@ -1,0 +1,10 @@
+{
+  "headers": [
+    "sku",
+    "quantity"
+  ],
+  "values": [
+    "A123",
+    4
+  ]
+}

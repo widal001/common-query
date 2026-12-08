@@ -1,0 +1,23 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Convert text to a Boolean"
+  },
+  "requires": {
+    "transforms": {
+      "parse-boolean": {
+        "value": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "query": {
+    "$transform": {
+      "name": "parse-boolean",
+      "value": {
+        "$field": "$$ROOT"
+      }
+    }
+  }
+}

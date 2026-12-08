@@ -1,0 +1,12 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "query": {
+    "$each": {
+      "items": {"$field": "activities"},
+      "map": {
+        "activityLetter": {"$position": {"format": "letter"}},
+        "description": {"$field": "description"}
+      }
+    }
+  }
+}

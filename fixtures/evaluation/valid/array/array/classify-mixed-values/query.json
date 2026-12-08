@@ -1,0 +1,49 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Classify mixed values"
+  },
+  "query": {
+    "$each": {
+      "items": {
+        "$field": "$$ROOT"
+      },
+      "map": {
+        "$and": [
+          {
+            "$exists": {
+              "$field": "$$CURRENT"
+            }
+          },
+          {
+            "$compare": {
+              "value": {
+                "$field": "$$CURRENT"
+              },
+              "op": "!=",
+              "to": null
+            }
+          },
+          {
+            "$compare": {
+              "value": {
+                "$field": "$$CURRENT"
+              },
+              "op": "!=",
+              "to": ""
+            }
+          },
+          {
+            "$compare": {
+              "value": {
+                "$field": "$$CURRENT"
+              },
+              "op": "!=",
+              "to": []
+            }
+          }
+        ]
+      }
+    }
+  }
+}

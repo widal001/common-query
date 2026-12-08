@@ -1,0 +1,31 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Format display label"
+  },
+  "requires": {
+    "transforms": {
+      "format-template": {
+        "value": {
+          "type": "object"
+        },
+        "params": {
+          "template": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "query": {
+    "$transform": {
+      "name": "format-template",
+      "value": {
+        "$field": "$$ROOT"
+      },
+      "params": {
+        "template": "{sku} — {name}"
+      }
+    }
+  }
+}

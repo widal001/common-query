@@ -1,0 +1,46 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Replace a field and keep the rest"
+  },
+  "requires": {
+    "transforms": {
+      "set-path": {
+        "value": {
+          "type": "object"
+        },
+        "params": {
+          "path": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            }
+          },
+          "replacement": true
+        }
+      }
+    }
+  },
+  "query": {
+    "$transform": {
+      "name": "set-path",
+      "value": {
+        "$field": "$$ROOT"
+      },
+      "params": {
+        "path": [
+          "shipment",
+          "status"
+        ],
+        "replacement": "ready"
+      }
+    }
+  }
+}

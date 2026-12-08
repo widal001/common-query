@@ -1,0 +1,44 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Validate text with a regular expression"
+  },
+  "requires": {
+    "transforms": {
+      "regex-match": {
+        "value": {
+          "type": "string"
+        },
+        "params": {
+          "pattern": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "query": {
+    "sku": {
+      "$transform": {
+        "name": "regex-match",
+        "value": {
+          "$field": "sku"
+        },
+        "params": {
+          "pattern": "^SKU-[A-Z][0-9]{3}$"
+        }
+      }
+    },
+    "embedded": {
+      "$transform": {
+        "name": "regex-match",
+        "value": {
+          "$field": "embedded"
+        },
+        "params": {
+          "pattern": "^SKU-[A-Z][0-9]{3}$"
+        }
+      }
+    }
+  }
+}

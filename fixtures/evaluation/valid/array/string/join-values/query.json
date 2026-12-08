@@ -1,0 +1,34 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Join values into a string"
+  },
+  "requires": {
+    "transforms": {
+      "join": {
+        "value": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "params": {
+          "separator": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "query": {
+    "$transform": {
+      "name": "join",
+      "value": {
+        "$field": "$$ROOT"
+      },
+      "params": {
+        "separator": ", "
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Round a number"
+  },
+  "query": {
+    "$round": {
+      "value": {
+        "$field": "$$ROOT"
+      },
+      "places": 1
+    }
+  }
+}

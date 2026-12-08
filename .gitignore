@@ -1,0 +1,13 @@
+node_modules/
+.pnpm-store/
+.astro/
+.wrangler/
+dist/
+tsp-output/
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.env.*
+.dev.vars*

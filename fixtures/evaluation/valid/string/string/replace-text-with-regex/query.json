@@ -1,0 +1,39 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Replace text matched by a regular expression"
+  },
+  "requires": {
+    "transforms": {
+      "regex-replace": {
+        "value": {
+          "type": "string"
+        },
+        "params": {
+          "pattern": {
+            "type": "string"
+          },
+          "replacement": {
+            "type": "string"
+          },
+          "all": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  },
+  "query": {
+    "$transform": {
+      "name": "regex-replace",
+      "value": {
+        "$field": "$$CURRENT"
+      },
+      "params": {
+        "pattern": " +",
+        "replacement": "-",
+        "all": true
+      }
+    }
+  }
+}

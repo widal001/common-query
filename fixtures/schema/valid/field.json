@@ -1,0 +1,20 @@
+{
+  "sample": {
+    "$field": "sku"
+  },
+  "nested": {
+    "$field": "inventory.sku"
+  },
+  "item": {
+    "$field": "items[-1].sku"
+  },
+  "slice": {
+    "$field": "items[1:3]"
+  },
+  "outputField": {
+    "$field": "$$TARGET.total"
+  },
+  "quoted": {
+    "$field": "[\"$$TARGET\"]"
+  }
+}

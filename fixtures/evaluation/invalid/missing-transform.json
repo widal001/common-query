@@ -1,0 +1,30 @@
+{
+  "query": {
+    "commonQueryVersion": "0.1.0",
+    "query": {
+      "$when": {
+        "condition": false,
+        "then": {
+          "$transform": {
+            "name": "trim",
+            "value": {
+              "$field": "$$ROOT"
+            }
+          }
+        },
+        "else": "skipped"
+      }
+    },
+    "requires": {
+      "transforms": {
+        "trim": {
+          "value": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "input": null,
+  "error": "missing required transform"
+}

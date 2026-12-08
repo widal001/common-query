@@ -1,0 +1,31 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Format an epoch timestamp as a UTC date"
+  },
+  "requires": {
+    "transforms": {
+      "format-utc-date": {
+        "value": {
+          "type": "integer"
+        },
+        "params": {
+          "pattern": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "query": {
+    "$transform": {
+      "name": "format-utc-date",
+      "value": {
+        "$field": "$$ROOT"
+      },
+      "params": {
+        "pattern": "yyyy-MM-dd"
+      }
+    }
+  }
+}

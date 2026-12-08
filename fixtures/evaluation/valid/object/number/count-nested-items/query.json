@@ -1,0 +1,11 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Count items in a nested array"
+  },
+  "query": {
+    "$count": {
+      "$field": "lines"
+    }
+  }
+}

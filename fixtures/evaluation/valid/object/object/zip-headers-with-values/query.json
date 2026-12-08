@@ -1,0 +1,50 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Zip headers and values into an object"
+  },
+  "requires": {
+    "transforms": {
+      "zip-to-object": {
+        "value": {
+          "type": "object",
+          "properties": {
+            "headers": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "values": {
+              "type": "array",
+              "items": true
+            }
+          },
+          "required": [
+            "headers",
+            "values"
+          ]
+        },
+        "params": {
+          "unequalLength": {
+            "enum": [
+              "error",
+              "null-pad"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "query": {
+    "$transform": {
+      "name": "zip-to-object",
+      "value": {
+        "$field": "$$ROOT"
+      },
+      "params": {
+        "unequalLength": "error"
+      }
+    }
+  }
+}

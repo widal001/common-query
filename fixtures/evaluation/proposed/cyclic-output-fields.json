@@ -1,0 +1,12 @@
+{
+  "query": {
+    "commonQueryVersion": "0.1.0",
+    "requires": { "features": ["target-references"] },
+    "query": {
+      "total": { "$field": "$$TARGET.subtotal" },
+      "subtotal": { "$field": "$$TARGET.total" }
+    }
+  },
+  "input": {},
+  "error": "cycle"
+}

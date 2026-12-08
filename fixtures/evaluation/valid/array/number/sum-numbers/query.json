@@ -1,0 +1,11 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Sum numbers"
+  },
+  "query": {
+    "$sum": {
+      "$field": "$$ROOT"
+    }
+  }
+}

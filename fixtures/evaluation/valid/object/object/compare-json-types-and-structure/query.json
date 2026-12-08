@@ -1,0 +1,30 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Compare JSON types and structures"
+  },
+  "query": {
+    "sameId": {
+      "$compare": {
+        "value": {
+          "$field": "numericId"
+        },
+        "op": "=",
+        "to": {
+          "$field": "textId"
+        }
+      }
+    },
+    "sameRecord": {
+      "$compare": {
+        "value": {
+          "$field": "before"
+        },
+        "op": "=",
+        "to": {
+          "$field": "after"
+        }
+      }
+    }
+  }
+}

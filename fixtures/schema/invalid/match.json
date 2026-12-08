@@ -1,0 +1,10 @@
+{
+  "sample": {
+    "$match": {
+      "value": "active",
+      "case": [
+        "A"
+      ]
+    }
+  }
+}

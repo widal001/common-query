@@ -1,0 +1,11 @@
+{
+  "sample": {
+    "$filter": {
+      "items": [
+        1,
+        2
+      ],
+      "where": true
+    }
+  }
+}

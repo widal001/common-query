@@ -1,0 +1,15 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Check reorder threshold"
+  },
+  "query": {
+    "$compare": {
+      "value": {
+        "$field": "quantity"
+      },
+      "op": "<",
+      "to": 10
+    }
+  }
+}

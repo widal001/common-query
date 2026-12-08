@@ -1,0 +1,25 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Calculate a value per row and sum the results"
+  },
+  "query": {
+    "$sum": {
+      "$each": {
+        "items": {
+          "$field": "lines"
+        },
+        "map": {
+          "$multiply": [
+            {
+              "$field": "quantity"
+            },
+            {
+              "$field": "unitPrice"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

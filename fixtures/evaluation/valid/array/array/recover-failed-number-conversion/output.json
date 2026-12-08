@@ -1,0 +1,11 @@
+[
+  {
+    "quantity": 42
+  },
+  {
+    "invalid": "unknown"
+  },
+  {
+    "quantity": 0
+  }
+]

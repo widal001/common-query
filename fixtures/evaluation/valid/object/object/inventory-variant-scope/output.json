@@ -1,0 +1,18 @@
+{
+  "labels": [
+    "Small",
+    null,
+    "Large"
+  ],
+  "originalVariants": [
+    {
+      "label": "Small"
+    },
+    {
+      "sku": "M"
+    },
+    {
+      "label": "Large"
+    }
+  ]
+}

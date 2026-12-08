@@ -1,0 +1,78 @@
+{
+  "sample": {
+    "$compare": {
+      "value": {
+        "$field": "available"
+      },
+      "op": "=",
+      "to": true
+    }
+  },
+  "comparison1": {
+    "$compare": {
+      "value": {
+        "$field": "quantity"
+      },
+      "op": "!=",
+      "to": 1
+    }
+  },
+  "comparison2": {
+    "$compare": {
+      "value": {
+        "$field": "quantity"
+      },
+      "op": "<",
+      "to": 1
+    }
+  },
+  "comparison3": {
+    "$compare": {
+      "value": {
+        "$field": "quantity"
+      },
+      "op": "<=",
+      "to": 1
+    }
+  },
+  "comparison4": {
+    "$compare": {
+      "value": {
+        "$field": "quantity"
+      },
+      "op": ">",
+      "to": 1
+    }
+  },
+  "comparison5": {
+    "$compare": {
+      "value": {
+        "$field": "quantity"
+      },
+      "op": ">=",
+      "to": 1
+    }
+  },
+  "comparison6": {
+    "$compare": {
+      "value": {
+        "$field": "quantity"
+      },
+      "op": "in",
+      "to": [
+        1,
+        2
+      ]
+    }
+  },
+  "comparison7": {
+    "$compare": {
+      "value": [
+        1,
+        2
+      ],
+      "op": "contains",
+      "to": 1
+    }
+  }
+}

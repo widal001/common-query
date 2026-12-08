@@ -1,0 +1,14 @@
+[
+  {
+    "warehouse": "east",
+    "quantity": 4
+  },
+  {
+    "warehouse": "west",
+    "quantity": 8
+  },
+  {
+    "warehouse": "east",
+    "quantity": 3
+  }
+]

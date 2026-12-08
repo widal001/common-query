@@ -1,0 +1,35 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Turn object entries into rows"
+  },
+  "requires": {
+    "transforms": {
+      "object-entries": {
+        "value": {
+          "type": "object"
+        },
+        "params": {
+          "keyField": {
+            "type": "string"
+          },
+          "valueField": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "query": {
+    "$transform": {
+      "name": "object-entries",
+      "value": {
+        "$field": "$$ROOT"
+      },
+      "params": {
+        "keyField": "warehouse",
+        "valueField": "quantity"
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Rename fields per object"
+  },
+  "query": {
+    "$each": {
+      "items": {
+        "$field": "$$ROOT"
+      },
+      "map": {
+        "sku": {
+          "$field": "item_code"
+        },
+        "units": {
+          "$field": "quantity"
+        }
+      }
+    }
+  }
+}

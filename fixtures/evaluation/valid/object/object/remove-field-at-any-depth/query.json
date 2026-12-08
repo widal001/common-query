@@ -1,0 +1,29 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Remove a key at any depth"
+  },
+  "requires": {
+    "transforms": {
+      "remove-key-recursive": {
+        "value": true,
+        "params": {
+          "key": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "query": {
+    "$transform": {
+      "name": "remove-key-recursive",
+      "value": {
+        "$field": "$$ROOT"
+      },
+      "params": {
+        "key": "internalNotes"
+      }
+    }
+  }
+}

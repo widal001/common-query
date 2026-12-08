@@ -1,0 +1,47 @@
+{
+  "name": "@common-query/typespec",
+  "version": "0.0.1",
+  "description": "TypeSpec authoring tools for CommonQuery",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/widal001/common-query.git",
+    "directory": "packages/typespec"
+  },
+  "main": "./dist/index.js",
+  "tspMain": "./lib/main.tsp",
+  "exports": {
+    ".": {
+      "typespec": "./lib/main.tsp",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./query.schema.json": "./dist/schema/Query.json"
+  },
+  "files": [
+    "dist",
+    "lib",
+    "schema",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "pnpm run build:emitter && pnpm run build:schema",
+    "build:emitter": "tsc -p tsconfig.json",
+    "build:schema": "tsp compile schema",
+    "test": "pnpm run build && tsc -p test/tsconfig.json && vitest run"
+  },
+  "peerDependencies": {
+    "@typespec/compiler": "^1.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@typespec/compiler": "1.18.0",
+    "@typespec/json-schema": "1.18.0",
+    "typescript": "catalog:",
+    "ajv": "8.20.0"
+  }
+}

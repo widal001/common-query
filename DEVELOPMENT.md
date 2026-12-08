@@ -45,13 +45,13 @@ All three runtimes execute the shared saved-query cases through their public eva
 
 ## Website
 
-Use `pnpm docs:dev` for local development. GitHub Actions builds the static Starlight site and deploys it to the `common-query-docs` Cloudflare Worker. Set the `DOCS_SITE_URL` Actions variable for the canonical public URL.
+Use `pnpm docs:dev` for local development. Docs CI runs without deployment. When you're ready to publish to the `common-query-docs` Cloudflare Worker, set the repository Actions variable `DOCS_DEPLOY_ENABLED` to `true` to enable production deploys and PR previews. Set `DOCS_SITE_URL` for the canonical public URL.
 
-Configure `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` in the `cloudflare-production` and `cloudflare-preview` GitHub environments. Enable a workers.dev subdomain in the Cloudflare account and allow Workers Scripts edits for the deployment token. GitHub Actions runs the build and invokes Wrangler directly. A same-repository pull request gets a named preview on the same Worker. The preview updates on each push and is deleted when the PR closes. Fork PRs run the CI checks. The Cloudflare Git integration can stay disconnected.
+Configure `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` in the `cloudflare-production` and `cloudflare-preview` GitHub environments. Enable a workers.dev subdomain in the Cloudflare account and allow Workers Scripts edits for the deployment token. GitHub Actions runs the build and invokes Wrangler directly. A same-repository pull request gets a named preview on the same Worker. The preview updates on each push to the PR branch. Fork PRs run the CI checks. The Cloudflare Git integration can stay disconnected.
 
 ## Releases
 
-Release Please creates separate release PRs from Conventional Commits. Configure `RELEASE_PLEASE_TOKEN` with a repository-scoped credential that can write contents and pull requests so release PRs trigger CI. Merging a release PR creates the component's GitHub release and tag. The publishing jobs run from those exact tags and use pnpm for JavaScript and uv for Python.
+Set the repository Actions variable `PACKAGE_RELEASE_ENABLED` to `true` when you're ready to start opening release PRs and publishing packages. Release Please creates separate release PRs from Conventional Commits. Configure `RELEASE_PLEASE_TOKEN` with a repository-scoped credential that can write contents and pull requests so release PRs trigger CI. Merging a release PR creates the component's GitHub release and tag. The publishing jobs run from those exact tags and use pnpm for JavaScript and uv for Python.
 
 Configure npm trusted publishing for both npm packages with `release-please.yml` and the `npm` environment. Configure a PyPI trusted publisher for `common-query` with the same workflow and the `pypi` environment. Create the npm scope and claim the package names during registry setup.
 

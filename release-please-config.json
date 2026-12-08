@@ -1,0 +1,31 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "separate-pull-requests": true,
+  "include-component-in-tag": true,
+  "bump-minor-pre-major": true,
+  "packages": {
+    "packages/typespec": {
+      "release-type": "node",
+      "package-name": "@common-query/typespec",
+      "component": "@common-query/typespec",
+      "tag-separator": "@",
+      "include-v-in-tag": false
+    },
+    "packages/runtime-ts": {
+      "release-type": "node",
+      "package-name": "@common-query/runtime",
+      "component": "@common-query/runtime",
+      "tag-separator": "@",
+      "include-v-in-tag": false
+    },
+    "packages/runtime-python": {
+      "release-type": "python",
+      "component": "common-query-python"
+    },
+    "packages/runtime-go": {
+      "release-type": "simple",
+      "component": "packages/runtime-go",
+      "tag-separator": "/"
+    }
+  }
+}

@@ -1,0 +1,89 @@
+name: Release Please
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: package-release
+
+jobs:
+  release:
+    if: vars.PACKAGE_RELEASE_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: googleapis/release-please-action@v5.0.0
+        id: release
+        with:
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+    outputs:
+      typespec: ${{ steps.release.outputs['packages/typespec--tag_name'] }}
+      typescript: ${{ steps.release.outputs['packages/runtime-ts--tag_name'] }}
+      python: ${{ steps.release.outputs['packages/runtime-python--tag_name'] }}
+
+  npm:
+    needs: release
+    if: needs.release.outputs.typespec != '' || needs.release.outputs.typescript != ''
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - package: "@common-query/typespec"
+            tag: ${{ needs.release.outputs.typespec }}
+          - package: "@common-query/runtime"
+            tag: ${{ needs.release.outputs.typescript }}
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Check out the package release
+        if: matrix.tag != ''
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ matrix.tag }}
+          persist-credentials: false
+      - if: matrix.tag != ''
+        uses: ./.github/actions/setup-js
+      - if: matrix.tag != ''
+        name: Test and pack with pnpm
+        env:
+          PACKAGE: ${{ matrix.package }}
+        run: |
+          pnpm --filter "$PACKAGE" test
+          mkdir -p "$RUNNER_TEMP/package-release"
+          pnpm --filter "$PACKAGE" pack --pack-destination "$RUNNER_TEMP/package-release"
+      - if: matrix.tag != ''
+        name: Publish to npm with pnpm
+        run: pnpm publish "$RUNNER_TEMP"/package-release/*.tgz --access public --provenance --no-git-checks
+
+  pypi:
+    needs: release
+    if: needs.release.outputs.python != ''
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: packages/runtime-python
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ needs.release.outputs.python }}
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.13.13"
+          python-version: "3.14"
+      - run: uv run pytest
+      - run: uv build
+      - run: uv publish --trusted-publishing always

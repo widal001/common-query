@@ -1,0 +1,33 @@
+name: CI / TypeScript runtime
+
+on:
+  pull_request:
+    paths: &paths
+      - 'packages/runtime-ts/**'
+      - 'fixtures/codecs/**'
+      - 'fixtures/evaluation/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - '.node-version'
+      - 'eslint.config.mjs'
+      - '.github/actions/setup-js/**'
+      - '.github/workflows/ci-runtime-ts.yml'
+  push:
+    branches: [main]
+    paths: *paths
+
+permissions:
+  contents: read
+
+jobs:
+  runtime-ts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-js
+      - run: pnpm exec eslint packages/runtime-ts/src packages/runtime-ts/test eslint.config.mjs
+      - run: pnpm exec prettier --check "packages/runtime-ts/{src,test}/**/*.ts" eslint.config.mjs
+      - run: pnpm --filter @common-query/runtime test

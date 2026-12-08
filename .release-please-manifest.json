@@ -1,0 +1,6 @@
+{
+  "packages/typespec": "0.0.1",
+  "packages/runtime-ts": "0.0.1",
+  "packages/runtime-python": "0.0.1",
+  "packages/runtime-go": "0.0.1"
+}

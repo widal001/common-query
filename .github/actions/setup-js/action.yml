@@ -1,0 +1,15 @@
+name: Set up JavaScript workspace
+description: Install Node.js, pnpm, and workspace dependencies
+runs:
+  using: composite
+  steps:
+    - uses: pnpm/setup@v3.2.0
+      with:
+        runtime: node@26
+    - shell: bash
+      run: |
+        if [[ -f pnpm-lock.yaml ]]; then
+          pnpm install --frozen-lockfile
+        else
+          pnpm install --no-frozen-lockfile
+        fi

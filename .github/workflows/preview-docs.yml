@@ -1,0 +1,59 @@
+name: Preview docs
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    if: >-
+      vars.DOCS_DEPLOY_ENABLED == 'true' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    environment:
+      name: cloudflare-preview
+      url: ${{ steps.deploy.outputs.url }}
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-js
+      - run: pnpm --filter @common-query/website build
+      - name: Upload to the PR preview
+        id: deploy
+        env:
+          PREVIEW_NAME: pr-${{ github.event.pull_request.number }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          output="$(pnpm --filter @common-query/website exec wrangler preview --name "$PREVIEW_NAME" --json)"
+          url="$(jq -er '.preview.urls[0] | select(startswith("https://"))' <<< "$output")"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+      - uses: actions/github-script@v9.0.0
+        env:
+          PREVIEW_URL: ${{ steps.deploy.outputs.url }}
+        with:
+          script: |
+            const marker = '<!-- common-query-docs-preview -->';
+            const issue = { ...context.repo, issue_number: context.issue.number };
+            const comments = await github.paginate(github.rest.issues.listComments, issue);
+            const previous = comments.find(({ user, body }) =>
+              user?.login === 'github-actions[bot]' && body?.startsWith(marker)
+            );
+            const body = `${marker}\n[View the documentation preview](${process.env.PREVIEW_URL})`;
+            if (previous) {
+              await github.rest.issues.updateComment({ ...context.repo, comment_id: previous.id, body });
+            } else {
+              await github.rest.issues.createComment({ ...issue, body });
+            }

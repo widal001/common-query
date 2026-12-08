@@ -1,0 +1,32 @@
+name: CI / Docs
+
+on:
+  pull_request:
+    paths: &paths
+      - 'website/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - '.node-version'
+      - 'eslint.config.mjs'
+      - '.github/actions/setup-js/**'
+      - '.github/workflows/ci-docs.yml'
+  push:
+    branches: [main]
+    paths: *paths
+
+permissions:
+  contents: read
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-js
+      - run: pnpm exec eslint website/src website/astro.config.mjs eslint.config.mjs
+      - run: pnpm exec prettier --check "website/src/**/*.ts" website/astro.config.mjs eslint.config.mjs
+      - run: pnpm --filter @common-query/website build
+      - run: pnpm --filter @common-query/website check

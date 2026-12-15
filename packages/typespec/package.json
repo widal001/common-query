@@ -40,7 +40,7 @@
   "devDependencies": {
     "@types/node": "catalog:",
     "@typespec/compiler": "1.18.0",
-    "@typespec/json-schema": "1.18.0",
+    "@typespec/json-schema": "1.19.0",
     "typescript": "catalog:",
     "ajv": "8.20.0"
   }

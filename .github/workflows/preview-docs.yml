@@ -14,7 +14,7 @@ concurrency:
 jobs:
   preview:
     if: >-
-      vars.DOCS_DEPLOY_ENABLED == 'true' &&
+      vars.DOCS_PREVIEW_ENABLED == 'true' &&
       github.event.pull_request.head.repo.full_name == github.repository &&
       github.actor != 'dependabot[bot]'
     runs-on: ubuntu-latest

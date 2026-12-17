@@ -38,9 +38,9 @@ The [draft spec](SPEC.md) records the grammar. The [fixture index](fixtures/eval
 All three runtimes execute the shared saved-query cases through their public evaluation APIs. Test hosts register the requested transforms. The production runtimes expose the same registration interface to callers.
 
 - [x] General decoded JSON evaluation, separate presence information, and one public evaluation entry point per runtime.
-- [x] `$$ROOT`, `$$CURRENT`, indexed and sliced paths, and shared nested-scope coverage.
+- [x] `$$INPUT`, `$$CURRENT`, `$$INDEX`, indexed paths and quoted keys, and shared nested-scope coverage.
 - [x] Filter, stable sort, computed Boolean lists, array-length count, comparisons, presence-based `$exists`, arithmetic used by the fixtures, and named transform dispatch.
-- [ ] Extend runtime coverage to vocabulary words without evaluation cases yet, including `$position`, `$match`, `$subtract`, and `$divide`. Add shared fixtures as their semantics solidify.
+- [ ] Extend runtime coverage to vocabulary words without evaluation cases yet, including `$position` and `$match`. Add shared fixtures as their semantics solidify.
 - [x] Check version compatibility, required capabilities, and declared transform contracts at the public evaluation boundary. Shared invalid fixtures exercise these checks across runtimes.
 
 ## Website
@@ -53,9 +53,30 @@ server after changing those inputs to regenerate the pages. The generated
 `website/src/content/docs/expressions/` and `website/public/reference/`
 directories are ignored by Git.
 
-Docs CI runs without deployment. When you're ready to publish to the `common-query-docs` Cloudflare Worker, set the repository Actions variable `DOCS_DEPLOY_ENABLED` to `true` to enable production deploys and PR previews. Set `DOCS_SITE_URL` for the canonical public URL.
+### Website deployment
 
-Configure `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` in the `cloudflare-production` and `cloudflare-preview` GitHub environments. Enable a workers.dev subdomain in the Cloudflare account and allow Workers Scripts edits for the deployment token. GitHub Actions runs the build and invokes Wrangler directly. A same-repository pull request gets a named preview on the same Worker. The preview updates on each push to the PR branch. Fork PRs run the CI checks. The Cloudflare Git integration can stay disconnected.
+Docs CI runs independently of deployment. To enable publishing to the
+`common-query-docs` Worker from GitHub Actions, configure the following
+settings in GitHub.
+
+1. Create the `cloudflare-production` environment and restrict it to `main`.
+2. Add `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` as environment
+   secrets. Scope the token to Workers Scripts edits for the target account.
+3. Set the repository Actions variable `DOCS_DEPLOY_ENABLED` to `true`.
+   Run **Deploy docs** on `main` for the first deployment. Subsequent
+   changes to the website or its build inputs on `main` trigger deployment.
+   Production uses `https://commonquery.dev` unless `DOCS_SITE_URL` overrides it.
+
+For optional same-repository PR previews, configure the same secret names
+in a separate `cloudflare-preview` environment, enable workers.dev, and set
+`DOCS_PREVIEW_ENABLED` to `true`. Fork PRs run CI only.
+
+For a local production build and deployment check without publishing, run
+
+```sh
+DOCS_SITE_URL=https://commonquery.dev pnpm --filter @common-query/website build
+pnpm --filter @common-query/website exec wrangler deploy --dry-run
+```
 
 ## Releases
 

@@ -18,19 +18,27 @@ Check whether any row has fewer than ten units. Map the comparison over the rows
 ```json
 {
   "commonQueryVersion": "0.1.0",
-  "metadata": {"title": "Check any row"},
+  "metadata": {
+    "title": "Check any row"
+  },
   "requires": {
-    "features": ["computed-boolean-lists"]
+    "features": [
+      "computed-boolean-lists"
+    ]
   },
   "query": {
     "$or": {
       "$each": {
-        "items": {"$field": "$$ROOT"},
-        "map": {
-          "$compare": {
-            "value": {"$field": "quantity"},
-            "op": "<",
-            "to": 10
+        "items": {
+          "$get": "$$INPUT"
+        },
+        "return": {
+          "$is": {
+            "left": {
+              "$get": "quantity"
+            },
+            "operator": "lt",
+            "right": 10
           }
         }
       }

@@ -11,7 +11,8 @@ class EvaluationContext:
     root: Any
     transforms: Transforms
     location: str
-    evaluate: Callable[[Any, Any, str], Any]
+    evaluate: Callable[..., Any]
+    index: Any
 
 
 KeywordHandler = Callable[[Any, EvaluationContext], Any]

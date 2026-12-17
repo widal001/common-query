@@ -1,6 +1,6 @@
 import type { Example } from "../store";
 
-export const root = { $field: "$$ROOT" };
+export const root = { $get: "$$INPUT" };
 export function demo(
   id: string,
   title: string,

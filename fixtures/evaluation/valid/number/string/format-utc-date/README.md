@@ -31,7 +31,7 @@ Show an event's UTC calendar date in a daily report.
   "query": {
     "$transform": {
       "name": "format-utc-date",
-      "value": {"$field": "$$ROOT"},
+      "value": {"$get": "$$INPUT"},
       "params": {"pattern": "yyyy-MM-dd"}
     }
   }

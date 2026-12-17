@@ -17,7 +17,7 @@ namespace Output {
   @value(
     Transform<
       Transforms.zip,
-      Root<(numeric | string)[][]>,
+      $$INPUT<(numeric | string)[][]>,
       #{ unequalLength: "null-pad" }
     >
   )

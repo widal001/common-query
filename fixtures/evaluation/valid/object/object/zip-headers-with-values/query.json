@@ -40,7 +40,7 @@
     "$transform": {
       "name": "zip-to-object",
       "value": {
-        "$field": "$$ROOT"
+        "$get": "$$INPUT"
       },
       "params": {
         "unequalLength": "error"

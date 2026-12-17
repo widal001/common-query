@@ -3,7 +3,7 @@
     "$transform": {
       "name": "truncate",
       "value": {
-        "$field": "label"
+        "$get": "label"
       },
       "params": {
         "limit": 12

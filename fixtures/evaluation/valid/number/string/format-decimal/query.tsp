@@ -14,6 +14,6 @@ namespace Output {
 
   @query(Versions.v0_1_0, #{ title: "Format a number as text" })
   @input(Input.Document)
-  @value(Transform<Transforms.formatDecimal, Root<numeric>, #{ places: 2 }>)
+  @value(Transform<Transforms.formatDecimal, $$INPUT<numeric>, #{ places: 2 }>)
   scalar Result extends string;
 }

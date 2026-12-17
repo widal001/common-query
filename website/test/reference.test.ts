@@ -41,6 +41,36 @@ for (const entry of manifest.expressions) {
 }
 
 const schema = JSON.parse(read("public/reference/" + manifest.schema));
+const origin = process.env.DOCS_SITE_URL || "https://preview.example.org";
+const bundle = new URL("/reference/schema/Query.json", origin);
+
+function resolveDefinition(ref: string, base: URL) {
+  const url = new URL(ref, base);
+  const pointer = url.hash;
+  url.hash = "";
+  assert.equal(url.href, bundle.href);
+  assert.match(pointer, /^#\/\$defs\/[^/]+$/);
+  assert.ok(
+    Object.hasOwn(schema.$defs, pointer.slice("#/$defs/".length)),
+    pointer,
+  );
+  return pointer;
+}
+
+test("the hosted bundle is self-contained and its ID matches its URL", () => {
+  assert.equal(new URL(schema.$id, bundle).href, bundle.href);
+  JSON.parse(JSON.stringify(schema), (key, value) => {
+    if (key === "$ref") assert.equal(resolveDefinition(value, bundle), value);
+    return value;
+  });
+  for (const entry of manifest.expressions) {
+    resolveDefinition(
+      entry.schemaRef,
+      new URL("/reference/reference.json", origin),
+    );
+  }
+});
+
 for (const entry of manifest.expressions) {
   test(
     entry.name + " shows its schema and declaration alongside the example",
@@ -57,15 +87,60 @@ for (const entry of manifest.expressions) {
       );
       const model = entry.schemaRef.split("/").pop();
       const definition = schema.$defs[model];
-      assert.ok(tabs[1][2].includes(JSON.stringify(definition, null, 2)));
+      const example = JSON.parse(
+        tabs[0][2].split("~~~json\n")[1].split("\n~~~")[0],
+      );
+      assert.deepEqual(example, definition.examples[0]);
+      const blocks = [...tabs[1][2].matchAll(/~~~json\n([\s\S]*?)\n~~~/g)];
+      const base = new URL("/expressions/" + entry.name.slice(1) + "/", origin);
+      const parsed = blocks.map((block) =>
+        JSON.parse(block[1], (key, value) =>
+          key === "$ref" ? resolveDefinition(value, base) : value,
+        ),
+      );
+      assert.deepEqual(parsed[0], definition);
       assert.ok(tabs[2][2].includes("model " + model + " {"));
       if (entry.argumentStyle === "named") {
         const args = definition.properties[entry.name].$ref.split("/").pop();
+        assert.deepEqual(parsed[1], schema.$defs[args]);
         assert.ok(
-          tabs[1][2].includes(JSON.stringify(schema.$defs[args], null, 2)),
+          tabs[2][2].includes(
+            (schema.$defs[args].anyOf ? "union " : "model ") + args + " {",
+          ),
         );
-        assert.ok(tabs[2][2].includes("model " + args + " {"));
       }
     },
   );
 }
+
+test("schema tabs preserve indentation in both definitions", () => {
+  const page = read("src/content/docs/expressions/each.mdx");
+  const tab = page
+    .split('<TabItem label="JSON Schema">')[1]
+    .split("</TabItem>")[0];
+  for (const name of ["Each", "EachArguments"]) {
+    assert.ok(
+      tab.includes(
+        JSON.stringify(schema.$defs[name], null, 2).replaceAll(
+          '"#/$defs/',
+          '"' +
+            (process.env.DOCS_SITE_URL ? bundle.href : bundle.pathname) +
+            "#/$defs/",
+        ),
+      ),
+    );
+  }
+});
+
+test("argument tables show evaluated types and preserve literal arguments", () => {
+  const page = (slug: string) =>
+    read("src/content/docs/expressions/" + slug + ".mdx");
+  assert.ok(
+    page("multiply").includes(
+      "`NumericListExpression` → list of numbers or decimal strings",
+    ),
+  );
+  assert.ok(page("filter").includes("`where` | `BooleanExpression` → boolean"));
+  assert.ok(page("round").includes("`places` | `int32`"));
+  assert.ok(page("count").includes("**Returns** a number."));
+});

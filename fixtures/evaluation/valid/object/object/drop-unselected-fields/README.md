@@ -21,8 +21,8 @@ Publish only the SKU and display name from an inventory record.
   "commonQueryVersion": "0.1.0",
   "metadata": {"title": "Drop unselected fields"},
   "query": {
-    "sku": {"$field": "sku"},
-    "name": {"$field": "name"}
+    "sku": {"$get": "sku"},
+    "name": {"$get": "name"}
   }
 }
 ```

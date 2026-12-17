@@ -21,7 +21,7 @@
     "$transform": {
       "name": "format-utc-date",
       "value": {
-        "$field": "$$ROOT"
+        "$get": "$$INPUT"
       },
       "params": {
         "pattern": "yyyy-MM-dd"

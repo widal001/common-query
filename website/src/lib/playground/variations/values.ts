@@ -5,14 +5,14 @@ export const values = [
     "constant-object",
     "Keep a literal field expression",
     { sku: "A123" },
-    { $const: { $field: "sku" } },
-    { $field: "sku" },
+    { $literal: { $get: "sku" } },
+    { $get: "sku" },
   ),
   demo(
     "constant-list",
     "Return a fixed list",
     null,
-    { $const: ["red", "blue"] },
+    { $literal: ["red", "blue"] },
     ["red", "blue"],
   ),
   demo(

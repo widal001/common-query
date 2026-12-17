@@ -14,6 +14,6 @@ namespace Output {
 
   @query(Versions.v0_1_0, #{ title: "Deduplicate values" })
   @input(Input.Document)
-  @value(Transform<Transforms.uniqueStable, Root<string[]>>)
+  @value(Transform<Transforms.uniqueStable, $$INPUT<string[]>>)
   model Result is string[];
 }

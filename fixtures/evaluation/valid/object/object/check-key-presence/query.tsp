@@ -23,12 +23,12 @@ namespace Output {
   @input(Input.Document)
   model Result {
     @value(
-      Exists<Property<Input.Document.cleared, Input.DocumentCleared.email>>
+      Exists<Path<[Input.Document.cleared, Input.DocumentCleared.email]>>
     )
     cleared: boolean;
 
     @value(
-      Exists<Property<Input.Document.`unknown`, Input.DocumentUnknown.email>>
+      Exists<Path<[Input.Document.`unknown`, Input.DocumentUnknown.email]>>
     )
     `unknown`: boolean;
   }

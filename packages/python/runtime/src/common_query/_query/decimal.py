@@ -31,3 +31,13 @@ def round_decimal(value: Fraction, places: int) -> Fraction:
     unit = Fraction(10) ** places
     rounded = abs(value) * unit + Fraction(1, 2)
     return Fraction(int(rounded) * (-1 if value < 0 else 1), 1) / unit
+
+
+def divide(a: Fraction, b: Fraction, location: str) -> float:
+    if not b:
+        raise ValueError(f"{location}: division by zero")
+    return as_number(a / b, location)
+
+
+def subtract(start: Fraction, amounts: list[Fraction], location: str) -> float:
+    return as_number(start - sum(amounts, start=Fraction(0)), location)

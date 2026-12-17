@@ -22,8 +22,8 @@ Flatten nested warehouse fields for a report with one field per column.
   "commonQueryVersion": "0.1.0",
   "metadata": {"title": "Flatten nested fields"},
   "query": {
-    "warehouseCode": {"$field": "warehouse.code"},
-    "state": {"$field": "warehouse.address.state"}
+    "warehouseCode": {"$get": "warehouse.code"},
+    "state": {"$get": "warehouse.address.state"}
   }
 }
 ```

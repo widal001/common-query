@@ -7,19 +7,15 @@
     "labels": {
       "$each": {
         "items": {
-          "$field": "variants"
+          "$get": "variants"
         },
-        "map": {
-          "$field": "label"
+        "return": {
+          "$get": "label"
         }
       }
     },
     "originalVariants": {
-      "$each": {
-        "items": {
-          "$field": "variants"
-        }
-      }
+      "$get": "variants"
     }
   }
 }

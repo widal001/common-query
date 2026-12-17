@@ -19,7 +19,7 @@ Return the same label regardless of the input.
     "title": "Return a fixed label"
   },
   "query": {
-    "$const": "ready"
+    "$literal": "ready"
   }
 }
 ```

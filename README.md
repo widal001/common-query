@@ -10,15 +10,15 @@ Suppose an inventory feed gives you a list of rows and you need only the product
 [{"item_code":"A123","quantity":4},{"item_code":"B456","quantity":12}]
 ```
 
-This query uses `$each` to visit every row in the input (`$$ROOT`). Inside `map`, `$field` reads the current row's `item_code`.
+This query uses `$each` to visit every row in the input (`$$INPUT`). Inside `return`, `$get` reads the current row's `item_code`.
 
 ```json
 {
   "commonQueryVersion": "0.1.0",
   "query": {
     "$each": {
-      "items": { "$field": "$$ROOT" },
-      "map": { "$field": "item_code" }
+      "items": { "$get": "$$INPUT" },
+      "return": { "$get": "item_code" }
     }
   }
 }
@@ -33,9 +33,9 @@ pnpm install --frozen-lockfile
 pnpm docs:dev
 ```
 
-Open [the playground](http://localhost:4321/playground/) and select **Pluck field values**. The same [example files](fixtures/evaluation/valid/array/array/pluck-field-values) include the TypeSpec source and expected output.
+Open [the local playground](http://localhost:4321/playground/) and select **Pluck field values**. The same [example files](fixtures/evaluation/valid/array/array/pluck-field-values) include the TypeSpec source and expected output.
 
-Browse the [searchable expression reference](http://localhost:4321/expressions/) to explore the runtime handlers by category. Each page includes runnable examples, TypeSpec usage and the corresponding fragment of the [full query schema](http://localhost:4321/reference/schema/Query.json).
+Browse the [searchable expression reference](https://commonquery.dev/expressions/) to explore the runtime handlers by category. Each page includes runnable examples, TypeSpec usage and the corresponding fragment of the [full query schema](https://commonquery.dev/reference/schema/Query.json).
 
 ## Repository layout
 

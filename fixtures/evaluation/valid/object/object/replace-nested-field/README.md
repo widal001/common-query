@@ -44,7 +44,7 @@ Update a shipment's status while retaining its ID, carrier, and other metadata.
   "query": {
     "$transform": {
       "name": "set-path",
-      "value": {"$field": "$$ROOT"},
+      "value": {"$get": "$$INPUT"},
       "params": {
         "path": ["shipment", "status"],
         "replacement": "ready"

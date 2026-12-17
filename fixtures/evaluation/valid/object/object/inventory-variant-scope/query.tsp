@@ -27,7 +27,7 @@ namespace Output {
     @value(Each<Input.Document.variants, Input.DocumentVariantsItem.label>)
     labels: (string | null)[];
 
-    @value(Each<Input.Document.variants>)
+    @value(Input.Document.variants)
     originalVariants: ResultValueOriginalVariantsItem[];
   }
 }

@@ -28,7 +28,7 @@ Convert the decoded text false to the Boolean false.
   "query": {
     "$transform": {
       "name": "parse-boolean",
-      "value": {"$field": "$$ROOT"}
+      "value": {"$get": "$$INPUT"}
     }
   }
 }

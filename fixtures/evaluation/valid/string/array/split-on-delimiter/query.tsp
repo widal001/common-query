@@ -15,7 +15,7 @@ namespace Output {
   @query(Versions.v0_1_0, #{ title: "Split a string into values" })
   @input(Input.Document)
   @value(
-    Transform<Transforms.splitLiteral, Current<string>, #{ separator: "|" }>
+    Transform<Transforms.splitLiteral, $$CURRENT<string>, #{ separator: "|" }>
   )
   model Result is string[];
 }

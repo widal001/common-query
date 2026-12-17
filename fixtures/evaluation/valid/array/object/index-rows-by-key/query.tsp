@@ -28,7 +28,7 @@ namespace Output {
     @value(
       Transform<
         Transforms.indexBy,
-        Root<Input.DocumentItem[]>,
+        $$INPUT<Input.DocumentItem[]>,
         #{ key: "sku", value: "quantity", onDuplicate: "error" }
       >
     )

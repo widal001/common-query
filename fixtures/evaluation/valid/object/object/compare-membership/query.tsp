@@ -11,16 +11,12 @@ namespace Input {
 }
 
 namespace Output {
-  alias IsAllowed<Region> = Compare<
+  alias IsAllowed<Region> = Is<
     Region,
     "in",
     Input.Document.allowedRegions
   >;
-  alias Allows<Region extends string> = Compare<
-    Input.Document.allowedRegions,
-    "contains",
-    Region
-  >;
+  alias Allows<Region extends string> = Is<Region, "in", Input.Document.allowedRegions>;
 
   @query(Versions.v0_1_0, #{ title: "Check membership in either direction" })
   @input(Input.Document)

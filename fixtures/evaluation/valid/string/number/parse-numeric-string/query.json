@@ -16,7 +16,7 @@
     "$transform": {
       "name": "parse-number",
       "value": {
-        "$field": "$$ROOT"
+        "$get": "$$INPUT"
       }
     }
   }

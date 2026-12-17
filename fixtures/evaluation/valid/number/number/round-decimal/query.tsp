@@ -10,6 +10,6 @@ namespace Input {
 namespace Output {
   @query(Versions.v0_1_0, #{ title: "Round a number" })
   @input(Input.Document)
-  @value(Round<Root<numeric>, 1>)
+  @value(Round<$$INPUT<numeric>, 1>)
   scalar Result extends numeric;
 }

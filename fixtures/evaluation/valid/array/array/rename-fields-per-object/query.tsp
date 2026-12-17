@@ -13,7 +13,7 @@ namespace Input {
 namespace Output {
   @query(Versions.v0_1_0, #{ title: "Rename fields per object" })
   @input(Input.Row[])
-  @value(Each<Root<Input.Row[]>>)
+  @value($$INPUT<Input.Row[]>)
   model Result
     is {
       @value(Input.Row.item_code)

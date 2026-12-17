@@ -25,17 +25,25 @@ Check whether a numeric supplier ID differs from its text spelling and whether t
   },
   "query": {
     "sameId": {
-      "$compare": {
-        "value": {"$field": "numericId"},
-        "op": "=",
-        "to": {"$field": "textId"}
+      "$is": {
+        "left": {
+          "$get": "numericId"
+        },
+        "operator": "eq",
+        "right": {
+          "$get": "textId"
+        }
       }
     },
     "sameRecord": {
-      "$compare": {
-        "value": {"$field": "before"},
-        "op": "=",
-        "to": {"$field": "after"}
+      "$is": {
+        "left": {
+          "$get": "before"
+        },
+        "operator": "eq",
+        "right": {
+          "$get": "after"
+        }
       }
     }
   }

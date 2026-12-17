@@ -4,6 +4,6 @@
     "title": "Return a fixed label"
   },
   "query": {
-    "$const": "ready"
+    "$literal": "ready"
   }
 }

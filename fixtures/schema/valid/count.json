@@ -1,7 +1,7 @@
 {
   "sample": {
     "$count": {
-      "$field": "items"
+      "$get": "items"
     }
   },
   "inlineList": {

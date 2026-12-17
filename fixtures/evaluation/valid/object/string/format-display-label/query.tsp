@@ -20,7 +20,7 @@ namespace Output {
   @value(
     Transform<
       Transforms.formatTemplate,
-      Root<Input.Document>,
+      $$INPUT<Input.Document>,
       #{ template: "{sku} — {name}" }
     >
   )

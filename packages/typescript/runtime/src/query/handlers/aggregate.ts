@@ -1,4 +1,3 @@
-import { isBlank } from "../value.js";
 import { decimal, reduceDecimal } from "../decimal.js";
 import type { EvaluationContext } from "./context.js";
 
@@ -15,7 +14,7 @@ export function evaluateSum(
 ): number {
   return reduceDecimal(
     list(argument, context, "$sum")
-      .filter((item) => !isBlank(item))
+      .filter((item) => item != null)
       .map((v) => decimal(v, context.location)),
     "sum",
   );
@@ -24,9 +23,10 @@ export function evaluateSum(
 export function evaluateMultiply(
   argument: unknown,
   context: EvaluationContext,
-): number | undefined {
+): number | null | undefined {
   const values = list(argument, context, "$multiply");
-  if (values.some(isBlank)) return undefined;
+  if (values.includes(undefined)) return undefined;
+  if (values.includes(null)) return null;
   return reduceDecimal(
     values.map((v) => decimal(v, context.location)),
     "product",

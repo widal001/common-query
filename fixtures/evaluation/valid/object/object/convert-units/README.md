@@ -17,10 +17,10 @@ Convert each package weight from kilograms to grams while building the output ob
   "commonQueryVersion": "0.1.0",
   "metadata": {"title": "Convert units"},
   "query": {
-    "sku": {"$field": "sku"},
+    "sku": {"$get": "sku"},
     "weightGrams": {
       "$multiply": [
-        {"$field": "weightKg"},
+        {"$get": "weightKg"},
         1000
       ]
     }

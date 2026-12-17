@@ -2,11 +2,13 @@ package handlers
 
 // Context provides the scope and operations available to each handler.
 type Context struct {
-	Root       any
-	Transforms map[string]Transform
-	Scope      any
-	Location   string
-	Evaluate   func(expression, scope any, location string) (any, error)
+	Root         any
+	Index        *int
+	EvaluateItem func(expression, scope any, location string, index int) (any, error)
+	Transforms   map[string]Transform
+	Scope        any
+	Location     string
+	Evaluate     func(expression, scope any, location string) (any, error)
 }
 
 // Transform applies an application-supplied operation to a decoded value.
@@ -16,18 +18,20 @@ type Transform func(input any, params map[string]any) (any, error)
 type Handler func(argument any, context Context) (any, error)
 
 var keywordHandlers = map[string]Handler{
-	"$const":     evaluateConst,
+	"$literal":   evaluateLiteral,
 	"$each":      evaluateEach,
 	"$exists":    evaluateExists,
-	"$field":     evaluateField,
-	"$when":      evaluateWhen,
+	"$get":       evaluateGet,
+	"$if":        evaluateIf,
 	"$and":       evaluateAnd,
-	"$compare":   evaluateCompare,
+	"$is":        evaluateIs,
 	"$count":     evaluateCount,
 	"$filter":    evaluateFilter,
 	"$multiply":  evaluateMultiply,
 	"$not":       evaluateNot,
 	"$or":        evaluateOr,
+	"$divide":    evaluateDivide,
+	"$subtract":  evaluateSubtract,
 	"$round":     evaluateRound,
 	"$sort":      evaluateSort,
 	"$sum":       evaluateSum,

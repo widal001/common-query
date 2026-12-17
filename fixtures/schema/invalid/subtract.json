@@ -1,8 +1,7 @@
 {
   "sample": {
     "$subtract": {
-      "from": 10,
-      "amounts": 2
+      "value": 10
     }
   }
 }

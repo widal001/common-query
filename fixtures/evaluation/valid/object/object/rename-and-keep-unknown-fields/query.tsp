@@ -28,7 +28,7 @@ namespace Output {
     @value(
       Transform<
         Transforms.renameKey,
-        Root<Input.Document>,
+        $$INPUT<Input.Document>,
         #{ from: "item_code", to: "sku", onCollision: "error" }
       >
     )

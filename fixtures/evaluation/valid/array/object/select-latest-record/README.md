@@ -22,10 +22,15 @@ Return the latest shipment record by its UTC timestamp, including its ID.
     "title": "Select a whole record by its maximum field"
   },
   "requires": {
-    "features": ["sort"],
+    "features": [
+      "sort"
+    ],
     "transforms": {
       "last": {
-        "value": {"type": "array", "items": true}
+        "value": {
+          "type": "array",
+          "items": true
+        }
       }
     }
   },
@@ -34,8 +39,16 @@ Return the latest shipment record by its UTC timestamp, including its ID.
       "name": "last",
       "value": {
         "$sort": {
-          "items": {"$field": "$$ROOT"},
-          "by": {"$field": "shippedAt"}
+          "items": {
+            "$get": "$$INPUT"
+          },
+          "by": [
+            {
+              "value": {
+                "$get": "shippedAt"
+              }
+            }
+          ]
         }
       }
     }

@@ -4,9 +4,9 @@
     "title": "Select status label"
   },
   "query": {
-    "$when": {
+    "$if": {
       "condition": {
-        "$field": "$$CURRENT"
+        "$get": "$$CURRENT"
       },
       "then": "active",
       "else": "inactive"

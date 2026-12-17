@@ -2,7 +2,7 @@
   "sample": {
     "$not": {
       "$exists": {
-        "$field": "bin"
+        "$get": "bin"
       }
     }
   },

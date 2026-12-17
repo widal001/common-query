@@ -2,13 +2,13 @@
   "query": {
     "commonQueryVersion": "0.1.0",
     "query": {
-      "$when": {
+      "$if": {
         "condition": false,
         "then": {
           "$transform": {
             "name": "trim",
             "value": {
-              "$field": "$$ROOT"
+              "$get": "$$INPUT"
             }
           }
         },

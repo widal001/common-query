@@ -11,8 +11,9 @@ namespace CommonQuery.Vocabulary;
 model Not {
   /** An expression that returns true or false. */
   @evaluation(#{
+    expected: OperandShape.boolean,
     scope: EvaluationScope.enclosing,
     strategy: EvaluationStrategy.once,
   })
-  $not: Expression;
+  $not: BooleanExpression;
 }

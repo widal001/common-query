@@ -16,10 +16,10 @@ namespace Output {
   @query(Versions.v0_1_0, #{ title: "Summarize inventory" })
   @input(Input.Document)
   model Result {
-    @value(Count<Root<Input.DocumentItem[]>>)
+    @value(Count<$$INPUT<Input.DocumentItem[]>>)
     rows: numeric;
 
-    @value(Sum<Each<Root<Input.DocumentItem[]>, Input.DocumentItem.quantity>>)
+    @value(Sum<Each<$$INPUT<Input.DocumentItem[]>, Input.DocumentItem.quantity>>)
     units: numeric;
   }
 }

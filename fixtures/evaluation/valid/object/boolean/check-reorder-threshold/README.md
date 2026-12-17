@@ -15,12 +15,16 @@ Check a numeric field against a fixed limit.
 ```json
 {
   "commonQueryVersion": "0.1.0",
-  "metadata": {"title": "Check reorder threshold"},
+  "metadata": {
+    "title": "Check reorder threshold"
+  },
   "query": {
-    "$compare": {
-      "value": {"$field": "quantity"},
-      "op": "<",
-      "to": 10
+    "$is": {
+      "left": {
+        "$get": "quantity"
+      },
+      "operator": "lt",
+      "right": 10
     }
   }
 }

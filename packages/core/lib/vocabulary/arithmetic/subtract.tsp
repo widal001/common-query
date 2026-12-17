@@ -1,10 +1,30 @@
+using CommonQuery.Semantics;
+
 namespace CommonQuery.Vocabulary;
 
+/** Subtract each amount from a starting value. An empty list leaves it unchanged. Missing operands omit the result. Null operands return null. */
+@expression(#{
+  category: Category.arithmetic,
+  result: ResultShape.number,
+  example: "evaluation/valid/object/number/remaining-balance",
+})
 model Subtract {
   $subtract: SubtractArguments;
 }
 
 model SubtractArguments {
-  from: Expression;
-  amounts: Expression[];
+  /** The starting number. */
+  @evaluation(#{
+    expected: OperandShape.numericValue,
+    scope: EvaluationScope.enclosing,
+    strategy: EvaluationStrategy.once,
+  })
+  value: NumericExpression;
+  /** One amount or a list of amounts to deduct. */
+  @evaluation(#{
+    expected: OperandShape.numericOrList,
+    scope: EvaluationScope.enclosing,
+    strategy: EvaluationStrategy.once,
+  })
+  minus: NumericOrListExpression;
 }

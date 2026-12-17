@@ -15,15 +15,17 @@ model Filter {
 model FilterArguments {
   /** The array to filter. */
   @evaluation(#{
+    expected: OperandShape.list,
     scope: EvaluationScope.enclosing,
     strategy: EvaluationStrategy.once,
   })
-  items: Expression;
+  items: ListExpression;
 
   /** Return true to keep the current item. */
   @evaluation(#{
+    expected: OperandShape.boolean,
     scope: EvaluationScope.item,
     strategy: EvaluationStrategy.perItem,
   })
-  where: Expression;
+  where: BooleanExpression;
 }

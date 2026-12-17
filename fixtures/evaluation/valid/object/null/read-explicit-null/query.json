@@ -4,6 +4,6 @@
     "title": "Read explicit null"
   },
   "query": {
-    "$field": "discontinuedAt"
+    "$get": "discontinuedAt"
   }
 }

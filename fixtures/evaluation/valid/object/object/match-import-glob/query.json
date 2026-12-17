@@ -22,7 +22,7 @@
       "$transform": {
         "name": "glob-match",
         "value": {
-          "$field": "topLevelCsv"
+          "$get": "topLevelCsv"
         },
         "params": {
           "pattern": "inbound/*.csv"
@@ -33,7 +33,7 @@
       "$transform": {
         "name": "glob-match",
         "value": {
-          "$field": "nestedCsv"
+          "$get": "nestedCsv"
         },
         "params": {
           "pattern": "inbound/*.csv"
@@ -44,7 +44,7 @@
       "$transform": {
         "name": "glob-match",
         "value": {
-          "$field": "topLevelJson"
+          "$get": "topLevelJson"
         },
         "params": {
           "pattern": "inbound/*.csv"

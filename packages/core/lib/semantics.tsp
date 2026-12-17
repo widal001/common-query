@@ -36,7 +36,21 @@ model ExpressionMetadata {
   example: string;
 }
 
+/** The value an expression argument must produce when evaluated. */
+enum OperandShape {
+  anyValue,
+  boolean,
+  booleanList,
+  list,
+  numericValue,
+  numericList,
+  numericOrList,
+  operatorDependent,
+  transformInput,
+}
+
 model EvaluationMetadata {
+  expected?: OperandShape;
   scope: EvaluationScope;
   strategy: EvaluationStrategy;
 }

@@ -25,25 +25,25 @@ Check presence for missing, null, empty, zero, and false values. Only the absent
   "metadata": {"title": "Inventory presence"},
   "query": {
     "missing": {
-      "$exists": {"$field": "missing"}
+      "$exists": {"$get": "missing"}
     },
     "nullValue": {
-      "$exists": {"$field": "nullValue"}
+      "$exists": {"$get": "nullValue"}
     },
     "emptyText": {
-      "$exists": {"$field": "emptyText"}
+      "$exists": {"$get": "emptyText"}
     },
     "emptyList": {
-      "$exists": {"$field": "emptyList"}
+      "$exists": {"$get": "emptyList"}
     },
     "zero": {
-      "$exists": {"$field": "zero"}
+      "$exists": {"$get": "zero"}
     },
     "unavailable": {
-      "$exists": {"$field": "unavailable"}
+      "$exists": {"$get": "unavailable"}
     },
     "emptyObject": {
-      "$exists": {"$field": "emptyObject"}
+      "$exists": {"$get": "emptyObject"}
     }
   }
 }

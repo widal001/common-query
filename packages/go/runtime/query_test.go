@@ -51,14 +51,14 @@ func TestRunSharedQueries(t *testing.T) {
 }
 
 func TestEvaluateQueryAcceptsRootArray(t *testing.T) {
-	got, present, err := EvaluateQuery(map[string]any{"commonQueryVersion": "0.1.0", "query": map[string]any{"$field": "$$ROOT[0]"}}, []any{"A123"})
+	got, present, err := EvaluateQuery(map[string]any{"commonQueryVersion": "0.1.0", "query": map[string]any{"$get": "$$INPUT[0]"}}, []any{"A123"})
 	if err != nil || !present || got != "A123" {
 		t.Fatalf("EvaluateQuery() = %#v, %t, %v", got, present, err)
 	}
 }
 
 func TestEvaluateQueryDistinguishesMissingAndNull(t *testing.T) {
-	query := map[string]any{"commonQueryVersion": "0.1.0", "query": map[string]any{"$field": "sku"}}
+	query := map[string]any{"commonQueryVersion": "0.1.0", "query": map[string]any{"$get": "sku"}}
 	got, present, err := EvaluateQuery(query, map[string]any{})
 	if got != nil || present || err != nil {
 		t.Fatalf("missing: EvaluateQuery() = %#v, %t, %v", got, present, err)
@@ -113,5 +113,23 @@ func TestInvalidEvaluations(t *testing.T) {
 				t.Fatalf("EvaluateQuery() present = %t, error = %v; want %q", present, err, fixture.Error)
 			}
 		})
+	}
+}
+
+func TestScopedPathsAndLike(t *testing.T) {
+	query := map[string]any{"$each": map[string]any{
+		"items": map[string]any{"$get": "$$INPUT"},
+		"return": map[string]any{
+			"$$index": map[string]any{"$get": "$$INDEX"},
+			"matches": map[string]any{"$is": map[string]any{
+				"left": map[string]any{"$get": "[\"a.b\"][-1]"}, "operator": "like", "right": "_\\%%",
+			}},
+		},
+	}}
+	input := []any{map[string]any{"a.b": []any{"x", "🌿%done"}}}
+	got, present, err := EvaluateQuery(map[string]any{"commonQueryVersion": "0.1.0", "query": query}, input)
+	want := []any{map[string]any{"$index": float64(0), "matches": true}}
+	if err != nil || !present || !reflect.DeepEqual(got, want) {
+		t.Fatalf("got %#v, %t, %v", got, present, err)
 	}
 }

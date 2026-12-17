@@ -13,33 +13,33 @@ namespace Output {
   alias CompareQuantity<
     Operator extends valueof CommonQuery.Vocabulary.Comparison,
     Threshold extends numeric
-  > = Compare<Input.Document.quantity, Operator, Threshold>;
+  > = Is<Input.Document.quantity, Operator, Threshold>;
 
   @query(Versions.v0_1_0, #{ title: "Compare numeric order and thresholds" })
   @input(Input.Document)
   model Result {
-    @value(CompareQuantity<"<", 11>)
+    @value(CompareQuantity<"lt", 11>)
     lessThanHigherThreshold: boolean;
 
-    @value(CompareQuantity<"<", 10>)
+    @value(CompareQuantity<"lt", 10>)
     lessThanEqualThreshold: boolean;
 
-    @value(CompareQuantity<"<=", 10>)
+    @value(CompareQuantity<"lte", 10>)
     atMostEqualThreshold: boolean;
 
-    @value(CompareQuantity<"<=", 9>)
+    @value(CompareQuantity<"lte", 9>)
     atMostLowerThreshold: boolean;
 
-    @value(CompareQuantity<">", 9>)
+    @value(CompareQuantity<"gt", 9>)
     greaterThanLowerThreshold: boolean;
 
-    @value(CompareQuantity<">", 10>)
+    @value(CompareQuantity<"gt", 10>)
     greaterThanEqualThreshold: boolean;
 
-    @value(CompareQuantity<">=", 10>)
+    @value(CompareQuantity<"gte", 10>)
     atLeastEqualThreshold: boolean;
 
-    @value(CompareQuantity<">=", 11>)
+    @value(CompareQuantity<"gte", 11>)
     atLeastHigherThreshold: boolean;
   }
 }

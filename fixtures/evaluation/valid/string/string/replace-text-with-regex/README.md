@@ -33,7 +33,7 @@ An application registers `regex-replace` to normalize an imported SKU. This tran
   "query": {
     "$transform": {
       "name": "regex-replace",
-      "value": {"$field": "$$CURRENT"},
+      "value": {"$get": "$$CURRENT"},
       "params": {"pattern": " +", "replacement": "-", "all": true}
     }
   }

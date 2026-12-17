@@ -20,6 +20,6 @@ namespace Output {
 
   @query(Versions.v0_1_0, #{ title: "Project single field objects" })
   @input(Input.Document)
-  @value(Each<Root<Input.DocumentItem[]>>)
+  @value($$INPUT<Input.DocumentItem[]>)
   model Result is ResultValueItem[];
 }

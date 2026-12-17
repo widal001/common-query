@@ -1,0 +1,13 @@
+{
+  "query": {
+    "commonQueryVersion": "0.1.0",
+    "query": {
+      "$divide": {
+        "value": 3,
+        "by": "0.0"
+      }
+    }
+  },
+  "input": {},
+  "error": "division by zero"
+}

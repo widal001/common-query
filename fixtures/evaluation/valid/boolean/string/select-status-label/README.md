@@ -17,8 +17,8 @@ false
   "commonQueryVersion": "0.1.0",
   "metadata": {"title": "Select status label"},
   "query": {
-    "$when": {
-      "condition": {"$field": "$$CURRENT"},
+    "$if": {
+      "condition": {"$get": "$$CURRENT"},
       "then": "active",
       "else": "inactive"
     }

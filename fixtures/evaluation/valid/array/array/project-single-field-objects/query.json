@@ -6,11 +6,11 @@
   "query": {
     "$each": {
       "items": {
-        "$field": "$$ROOT"
+        "$get": "$$INPUT"
       },
-      "map": {
+      "return": {
         "item_code": {
-          "$field": "item_code"
+          "$get": "item_code"
         }
       }
     }

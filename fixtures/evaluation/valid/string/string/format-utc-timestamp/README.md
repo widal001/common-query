@@ -34,7 +34,7 @@ Turn an ISO 8601 event timestamp into a short UTC label for a report.
   "query": {
     "$transform": {
       "name": "format-utc-timestamp",
-      "value": {"$field": "$$ROOT"},
+      "value": {"$get": "$$INPUT"},
       "params": {"pattern": "MMM dd, yyyy HH:mm 'UTC'", "locale": "en"}
     }
   }

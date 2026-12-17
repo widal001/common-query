@@ -21,7 +21,7 @@
     "$transform": {
       "name": "format-template",
       "value": {
-        "$field": "$$ROOT"
+        "$get": "$$INPUT"
       },
       "params": {
         "template": "{sku} — {name}"

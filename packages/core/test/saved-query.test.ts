@@ -51,7 +51,7 @@ function checkTransforms(
   if (Array.isArray(query)) {
     for (const expression of query)
       checkTransforms(expression, contracts, used);
-  } else if (query && typeof query === "object" && !("$const" in query)) {
+  } else if (query && typeof query === "object" && !("$literal" in query)) {
     if ("$transform" in query) {
       const call = query.$transform as {
         name: string;
@@ -84,7 +84,7 @@ function checkTransforms(
 }
 
 test("the public schema accepts general root expressions and optional declarations", () => {
-  for (const query of [null, false, 0, "", [], { $field: "$$ROOT" }]) {
+  for (const query of [null, false, 0, "", [], { $get: "$$INPUT" }]) {
     assert.ok(
       validateQuery({
         query,

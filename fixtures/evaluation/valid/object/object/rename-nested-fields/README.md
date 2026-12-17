@@ -20,8 +20,8 @@ Rename a field at its existing nesting level and copy the other field explicitly
   "metadata": {"title": "Rename nested fields"},
   "query": {
     "shipping": {
-      "zip": {"$field": "shipping.postal_code"},
-      "city": {"$field": "shipping.city"}
+      "zip": {"$get": "shipping.postal_code"},
+      "city": {"$get": "shipping.city"}
     }
   }
 }

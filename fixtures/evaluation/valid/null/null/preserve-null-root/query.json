@@ -4,6 +4,6 @@
     "title": "Preserve null root"
   },
   "query": {
-    "$field": "$$ROOT"
+    "$get": "$$INPUT"
   }
 }

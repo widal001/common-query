@@ -2,7 +2,7 @@ using CommonQuery.Semantics;
 
 namespace CommonQuery.Vocabulary;
 
-/** Order an array by a key. Equal keys keep their original order. */
+/** Sort by one or more keys in priority order. Null and missing keys tie for last in either direction. Equal rows retain their original order. */
 @expression(#{
   category: Category.collections,
   result: ResultShape.array,
@@ -15,22 +15,29 @@ model Sort {
 model SortArguments {
   /** The array to sort. */
   @evaluation(#{
+    expected: OperandShape.list,
     scope: EvaluationScope.enclosing,
     strategy: EvaluationStrategy.once,
   })
-  items: Expression;
+  items: ListExpression;
 
-  /** Compute a sort key for each item. Omit to use the item itself. */
+  /** A nonempty list of criteria. Each value expression must produce a number or string for present, non-null keys. Each criterion has an optional order (asc or desc). Omit by to sort the items themselves in ascending order. */
   @evaluation(#{
     scope: EvaluationScope.item,
     strategy: EvaluationStrategy.perItem,
   })
-  by?: Expression;
+  @minItems(1)
+  by?: SortCriterion[];
+}
 
-  /** Use asc for ascending order (default) or desc for descending order. */
-  @evaluation(#{
-    scope: EvaluationScope.enclosing,
-    strategy: EvaluationStrategy.literal,
-  })
+model SortCriterion {
+  value: SortKeyExpression;
   order?: "asc" | "desc";
+}
+
+union SortKeyExpression {
+  NumberExpression,
+  StringExpression,
+  null,
+  LiteralOf<null>,
 }

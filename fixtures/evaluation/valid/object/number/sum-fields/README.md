@@ -21,10 +21,10 @@ Add the materials and labor costs on an estimate.
   "query": {
     "$sum": [
       {
-        "$field": "materials"
+        "$get": "materials"
       },
       {
-        "$field": "labor"
+        "$get": "labor"
       }
     ]
   }

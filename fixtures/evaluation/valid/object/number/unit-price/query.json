@@ -1,0 +1,16 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Calculate a unit price"
+  },
+  "query": {
+    "$divide": {
+      "value": {
+        "$get": "total"
+      },
+      "by": {
+        "$get": "quantity"
+      }
+    }
+  }
+}

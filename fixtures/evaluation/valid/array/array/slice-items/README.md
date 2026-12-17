@@ -2,7 +2,7 @@
 
 [TypeSpec source](query.tsp)
 
-Take the middle two values using the draft end-exclusive slice syntax.
+Keep indices 1 and 2 by filtering on the zero-based index. The upper bound is exclusive.
 
 ## Input
 
@@ -18,7 +18,35 @@ Take the middle two values using the draft end-exclusive slice syntax.
   "metadata": {
     "title": "Take a range of array items"
   },
-  "query": {"$field": "$$ROOT[1:3]"}
+  "query": {
+    "$filter": {
+      "items": {
+        "$get": "$$INPUT"
+      },
+      "where": {
+        "$and": [
+          {
+            "$is": {
+              "left": {
+                "$get": "$$INDEX"
+              },
+              "operator": "gte",
+              "right": 1
+            }
+          },
+          {
+            "$is": {
+              "left": {
+                "$get": "$$INDEX"
+              },
+              "operator": "lt",
+              "right": 3
+            }
+          }
+        ]
+      }
+    }
+  }
 }
 ```
 

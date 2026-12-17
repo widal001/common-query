@@ -5,10 +5,10 @@
   },
   "query": {
     "sku": {
-      "$field": "item_code"
+      "$get": "item_code"
     },
     "quantity": {
-      "$field": "on_hand"
+      "$get": "on_hand"
     }
   }
 }

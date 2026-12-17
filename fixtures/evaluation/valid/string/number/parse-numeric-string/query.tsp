@@ -14,6 +14,6 @@ namespace Output {
 
   @query(Versions.v0_1_0, #{ title: "Parse a numeric string" })
   @input(Input.Document)
-  @value(Transform<Transforms.parseNumber, Root<string>>)
+  @value(Transform<Transforms.parseNumber, $$INPUT<string>>)
   scalar Result extends numeric;
 }

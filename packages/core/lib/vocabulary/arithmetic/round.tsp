@@ -15,10 +15,11 @@ model Round {
 model RoundArguments {
   /** The number to round. */
   @evaluation(#{
+    expected: OperandShape.numericValue,
     scope: EvaluationScope.enclosing,
     strategy: EvaluationStrategy.once,
   })
-  value: Expression;
+  value: NumericExpression;
 
   /** Number of decimal places. Defaults to zero. */
   @evaluation(#{

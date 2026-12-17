@@ -8,7 +8,7 @@ import "github.com/widal001/common-query/packages/go/runtime"
 
 query := map[string]any{
     "commonQueryVersion": "0.1.0",
-    "query": map[string]any{"$field": "$$ROOT[0]"},
+    "query": map[string]any{"$get": "$$INPUT[0]"},
 }
 output, present, err := commonquery.EvaluateQuery(query, []any{"A123"})
 // "A123", true, nil

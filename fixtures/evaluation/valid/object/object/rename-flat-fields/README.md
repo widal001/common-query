@@ -17,8 +17,8 @@ Rename supplier column names to the names used by the receiving API.
   "commonQueryVersion": "0.1.0",
   "metadata": {"title": "Rename flat fields"},
   "query": {
-    "sku": {"$field": "item_code"},
-    "quantity": {"$field": "on_hand"}
+    "sku": {"$get": "item_code"},
+    "quantity": {"$get": "on_hand"}
   }
 }
 ```

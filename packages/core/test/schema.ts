@@ -10,9 +10,13 @@ export const schema: AnySchemaObject & {
     "utf8",
   ),
 );
-export const validator = new Ajv2020();
+export const validator = new Ajv2020().addKeyword({
+  keyword: "x-metadata",
+  schemaType: "object",
+  valid: true,
+});
 export const validateQuery = validator.compile(schema);
 export const validateExpression = validator.compile({
-  $ref: "query.schema.json#/$defs/Expression",
+  $ref: "Query.json#/$defs/Expression",
 });
-assert.equal(schema.$id, "query.schema.json");
+assert.equal(schema.$id, "Query.json");

@@ -26,7 +26,7 @@ Convert an already-decoded string to a JSON number. An explicit conversion avoid
   "query": {
     "$transform": {
       "name": "parse-number",
-      "value": {"$field": "$$ROOT"}
+      "value": {"$get": "$$INPUT"}
     }
   }
 }

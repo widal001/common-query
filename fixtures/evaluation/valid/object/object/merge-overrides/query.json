@@ -27,10 +27,10 @@
       "name": "merge-objects",
       "value": [
         {
-          "$field": "defaults"
+          "$get": "defaults"
         },
         {
-          "$field": "overrides"
+          "$get": "overrides"
         }
       ],
       "params": {

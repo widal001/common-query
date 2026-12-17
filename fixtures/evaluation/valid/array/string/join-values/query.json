@@ -24,7 +24,7 @@
     "$transform": {
       "name": "join",
       "value": {
-        "$field": "$$ROOT"
+        "$get": "$$INPUT"
       },
       "params": {
         "separator": ", "

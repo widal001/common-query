@@ -4,6 +4,6 @@
     "title": "Read first sku"
   },
   "query": {
-    "$field": "[0].item_code"
+    "$get": "[0].item_code"
   }
 }

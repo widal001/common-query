@@ -1,0 +1,80 @@
+{
+  "sample": {
+    "$is": {
+      "left": {
+        "$get": "available"
+      },
+      "operator": "eq",
+      "right": true
+    }
+  },
+  "comparison1": {
+    "$not": {
+      "$is": {
+        "left": {
+          "$get": "quantity"
+        },
+        "operator": "eq",
+        "right": 1
+      }
+    }
+  },
+  "comparison2": {
+    "$is": {
+      "left": {
+        "$get": "quantity"
+      },
+      "operator": "lt",
+      "right": 1
+    }
+  },
+  "comparison3": {
+    "$is": {
+      "left": {
+        "$get": "quantity"
+      },
+      "operator": "lte",
+      "right": 1
+    }
+  },
+  "comparison4": {
+    "$is": {
+      "left": {
+        "$get": "quantity"
+      },
+      "operator": "gt",
+      "right": 1
+    }
+  },
+  "comparison5": {
+    "$is": {
+      "left": {
+        "$get": "quantity"
+      },
+      "operator": "gte",
+      "right": 1
+    }
+  },
+  "comparison6": {
+    "$is": {
+      "left": {
+        "$get": "quantity"
+      },
+      "operator": "in",
+      "right": [
+        1,
+        2
+      ]
+    }
+  },
+  "comparison7": {
+    "$is": {
+      "left": 1,
+      "operator": "in",
+      "right": [
+        1,
+        2
+      ]
+    }
+  }
+}

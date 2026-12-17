@@ -22,7 +22,7 @@ func evaluateSum(argument any, context Context) (any, error) {
 	}
 	total := new(big.Rat)
 	for _, item := range values {
-		if value.IsBlank(item) {
+		if item == nil || item == value.Missing {
 			continue
 		}
 		number, err := value.Decimal(item, context.Location)
@@ -40,8 +40,8 @@ func evaluateMultiply(argument any, context Context) (any, error) {
 		return nil, err
 	}
 	for _, item := range values {
-		if value.IsBlank(item) {
-			return value.Missing, nil
+		if item == nil || item == value.Missing {
+			return item, nil
 		}
 	}
 	result := big.NewRat(1, 1)

@@ -1,0 +1,21 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Calculate the remaining balance"
+  },
+  "query": {
+    "$subtract": {
+      "value": {
+        "$get": "balance"
+      },
+      "minus": [
+        {
+          "$get": "fee"
+        },
+        {
+          "$get": "payment"
+        }
+      ]
+    }
+  }
+}

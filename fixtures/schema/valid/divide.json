@@ -1,21 +1,21 @@
 {
   "sample": {
     "$divide": {
-      "dividend": {
-        "$field": "quantity"
+      "value": {
+        "$get": "quantity"
       },
-      "divisor": 2
+      "by": 2
     }
   },
   "nested": {
     "$divide": {
-      "dividend": {
+      "value": {
         "$sum": [
           4,
           2
         ]
       },
-      "divisor": 3
+      "by": 3
     }
   }
 }

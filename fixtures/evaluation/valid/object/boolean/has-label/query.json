@@ -5,7 +5,7 @@
   },
   "query": {
     "$exists": {
-      "$field": "label"
+      "$get": "label"
     }
   }
 }

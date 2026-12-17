@@ -26,7 +26,7 @@ Keep the first occurrence of each string and preserve its position relative to t
   "query": {
     "$transform": {
       "name": "unique-stable",
-      "value": {"$field": "$$ROOT"}
+      "value": {"$get": "$$INPUT"}
     }
   }
 }

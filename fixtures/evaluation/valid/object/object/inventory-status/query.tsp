@@ -16,7 +16,7 @@ namespace Output {
   @query(Versions.v0_1_0, #{ title: "Inventory status" })
   @input(Input.Document)
   model Result {
-    @value(When<Input.Document.available, "in stock", "out of stock">)
+    @value(If<Input.Document.available, "in stock", "out of stock">)
     status: unknown;
 
     @value(Input.Document.quantity)

@@ -31,7 +31,7 @@
     "$transform": {
       "name": "remove-path",
       "value": {
-        "$field": "$$ROOT"
+        "$get": "$$INPUT"
       },
       "params": {
         "path": [

@@ -6,27 +6,27 @@
   },
   "query": {
     "code": {
-      "$field": "sku"
+      "$get": "sku"
     },
     "location": {
-      "$when": {
+      "$if": {
         "condition": {
           "$exists": {
-            "$field": "bin"
+            "$get": "bin"
           }
         },
         "then": {
-          "$field": "bin"
+          "$get": "bin"
         }
       }
     },
     "labels": {
       "$each": {
         "items": {
-          "$field": "variants"
+          "$get": "variants"
         },
-        "map": {
-          "$field": "label"
+        "return": {
+          "$get": "label"
         }
       }
     }

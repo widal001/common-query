@@ -37,7 +37,7 @@ Total quantities per warehouse. The keys come from the input, so a fixed object 
   "query": {
     "$transform": {
       "name": "group-sum",
-      "value": {"$field": "$$ROOT"},
+      "value": {"$get": "$$INPUT"},
       "params": {"key": "warehouse", "amount": "quantity"}
     }
   }

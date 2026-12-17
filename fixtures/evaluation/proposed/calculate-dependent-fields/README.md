@@ -20,18 +20,44 @@ to show that reordering JSON keys should preserve the result.
   "metadata": {
     "title": "Calculate dependent invoice fields"
   },
-  "requires": { "features": ["target-references"] },
+  "requires": {
+    "features": [
+      "target-references"
+    ]
+  },
   "query": {
     "balanceDue": {
       "$subtract": {
-        "from": { "$field": "$$TARGET.total" },
-        "amounts": [{ "$field": "deposit" }]
+        "value": {
+          "$get": "$$TARGET.total"
+        },
+        "minus": [
+          {
+            "$get": "deposit"
+          }
+        ]
       }
     },
     "total": {
-      "$sum": [{ "$field": "$$TARGET.subtotal" }, { "$field": "tax" }]
+      "$sum": [
+        {
+          "$get": "$$TARGET.subtotal"
+        },
+        {
+          "$get": "tax"
+        }
+      ]
     },
-    "subtotal": { "$sum": [{ "$field": "materials" }, { "$field": "labor" }] }
+    "subtotal": {
+      "$sum": [
+        {
+          "$get": "materials"
+        },
+        {
+          "$get": "labor"
+        }
+      ]
+    }
   }
 }
 ```

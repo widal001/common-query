@@ -3,8 +3,8 @@
     "$round": {
       "value": {
         "$divide": {
-          "dividend": 7,
-          "divisor": 3
+          "value": 7,
+          "by": 3
         }
       },
       "places": 2

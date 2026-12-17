@@ -30,10 +30,18 @@ that scope. The runtimes still need to evaluate `$position`.
   "commonQueryVersion": "0.1.0",
   "query": {
     "$each": {
-      "items": {"$field": "activities"},
-      "map": {
-        "activityLetter": {"$position": {"format": "letter"}},
-        "description": {"$field": "description"}
+      "items": {
+        "$get": "activities"
+      },
+      "return": {
+        "activityLetter": {
+          "$position": {
+            "format": "letter"
+          }
+        },
+        "description": {
+          "$get": "description"
+        }
       }
     }
   }

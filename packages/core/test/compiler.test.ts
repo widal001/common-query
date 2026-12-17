@@ -17,7 +17,7 @@ test("compiles the shared inventory query", async (t) => {
       @value(Input.sku)
       code: string;
 
-      @value(When<Exists<Input.bin>, Input.bin>)
+      @value(If<Exists<Input.bin>, Input.bin>)
       location?: string;
 
       @value(Each<Input.variants, Variant.label>)
@@ -125,8 +125,8 @@ test("emits calculated field dependencies from the output root", async (t) => {
       metadata: {},
       requires: { features: ["target-references"] },
       query: {
-        code: { $field: "sku" },
-        label: { $field: "$$TARGET.code" },
+        code: { $get: "sku" },
+        label: { $get: "$$TARGET.code" },
       },
     },
   );
@@ -203,7 +203,7 @@ test("composes typed collection expressions", async (t) => {
     [],
   );
   const filtered = {
-    $filter: { items: { $field: "items" }, where: { $field: "ready" } },
+    $filter: { items: { $get: "items" }, where: { $get: "ready" } },
   };
   const read = async (file: string) =>
     JSON.parse(await readFile(join(output, file), "utf8"));
@@ -211,15 +211,18 @@ test("composes typed collection expressions", async (t) => {
     commonQueryVersion: "0.1.0",
     query: {
       items: {
-        $sort: { items: filtered, by: { $field: "score" }, order: "desc" },
+        $sort: {
+          items: filtered,
+          by: [{ value: { $get: "score" }, order: "desc" }],
+        },
       },
       count: { $count: filtered },
       anyReady: {
         $or: {
-          $each: { items: { $field: "items" }, map: { $field: "ready" } },
+          $each: { items: { $get: "items" }, return: { $get: "ready" } },
         },
       },
-      allFlags: { $and: { $field: "flags" } },
+      allFlags: { $and: { $get: "flags" } },
       both: { $and: [true, false] },
     },
   });
@@ -272,13 +275,13 @@ test("rejects a typed property path with a member from a different model", async
 
     @query(Versions.v0_1_0)
     @input(Entry)
-    @value(Property<Entry.item, Other.name>)
+    @value(Path<[Entry.item, Other.name]>)
     scalar DisplayName extends string;
   `,
   );
   assert.deepEqual(
     program.diagnostics.map(({ message }) => message),
-    ["Property member must belong to the source model."],
+    ["Path member must belong to the source model."],
   );
 });
 
@@ -300,7 +303,7 @@ test("checks source ownership and destination types and cardinality", async (t) 
       @input(Row) @value(Row.label) oneToMany: string[];
       @query(Versions.v0_1_0)
       @input(Row[])
-      @value(Each<Root<Row[]>>)
+      @value(Each<$$INPUT<Row[]>>)
       wrongItemType: { @value(Row.label) label: numeric }[];
     }
   `,
@@ -308,7 +311,7 @@ test("checks source ownership and destination types and cardinality", async (t) 
   assert.deepEqual(
     program.diagnostics.map(({ message }) => message),
     [
-      "Field reference does not belong to the query source model.",
+      "Get reference does not belong to the query source model.",
       "Expression type does not fit the query output.",
       "A list expression requires a list target.",
       "Expression type does not fit the query output.",
@@ -330,7 +333,7 @@ test("maps sub-model fields in array item scope and honors explicit values", asy
 
     @query(Versions.v0_1_0)
     @input(Row[])
-    @value(Each<Root<Row[]>>)
+    @value(Each<$$INPUT<Row[]>>)
     model Result is { details: Details }[];
   `,
   );
@@ -344,11 +347,11 @@ test("maps sub-model fields in array item scope and honors explicit values", asy
       commonQueryVersion: "0.1.0",
       query: {
         $each: {
-          items: { $field: "$$ROOT" },
-          map: {
+          items: { $get: "$$INPUT" },
+          return: {
             details: {
-              label: { $field: "name" },
-              address: { $field: "address" },
+              label: { $get: "name" },
+              address: { $get: "address" },
             },
           },
         },
@@ -384,7 +387,7 @@ test("rejects an array projection whose fields belong to a different input item"
 
     @query(Versions.v0_1_0)
     @input(Row[])
-    @value(Each<Root<Row[]>>)
+    @value(Each<$$INPUT<Row[]>>)
     model Result is {
       @value(Other.name) label: string;
     }[];
@@ -392,7 +395,7 @@ test("rejects an array projection whose fields belong to a different input item"
   );
   assert.deepEqual(
     program.diagnostics.map(({ message }) => message),
-    ["Field reference does not belong to the query source model."],
+    ["Get reference does not belong to the query source model."],
   );
 });
 
@@ -410,17 +413,17 @@ test("checks registered transform call types", async (t) => {
     namespace Output {
       @query(Versions.v0_1_0)
       @input(numeric)
-      @value(Transform<Text.repeat, Root<numeric>, #{ times: 2 }>)
+      @value(Transform<Text.repeat, $$INPUT<numeric>, #{ times: 2 }>)
       scalar WrongInput extends string;
 
       @query(Versions.v0_1_0)
       @input(string)
-      @value(Transform<Text.repeat, Root<string>, #{ times: "two" }>)
+      @value(Transform<Text.repeat, $$INPUT<string>, #{ times: "two" }>)
       scalar WrongParams extends string;
 
       @query(Versions.v0_1_0)
       @input(string)
-      @value(Transform<"unregistered", Root<string>>)
+      @value(Transform<"unregistered", $$INPUT<string>>)
       scalar UnknownTransform extends string;
     }
   `,

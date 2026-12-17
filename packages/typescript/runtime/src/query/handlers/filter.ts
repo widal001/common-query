@@ -19,8 +19,8 @@ export function evaluateFilter(
     throw new Error(`${location}: $filter expects a list`);
   return items.filter((item, index) => {
     const path = `${location}.$filter.where[${index}]`;
-    const matches = evaluate(argument.where, item, path);
-    if (matches === undefined) return false;
+    const matches = evaluate(argument.where, item, path, index);
+
     if (typeof matches !== "boolean")
       throw new Error(`${path}: expected a boolean`);
     return matches;

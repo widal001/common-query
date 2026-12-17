@@ -3,6 +3,8 @@ title: Runtimes
 description: Load and run CommonQuery queries.
 ---
 
+The playground runs TypeScript. The Python, Go, and TypeScript runtimes all run the same shared query examples in their test suites.
+
 | Language | Package or module | Evaluation |
 | --- | --- | --- |
 | TypeScript | `@common-query/runtime` | `evaluateQuery(query, input, transforms?)` |
@@ -20,7 +22,7 @@ set to `null`, the output keeps the null. `$exists` checks for presence, so
 ## Run an emitted query
 
 Put `Inventory.query.json` in your working directory and run the example
-for your language. Each one reads the file, runs it against
+with the preview runtime. It reads the file, runs it against
 `{"sku":"A123"}`, and prints `{"code":"A123"}`. The presence check lets
 an absent result produce no output while an explicit null prints `null`.
 [Generate the inventory query](/typespec/#compile-a-query)
@@ -37,61 +39,6 @@ const result = evaluateQuery(query, input);
 
 if (result.present) {
   console.log(serializeData(result.value));
-}
-```
-
-### Python
-
-```python
-from pathlib import Path
-
-from common_query import evaluate_query, parse_data, serialize_data
-
-query = parse_data(Path("Inventory.query.json").read_text(encoding="utf-8"))
-data = parse_data('{"sku":"A123"}')
-result = evaluate_query(query, data)
-
-if result.present:
-    print(serialize_data(result.value))
-```
-
-### Go
-
-```go
-package main
-
-import (
-    "fmt"
-    "log"
-    "os"
-
-    "github.com/widal001/common-query/packages/go/runtime"
-)
-
-func main() {
-    source, err := os.ReadFile("Inventory.query.json")
-    if err != nil {
-        log.Fatal(err)
-    }
-    query, err := commonquery.ParseData(source)
-    if err != nil {
-        log.Fatal(err)
-    }
-    input, err := commonquery.ParseData([]byte(`{"sku":"A123"}`))
-    if err != nil {
-        log.Fatal(err)
-    }
-    value, present, err := commonquery.EvaluateQuery(query, input)
-    if err != nil {
-        log.Fatal(err)
-    }
-    if present {
-        serialized, err := commonquery.SerializeData(value)
-        if err != nil {
-            log.Fatal(err)
-        }
-        fmt.Println(string(serialized))
-    }
 }
 ```
 
@@ -114,3 +61,7 @@ If your data comes from CSV, YAML, or XML, parse it into values the
 runtime can work with first. For example, turn a CSV into an array of
 row objects, then pass that array to the same query you'd use with a
 JSON array. You can plug in your own format for that.
+
+## Numeric precision
+
+Arithmetic accepts numbers and decimal strings such as `"19.95"`. Each operation returns a finite JSON number. Chained calculations can lose precision when an intermediate result is converted to binary64. Use `$round` to choose decimal places. Ties round away from zero. Division by zero and empty numeric strings are errors.

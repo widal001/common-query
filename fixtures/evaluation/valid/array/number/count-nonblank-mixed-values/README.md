@@ -26,36 +26,54 @@ Define populated values for this report as present, non-null, and neither an emp
     "title": "Count nonblank mixed values"
   },
   "requires": {
-    "features": ["filter"]
+    "features": [
+      "filter"
+    ]
   },
   "query": {
     "$count": {
       "$filter": {
-        "items": {"$field": "$$ROOT"},
+        "items": {
+          "$get": "$$INPUT"
+        },
         "where": {
           "$and": [
             {
-              "$exists": {"$field": "$$CURRENT"}
-            },
-            {
-              "$compare": {
-                "value": {"$field": "$$CURRENT"},
-                "op": "!=",
-                "to": null
+              "$exists": {
+                "$get": "$$CURRENT"
               }
             },
             {
-              "$compare": {
-                "value": {"$field": "$$CURRENT"},
-                "op": "!=",
-                "to": ""
+              "$not": {
+                "$is": {
+                  "left": {
+                    "$get": "$$CURRENT"
+                  },
+                  "operator": "eq",
+                  "right": null
+                }
               }
             },
             {
-              "$compare": {
-                "value": {"$field": "$$CURRENT"},
-                "op": "!=",
-                "to": []
+              "$not": {
+                "$is": {
+                  "left": {
+                    "$get": "$$CURRENT"
+                  },
+                  "operator": "eq",
+                  "right": ""
+                }
+              }
+            },
+            {
+              "$not": {
+                "$is": {
+                  "left": {
+                    "$get": "$$CURRENT"
+                  },
+                  "operator": "eq",
+                  "right": []
+                }
               }
             }
           ]

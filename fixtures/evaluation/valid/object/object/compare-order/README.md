@@ -20,59 +20,75 @@ Check a stock count against lower, equal, and higher thresholds. The equal cases
   },
   "query": {
     "lessThanHigherThreshold": {
-      "$compare": {
-        "value": {"$field": "quantity"},
-        "op": "<",
-        "to": 11
+      "$is": {
+        "left": {
+          "$get": "quantity"
+        },
+        "operator": "lt",
+        "right": 11
       }
     },
     "lessThanEqualThreshold": {
-      "$compare": {
-        "value": {"$field": "quantity"},
-        "op": "<",
-        "to": 10
+      "$is": {
+        "left": {
+          "$get": "quantity"
+        },
+        "operator": "lt",
+        "right": 10
       }
     },
     "atMostEqualThreshold": {
-      "$compare": {
-        "value": {"$field": "quantity"},
-        "op": "<=",
-        "to": 10
+      "$is": {
+        "left": {
+          "$get": "quantity"
+        },
+        "operator": "lte",
+        "right": 10
       }
     },
     "atMostLowerThreshold": {
-      "$compare": {
-        "value": {"$field": "quantity"},
-        "op": "<=",
-        "to": 9
+      "$is": {
+        "left": {
+          "$get": "quantity"
+        },
+        "operator": "lte",
+        "right": 9
       }
     },
     "greaterThanLowerThreshold": {
-      "$compare": {
-        "value": {"$field": "quantity"},
-        "op": ">",
-        "to": 9
+      "$is": {
+        "left": {
+          "$get": "quantity"
+        },
+        "operator": "gt",
+        "right": 9
       }
     },
     "greaterThanEqualThreshold": {
-      "$compare": {
-        "value": {"$field": "quantity"},
-        "op": ">",
-        "to": 10
+      "$is": {
+        "left": {
+          "$get": "quantity"
+        },
+        "operator": "gt",
+        "right": 10
       }
     },
     "atLeastEqualThreshold": {
-      "$compare": {
-        "value": {"$field": "quantity"},
-        "op": ">=",
-        "to": 10
+      "$is": {
+        "left": {
+          "$get": "quantity"
+        },
+        "operator": "gte",
+        "right": 10
       }
     },
     "atLeastHigherThreshold": {
-      "$compare": {
-        "value": {"$field": "quantity"},
-        "op": ">=",
-        "to": 11
+      "$is": {
+        "left": {
+          "$get": "quantity"
+        },
+        "operator": "gte",
+        "right": 11
       }
     }
   }

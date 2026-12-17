@@ -11,8 +11,9 @@ namespace CommonQuery.Vocabulary;
 model Or {
   /** An expression producing an array of booleans. */
   @evaluation(#{
+    expected: OperandShape.booleanList,
     scope: EvaluationScope.enclosing,
     strategy: EvaluationStrategy.once,
   })
-  $or: Expression;
+  $or: BooleanListExpression;
 }

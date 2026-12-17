@@ -46,7 +46,7 @@ namespace Output {
     @value(Input.Row.sku)
     code: string;
 
-    @value(When<Exists<Input.Row.bin>, Input.Row.bin>)
+    @value(If<Exists<Input.Row.bin>, Input.Row.bin>)
     location?: string;
 
     @value(Each<Input.Row.variants, Input.Variant.label>)
@@ -65,19 +65,19 @@ namespace Output {
     "version": "2.0.0"
   },
   "query": {
-    "code": {"$field": "sku"},
+    "code": {"$get": "sku"},
     "location": {
-      "$when": {
+      "$if": {
         "condition": {
-          "$exists": {"$field": "bin"}
+          "$exists": {"$get": "bin"}
         },
-        "then": {"$field": "bin"}
+        "then": {"$get": "bin"}
       }
     },
     "labels": {
       "$each": {
-        "items": {"$field": "variants"},
-        "map": {"$field": "label"}
+        "items": {"$get": "variants"},
+        "return": {"$get": "label"}
       }
     }
   }
@@ -90,10 +90,7 @@ namespace Output {
 {
   "sku": "A123",
   "bin": "",
-  "variants": [
-    {"label": "Small"},
-    {"label": "Large"}
-  ]
+  "variants": [{"label": "Small"}, {"label": "Large"}]
 }
 ```
 
@@ -107,12 +104,12 @@ namespace Output {
 }
 ```
 
-[Shared evaluation fixture](https://github.com/widal001/common-query/tree/main/fixtures/evaluation/valid/object/object/inventory)
+[Try a related example with `$if`](/expressions/if/#try-it-out)
 
 ## Rename fields in every row
 
 If your input is a list of rows, you can use a named array model for the
-result. `Root<Input.Row[]>` gives `Each` the whole list. Inside the item
+result. `$$INPUT<Input.Row[]>` selects the list. The compiler infers `$each` from the mapped result type. Inside the item
 model, `@value(Input.Row.item_code)` reads from the row you're on. This
 works with JSON arrays and with CSV rows once you've decoded them into
 the same shape.
@@ -135,7 +132,7 @@ namespace Input {
 namespace Output {
   @query(Versions.v0_1_0, #{ title: "Rename fields per object" })
   @input(Input.Row[])
-  @value(Each<Root<Input.Row[]>>)
+  @value($$INPUT<Input.Row[]>)
   model Result
     is {
       @value(Input.Row.item_code)
@@ -157,10 +154,10 @@ namespace Output {
   },
   "query": {
     "$each": {
-      "items": {"$field": "$$ROOT"},
-      "map": {
-        "sku": {"$field": "item_code"},
-        "units": {"$field": "quantity"}
+      "items": {"$get": "$$INPUT"},
+      "return": {
+        "sku": {"$get": "item_code"},
+        "units": {"$get": "quantity"}
       }
     }
   }
@@ -170,22 +167,16 @@ namespace Output {
 ### Input
 
 ```json
-[
-  {"item_code": "A123", "quantity": 4},
-  {"item_code": "B456", "quantity": 12}
-]
+[{"item_code": "A123", "quantity": 4}, {"item_code": "B456", "quantity": 12}]
 ```
 
 ### Output
 
 ```json
-[
-  {"sku": "A123", "units": 4},
-  {"sku": "B456", "units": 12}
-]
+[{"sku": "A123", "units": 4}, {"sku": "B456", "units": 12}]
 ```
 
-[Shared evaluation fixture](https://github.com/widal001/common-query/tree/main/fixtures/evaluation/valid/array/array/rename-fields-per-object)
+[Try a related example with `$each`](/expressions/each/#try-it-out)
 
 ## Sum a field across invoice lines
 
@@ -233,12 +224,8 @@ namespace Output {
   "query": {
     "$sum": {
       "$each": {
-        "items": {
-          "$field": "lines"
-        },
-        "map": {
-          "$field": "amount"
-        }
+        "items": { "$get": "lines" },
+        "return": { "$get": "amount" }
       }
     }
   }
@@ -257,7 +244,7 @@ namespace Output {
 42.25
 ```
 
-[Shared evaluation fixture](https://github.com/widal001/common-query/tree/main/fixtures/evaluation/valid/object/number/sum-nested-row-field)
+[Try a related example with `$sum`](/expressions/sum/#try-it-out)
 
 ## Check text with a registered transform
 
@@ -291,7 +278,7 @@ namespace Output {
     #{ title: "Check whether a string contains text" }
   )
   @input(Input.Document)
-  @value(Transform<TextTransforms.containsText, Current<string>, #{ text: "A123" }>)
+  @value(Transform<TextTransforms.containsText, $$CURRENT<string>, #{ text: "A123" }>)
   scalar Result extends boolean;
 }
 ```
@@ -317,7 +304,7 @@ namespace Output {
   "query": {
     "$transform": {
       "name": "contains-text",
-      "value": {"$field": "$$CURRENT"},
+      "value": {"$get": "$$CURRENT"},
       "params": {"text": "A123"}
     }
   }
@@ -336,10 +323,8 @@ namespace Output {
 true
 ```
 
-[Shared evaluation fixture](https://github.com/widal001/common-query/tree/main/fixtures/evaluation/valid/string/boolean/contains-text)
+[Try a related example with `$transform`](/expressions/transform/#try-it-out)
 
 ## More examples
 
-Browse the [fixture index](https://github.com/widal001/common-query/blob/main/fixtures/evaluation/valid/README.md)
-for filtering, sorting, comparisons, and other operations. Each fixture includes
-its TypeSpec source, emitted query, input, and expected output.
+Browse the [expression index](/expressions/) for filtering, sorting, comparisons and other operations. Each page includes a runnable example, TypeSpec usage and the generated schema.

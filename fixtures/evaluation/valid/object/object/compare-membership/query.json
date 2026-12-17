@@ -5,41 +5,41 @@
   },
   "query": {
     "regionAllowed": {
-      "$compare": {
-        "value": {
-          "$field": "region"
+      "$is": {
+        "left": {
+          "$get": "region"
         },
-        "op": "in",
-        "to": {
-          "$field": "allowedRegions"
+        "operator": "in",
+        "right": {
+          "$get": "allowedRegions"
         }
       }
     },
     "centralAllowed": {
-      "$compare": {
-        "value": "central",
-        "op": "in",
-        "to": {
-          "$field": "allowedRegions"
+      "$is": {
+        "left": "central",
+        "operator": "in",
+        "right": {
+          "$get": "allowedRegions"
         }
       }
     },
     "listContainsEast": {
-      "$compare": {
-        "value": {
-          "$field": "allowedRegions"
-        },
-        "op": "contains",
-        "to": "east"
+      "$is": {
+        "left": "east",
+        "operator": "in",
+        "right": {
+          "$get": "allowedRegions"
+        }
       }
     },
     "listContainsCentral": {
-      "$compare": {
-        "value": {
-          "$field": "allowedRegions"
-        },
-        "op": "contains",
-        "to": "central"
+      "$is": {
+        "left": "central",
+        "operator": "in",
+        "right": {
+          "$get": "allowedRegions"
+        }
       }
     }
   }

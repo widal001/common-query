@@ -5,7 +5,7 @@
   },
   "query": {
     "sku": {
-      "$field": "$$CURRENT"
+      "$get": "$$CURRENT"
     }
   }
 }

@@ -5,7 +5,7 @@
   },
   "query": {
     "$count": {
-      "$field": "lines"
+      "$get": "lines"
     }
   }
 }

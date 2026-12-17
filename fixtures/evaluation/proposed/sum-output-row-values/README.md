@@ -30,17 +30,19 @@ Return each calculated line total and reuse the resulting output array to comput
     "title": "Return calculated rows and sum their values"
   },
   "requires": {
-    "features": ["target-references"]
+    "features": [
+      "target-references"
+    ]
   },
   "query": {
     "total": {
       "$sum": {
         "$each": {
           "items": {
-            "$field": "$$TARGET.lines"
+            "$get": "$$TARGET.lines"
           },
-          "map": {
-            "$field": "lineTotal"
+          "return": {
+            "$get": "lineTotal"
           }
         }
       }
@@ -48,16 +50,16 @@ Return each calculated line total and reuse the resulting output array to comput
     "lines": {
       "$each": {
         "items": {
-          "$field": "lines"
+          "$get": "lines"
         },
-        "map": {
+        "return": {
           "lineTotal": {
             "$multiply": [
               {
-                "$field": "quantity"
+                "$get": "quantity"
               },
               {
-                "$field": "unitPrice"
+                "$get": "unitPrice"
               }
             ]
           }

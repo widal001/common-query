@@ -17,6 +17,6 @@ namespace Output {
     #{ title: "Convert a UTC timestamp to epoch seconds" }
   )
   @input(Input.Document)
-  @value(Transform<Transforms.parseUtcTimestamp, Root<string>>)
+  @value(Transform<Transforms.parseUtcTimestamp, $$INPUT<string>>)
   scalar Result extends numeric;
 }

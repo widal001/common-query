@@ -16,7 +16,7 @@ Return just the quantity from a record.
 {
   "commonQueryVersion": "0.1.0",
   "metadata": {"title": "Read count"},
-  "query": {"$field": "quantity"}
+  "query": {"$get": "quantity"}
 }
 ```
 

@@ -16,7 +16,7 @@
     "$transform": {
       "name": "parse-boolean",
       "value": {
-        "$field": "$$ROOT"
+        "$get": "$$INPUT"
       }
     }
   }

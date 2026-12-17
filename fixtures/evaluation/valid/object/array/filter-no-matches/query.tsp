@@ -20,6 +20,6 @@ namespace Output {
     #{ features: #["filter"] }
   )
   @input(Input.Document)
-  @value(Filter<Input.Document.rows, Input.DocumentRowsItem.include>)
+  @value(Filter<Input.Document.rows, Is<Input.DocumentRowsItem.include, Op.eq, true>>)
   model Result is unknown[];
 }

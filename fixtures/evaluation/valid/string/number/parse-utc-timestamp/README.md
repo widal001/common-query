@@ -28,7 +28,7 @@ Convert an ISO 8601 UTC timestamp to seconds since the Unix epoch for an event e
   "query": {
     "$transform": {
       "name": "parse-utc-timestamp",
-      "value": {"$field": "$$ROOT"}
+      "value": {"$get": "$$INPUT"}
     }
   }
 }

@@ -6,14 +6,14 @@
   "query": {
     "$each": {
       "items": {
-        "$field": "$$ROOT"
+        "$get": "$$INPUT"
       },
-      "map": {
+      "return": {
         "sku": {
-          "$field": "item_code"
+          "$get": "item_code"
         },
         "units": {
-          "$field": "quantity"
+          "$get": "quantity"
         }
       }
     }

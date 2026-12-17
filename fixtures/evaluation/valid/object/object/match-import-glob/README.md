@@ -34,21 +34,21 @@ An application registers `glob-match` to select CSV files directly under `inboun
     "topLevelCsv": {
       "$transform": {
         "name": "glob-match",
-        "value": {"$field": "topLevelCsv"},
+        "value": {"$get": "topLevelCsv"},
         "params": {"pattern": "inbound/*.csv"}
       }
     },
     "nestedCsv": {
       "$transform": {
         "name": "glob-match",
-        "value": {"$field": "nestedCsv"},
+        "value": {"$get": "nestedCsv"},
         "params": {"pattern": "inbound/*.csv"}
       }
     },
     "topLevelJson": {
       "$transform": {
         "name": "glob-match",
-        "value": {"$field": "topLevelJson"},
+        "value": {"$get": "topLevelJson"},
         "params": {"pattern": "inbound/*.csv"}
       }
     }

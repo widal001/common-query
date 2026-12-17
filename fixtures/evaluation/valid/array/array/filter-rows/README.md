@@ -18,18 +18,26 @@ Keep rows with quantity below 10. `$filter` evaluates its predicate in each row'
 ```json
 {
   "commonQueryVersion": "0.1.0",
-  "metadata": {"title": "Filter rows"},
+  "metadata": {
+    "title": "Filter rows"
+  },
   "requires": {
-    "features": ["filter"]
+    "features": [
+      "filter"
+    ]
   },
   "query": {
     "$filter": {
-      "items": {"$field": "$$ROOT"},
+      "items": {
+        "$get": "$$INPUT"
+      },
       "where": {
-        "$compare": {
-          "value": {"$field": "quantity"},
-          "op": "<",
-          "to": 10
+        "$is": {
+          "left": {
+            "$get": "quantity"
+          },
+          "operator": "lt",
+          "right": 10
         }
       }
     }

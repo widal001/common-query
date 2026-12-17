@@ -35,7 +35,7 @@ namespace Output {
   @value(
     Transform<
       Transforms.enrichByLookup,
-      Root<Input.Document>,
+      $$INPUT<Input.Document>,
       #{ key: "sku", into: "productName" }
     >
   )

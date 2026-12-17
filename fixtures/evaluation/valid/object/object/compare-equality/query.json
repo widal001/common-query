@@ -5,39 +5,43 @@
   },
   "query": {
     "isShipped": {
-      "$compare": {
-        "value": {
-          "$field": "status"
+      "$is": {
+        "left": {
+          "$get": "status"
         },
-        "op": "=",
-        "to": "shipped"
+        "operator": "eq",
+        "right": "shipped"
       }
     },
     "isPending": {
-      "$compare": {
-        "value": {
-          "$field": "status"
+      "$is": {
+        "left": {
+          "$get": "status"
         },
-        "op": "=",
-        "to": "pending"
+        "operator": "eq",
+        "right": "pending"
       }
     },
     "isNotPending": {
-      "$compare": {
-        "value": {
-          "$field": "status"
-        },
-        "op": "!=",
-        "to": "pending"
+      "$not": {
+        "$is": {
+          "left": {
+            "$get": "status"
+          },
+          "operator": "eq",
+          "right": "pending"
+        }
       }
     },
     "isNotShipped": {
-      "$compare": {
-        "value": {
-          "$field": "status"
-        },
-        "op": "!=",
-        "to": "shipped"
+      "$not": {
+        "$is": {
+          "left": {
+            "$get": "status"
+          },
+          "operator": "eq",
+          "right": "shipped"
+        }
       }
     }
   }

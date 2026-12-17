@@ -15,10 +15,10 @@ namespace Output {
   @query(Versions.v0_1_0, #{ title: "Convert text to upper and lower case" })
   @input(Input.Document)
   model Result {
-    @value(Transform<Transforms.uppercase, Current<string>>)
+    @value(Transform<Transforms.uppercase, $$CURRENT<string>>)
     displayCode: string;
 
-    @value(Transform<Transforms.lowercase, Current<string>>)
+    @value(Transform<Transforms.lowercase, $$CURRENT<string>>)
     lookupKey: string;
   }
 }

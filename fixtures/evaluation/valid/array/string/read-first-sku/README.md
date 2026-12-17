@@ -19,7 +19,7 @@ Read a field from the first record using a root array index.
 {
   "commonQueryVersion": "0.1.0",
   "metadata": {"title": "Read first sku"},
-  "query": {"$field": "[0].item_code"}
+  "query": {"$get": "[0].item_code"}
 }
 ```
 

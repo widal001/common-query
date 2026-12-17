@@ -22,7 +22,7 @@
     "$transform": {
       "name": "format-decimal",
       "value": {
-        "$field": "$$ROOT"
+        "$get": "$$INPUT"
       },
       "params": {
         "places": 2

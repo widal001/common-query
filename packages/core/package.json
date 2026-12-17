@@ -31,10 +31,10 @@
     "access": "public"
   },
   "scripts": {
-    "build": "pnpm run build:emitter && pnpm run build:schema && pnpm run build:reference",
+    "build": "pnpm run build:emitter && pnpm run build:schema",
     "build:reference": "node reference/build.mjs",
     "build:emitter": "tsc -p tsconfig.json",
-    "build:schema": "tsp compile schema",
+    "build:schema": "tsp compile schema && pnpm run build:reference",
     "test": "pnpm run build && tsc -p test/tsconfig.json && vitest run"
   },
   "peerDependencies": {

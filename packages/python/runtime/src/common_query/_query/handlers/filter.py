@@ -19,9 +19,7 @@ def evaluate_filter(argument: Any, context: EvaluationContext) -> Any:
     result = []
     for index, item in enumerate(items):
         path = f"{location}.$filter.where[{index}]"
-        matches = context.evaluate(argument["where"], item, path)
-        if matches is MISSING:
-            continue
+        matches = context.evaluate(argument["where"], item, path, index)
         if not isinstance(matches, bool):
             raise TypeError(f"{path}: expected a boolean")
         if matches:

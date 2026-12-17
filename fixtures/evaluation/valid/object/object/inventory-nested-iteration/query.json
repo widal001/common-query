@@ -7,26 +7,26 @@
     "bins": {
       "$each": {
         "items": {
-          "$field": "warehouses"
+          "$get": "warehouses"
         },
-        "map": {
+        "return": {
           "name": {
-            "$field": "name"
+            "$get": "name"
           },
           "codes": {
             "$each": {
               "items": {
-                "$field": "items"
+                "$get": "items"
               },
-              "map": {
-                "$when": {
+              "return": {
+                "$if": {
                   "condition": {
                     "$exists": {
-                      "$field": "sku"
+                      "$get": "sku"
                     }
                   },
                   "then": {
-                    "$field": "sku"
+                    "$get": "sku"
                   },
                   "else": "unassigned"
                 }

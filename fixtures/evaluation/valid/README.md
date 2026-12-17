@@ -10,6 +10,8 @@ All cases run in TypeScript, Python, and Go. The test hosts supply the transform
 
 ## Select and inspect values
 
+- [Check for a label](object/boolean/has-label/README.md) (object → boolean)
+  Check whether the label is present. Remove the key to return false.
 - [Check which fields exist](object/object/inventory-presence/README.md) (object → object)
   Distinguish missing inventory fields from explicit nulls and empty values.
 - [Compare equality and inequality](object/object/compare-equality/README.md) (object → object)
@@ -69,6 +71,8 @@ All cases run in TypeScript, Python, and Go. The test hosts supply the transform
   Apply deployment overrides on top of default settings.
 - [Project fields and map a nested list](object/object/inventory/README.md) (object → object)
   Build a catalog record with a SKU, optional location, and variant labels.
+- [Keep answered form fields](object/object/form-answers/README.md) (object → object)
+  Keep an explicit false answer. Remove answer from the input to omit it. Empty flags satisfy every condition and satisfy no individual condition. The literal object stays data.
 - [Construct nested objects and lists](object/object/inventory-nested-output/README.md) (object → object)
   Build a warehouse record with nested metadata and a list of selected values.
 - [Omit missing fields and preserve explicit blanks](object/object/missing-and-blank/README.md) (object → object)
@@ -116,6 +120,8 @@ All cases run in TypeScript, Python, and Go. The test hosts supply the transform
   Combine lines from several orders into one shipment list.
 - [Slice a range of items](array/array/slice-items/README.md) (array → array)
   Preview a short window of rows from an export.
+- [Sort by priority, then name](array/array/sort-priority/README.md) (array → array)
+  Sort higher priorities first. When priorities tie, sort by name in ascending order.
 - [Sort rows by a field](array/array/sort-rows/README.md) (array → array)
   Show the lowest-stock items first.
 - [Sort rows descending and preserve ties](array/array/sort-rows-descending/README.md) (array → array)
@@ -131,7 +137,13 @@ All cases run in TypeScript, Python, and Go. The test hosts supply the transform
 
 - [Calculate a field in an object projection](object/object/convert-units/README.md) (object → object)
   Export package weights in grams.
-- [Count nonblank items in a nested array](object/number/count-nested-items/README.md) (object → number)
+- [Calculate the remaining balance](object/number/remaining-balance/README.md) (object → number)
+  Subtract each amount from a starting value. An empty list leaves it unchanged.
+- [Calculate a unit price](object/number/unit-price/README.md) (object → number)
+  Divide one number by another. A zero divisor raises an error.
+- [Arithmetic boundaries](object/object/arithmetic-boundaries/README.md) (object → object)
+  Divide one by three and subtract an empty list. The missing adjustment causes both dependent fields to be omitted.
+- [Count items in a nested array](object/number/count-nested-items/README.md) (object → number)
   Count all line item positions on an order, including an explicit null.
 - [Add values from sibling fields](object/number/sum-fields/README.md) (object → number)
   Add materials and labor costs on an estimate.
@@ -149,7 +161,7 @@ All cases run in TypeScript, Python, and Go. The test hosts supply the transform
   Total inventory adjustments, including deductions.
 - [Sum a field across rows](array/number/sum-rows/README.md) (array → number)
   Total the units across inventory rows.
-- [Count nonblank items in a mixed array](array/number/count-nonblank-mixed-values/README.md) (array → number)
+- [Count items in a mixed array](array/number/count-nonblank-mixed-values/README.md) (array → number)
   Count populated answers in a decoded list, including zero and false.
 - [Convert units on a scalar input](number/number/convert-kilograms-to-grams/README.md) (number → number)
   Convert a standalone package weight to grams.
@@ -160,6 +172,8 @@ See the [proposed output dependency cases](../proposed/README.md) for calculatio
 
 ## Choose, convert, and format values
 
+- [Return a fixed label](string/string/fixed-label/README.md) (string → string)
+  Return the same label regardless of the input.
 - [Select a branch and omit an absent result](object/object/inventory-branch-selection/README.md) (object → object)
   Emit a status field only when its condition selects a value.
 - [Select an alternative branch](object/object/inventory-status/README.md) (object → object)

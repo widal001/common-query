@@ -6,12 +6,12 @@
   "query": {
     "$each": {
       "items": {
-        "$field": "$$ROOT"
+        "$get": "$$INPUT"
       },
-      "map": {
+      "return": {
         "$multiply": [
           {
-            "$field": "$$CURRENT"
+            "$get": "$$CURRENT"
           },
           2
         ]

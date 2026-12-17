@@ -17,7 +17,7 @@ namespace Output {
   @value(
     Transform<
       Transforms.formatUtcTimestamp,
-      Root<string>,
+      $$INPUT<string>,
       #{ pattern: "MMM dd, yyyy HH:mm 'UTC'", locale: "en" }
     >
   )

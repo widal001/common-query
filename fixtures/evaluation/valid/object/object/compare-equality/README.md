@@ -20,31 +20,43 @@ Check whether an order status matches or differs from a known status.
   },
   "query": {
     "isShipped": {
-      "$compare": {
-        "value": {"$field": "status"},
-        "op": "=",
-        "to": "shipped"
+      "$is": {
+        "left": {
+          "$get": "status"
+        },
+        "operator": "eq",
+        "right": "shipped"
       }
     },
     "isPending": {
-      "$compare": {
-        "value": {"$field": "status"},
-        "op": "=",
-        "to": "pending"
+      "$is": {
+        "left": {
+          "$get": "status"
+        },
+        "operator": "eq",
+        "right": "pending"
       }
     },
     "isNotPending": {
-      "$compare": {
-        "value": {"$field": "status"},
-        "op": "!=",
-        "to": "pending"
+      "$not": {
+        "$is": {
+          "left": {
+            "$get": "status"
+          },
+          "operator": "eq",
+          "right": "pending"
+        }
       }
     },
     "isNotShipped": {
-      "$compare": {
-        "value": {"$field": "status"},
-        "op": "!=",
-        "to": "shipped"
+      "$not": {
+        "$is": {
+          "left": {
+            "$get": "status"
+          },
+          "operator": "eq",
+          "right": "shipped"
+        }
       }
     }
   }

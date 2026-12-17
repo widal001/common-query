@@ -2,7 +2,7 @@
 
 [TypeSpec source](query.tsp)
 
-Each variant reads its own label. A missing item label becomes a null in place, with no fallback to the outer record. Each without a map returns its source list.
+Each variant reads its own label. A missing item label becomes a null in place, with no fallback to the outer record. A direct reference preserves the original list.
 
 ## Input
 
@@ -22,18 +22,22 @@ Each variant reads its own label. A missing item label becomes a null in place, 
 ```json
 {
   "commonQueryVersion": "0.1.0",
-  "metadata": {"title": "Inventory variant scope"},
+  "metadata": {
+    "title": "Inventory variant scope"
+  },
   "query": {
     "labels": {
       "$each": {
-        "items": {"$field": "variants"},
-        "map": {"$field": "label"}
+        "items": {
+          "$get": "variants"
+        },
+        "return": {
+          "$get": "label"
+        }
       }
     },
     "originalVariants": {
-      "$each": {
-        "items": {"$field": "variants"}
-      }
+      "$get": "variants"
     }
   }
 }

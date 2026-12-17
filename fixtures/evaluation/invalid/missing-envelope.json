@@ -1,6 +1,6 @@
 {
   "query": {
-    "$field": "$$ROOT"
+    "$get": "$$INPUT"
   },
   "input": null,
   "error": "expected a query object"

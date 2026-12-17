@@ -25,7 +25,7 @@ namespace Output {
     @value(Input.Row.sku)
     code: string;
 
-    @value(When<Exists<Input.Row.bin>, Input.Row.bin>)
+    @value(If<Exists<Input.Row.bin>, Input.Row.bin>)
     location?: string;
 
     @value(Each<Input.Row.variants, Input.Variant.label>)

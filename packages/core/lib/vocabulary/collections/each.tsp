@@ -17,15 +17,17 @@ model Each {
 model EachArguments {
   /** Evaluate the source array in the enclosing scope. */
   @evaluation(#{
+    expected: OperandShape.list,
     scope: EvaluationScope.enclosing,
     strategy: EvaluationStrategy.once,
   })
-  items: Expression;
+  items: ListExpression;
 
   /** Evaluate once per item. Omit to keep the original items. */
   @evaluation(#{
+    expected: OperandShape.anyValue,
     scope: EvaluationScope.item,
     strategy: EvaluationStrategy.perItem,
   })
-  map?: Expression;
+  `return`?: Expression;
 }

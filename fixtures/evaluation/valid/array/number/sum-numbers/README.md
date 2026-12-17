@@ -17,7 +17,7 @@ Total a decoded array of numbers.
   "commonQueryVersion": "0.1.0",
   "metadata": {"title": "Sum numbers"},
   "query": {
-    "$sum": {"$field": "$$ROOT"}
+    "$sum": {"$get": "$$INPUT"}
   }
 }
 ```

@@ -13,7 +13,7 @@ namespace CommonQuery.Expr;
  *
  * Emitted expression
  * ```json
- * {"$field":"labels[0]"}
+ * {"$get":"labels[0]"}
  * ```
  *
  * Input `{"labels":["small","large"]}` gives you `"small"`.
@@ -26,12 +26,12 @@ model Item<Source extends ModelProperty, Index extends valueof int32> {}
  *
  * @example Use this expression in `@value`
  * ```typespec
- * alias FirstTwo = Slice<Root<string[]>, 0, 2>;
+ * alias FirstTwo = Slice<$$INPUT<string[]>, 0, 2>;
  * ```
  *
  * Emitted expression
  * ```json
- * {"$field":"$$ROOT[0:2]"}
+ * {"$filter":{"items":{"$get":"$$INPUT"},"where":{"$and":[{"$is":{"left":{"$get":"$$INDEX"},"operator":"gte","right":0}},{"$is":{"left":{"$get":"$$INDEX"},"operator":"lt","right":2}}]}}}
  * ```
  *
  * Input `["A","B","C"]` gives you `["A","B"]`.
@@ -48,17 +48,17 @@ model Slice<
  *
  * @example Use this expression in `@value`
  * ```typespec
- * alias Original = Root<string>;
+ * alias Original = $$INPUT<string>;
  * ```
  *
  * Emitted expression
  * ```json
- * {"$field":"$$ROOT"}
+ * {"$get":"$$INPUT"}
  * ```
  *
  * Input `"A123"` gives you `"A123"`.
  */
-model Root<Value> {}
+model $$INPUT<Value> {}
 
 /**
  * Get the whole item you're on in `Each`, `Filter`, or `Sort`. Outside a
@@ -66,17 +66,17 @@ model Root<Value> {}
  *
  * @example Use this expression in `@value`
  * ```typespec
- * alias CopyNumbers = Each<Root<numeric[]>, Current<numeric>>;
+ * alias CopyNumbers = Each<$$INPUT<numeric[]>, $$CURRENT<numeric>>;
  * ```
  *
  * Emitted expression
  * ```json
- * {"$each":{"items":{"$field":"$$ROOT"},"map":{"$field":"$$CURRENT"}}}
+ * {"$each":{"items":{"$get":"$$INPUT"},"return":{"$get":"$$CURRENT"}}}
  * ```
  *
  * Input `[2,3]` gives you `[2,3]`.
  */
-model Current<Value> {}
+model $$CURRENT<Value> {}
 
 /**
  * Read a nested property and check that Member belongs to the model at
@@ -86,17 +86,20 @@ model Current<Value> {}
  * ```typespec
  * model ItemData { sku: string; }
  * model Row { item: ItemData; }
- * alias SKU = Property<Row.item, ItemData.sku>;
+ * alias SKU = Path<[Row.item, ItemData.sku]>;
  * ```
  *
  * Emitted expression
  * ```json
- * {"$field":"item.sku"}
+ * {"$get":"item.sku"}
  * ```
  *
  * Input `{"item":{"sku":"A123"}}` gives you `"A123"`.
  */
-model Property<Source, Member extends ModelProperty> {}
+model Path<Steps> {}
+
+/** Zero-based index in the current collection. */
+model $$INDEX {}
 
 /**
  * Read a serialized path directly. Value optionally declares the result
@@ -104,17 +107,17 @@ model Property<Source, Member extends ModelProperty> {}
  *
  * @example Use this expression in `@value`
  * ```typespec
- * alias SKU = Field<"legacy_code", string>;
+ * alias SKU = Get<"legacy_code", string>;
  * ```
  *
  * Emitted expression
  * ```json
- * {"$field":"legacy_code"}
+ * {"$get":"legacy_code"}
  * ```
  *
  * Input `{"legacy_code":"A123"}` gives you `"A123"`.
  */
-model Field<Path extends valueof string, Value = unknown> {}
+model Get<Path extends valueof string, Value = unknown> {}
 
 /**
  * Return a literal JSON value. Object keys inside the value are treated as
@@ -122,17 +125,17 @@ model Field<Path extends valueof string, Value = unknown> {}
  *
  * @example Use this expression in `@value`
  * ```typespec
- * alias Literal = Const<#{ `$field`: "sku" }>;
+ * alias Data = Literal<#{ `$get`: "sku" }>;
  * ```
  *
  * Emitted expression
  * ```json
- * {"$const":{"$field":"sku"}}
+ * {"$literal":{"$get":"sku"}}
  * ```
  *
- * Input `{}` gives you `{"$field":"sku"}`.
+ * Input `{}` gives you `{"$get":"sku"}`.
  */
-model Const<Value extends valueof unknown> {}
+model Literal<Value extends valueof unknown> {}
 
 /**
  * Call a named runtime callback. Use an enum member for a typed contract
@@ -141,12 +144,12 @@ model Const<Value extends valueof unknown> {}
  *
  * @example Use this expression in `@value`
  * ```typespec
- * alias ContainsA = Transform<"contains-text", Root<string>, #{ text: "A" }>;
+ * alias ContainsA = Transform<"contains-text", $$INPUT<string>, #{ text: "A" }>;
  * ```
  *
  * Emitted expression
  * ```json
- * {"$transform":{"name":"contains-text","value":{"$field":"$$ROOT"},"params":{"text":"A"}}}
+ * {"$transform":{"name":"contains-text","value":{"$get":"$$INPUT"},"params":{"text":"A"}}}
  * ```
  *
  * Input `"A123"` gives you `true` when the registered callback checks for the supplied text.

@@ -1,12 +1,12 @@
 {
   "sample": {
     "$subtract": {
-      "from": {
-        "$field": "onHand"
+      "value": {
+        "$get": "onHand"
       },
-      "amounts": [
+      "minus": [
         {
-          "$field": "reserved"
+          "$get": "reserved"
         },
         "0.25"
       ]
@@ -14,8 +14,8 @@
   },
   "noAmounts": {
     "$subtract": {
-      "from": 10,
-      "amounts": []
+      "value": 10,
+      "minus": []
     }
   }
 }

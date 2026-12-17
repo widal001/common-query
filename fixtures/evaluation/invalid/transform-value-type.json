@@ -5,7 +5,7 @@
       "$transform": {
         "name": "trim",
         "value": {
-          "$field": "$$ROOT"
+          "$get": "$$INPUT"
         }
       }
     },

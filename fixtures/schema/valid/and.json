@@ -3,7 +3,7 @@
     "$and": [
       {
         "$exists": {
-          "$field": "bin"
+          "$get": "bin"
         }
       },
       true

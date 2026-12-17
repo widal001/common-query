@@ -33,15 +33,15 @@ Multiply quantity by unit price for each line, then add the line totals.
     "$sum": {
       "$each": {
         "items": {
-          "$field": "lines"
+          "$get": "lines"
         },
-        "map": {
+        "return": {
           "$multiply": [
             {
-              "$field": "quantity"
+              "$get": "quantity"
             },
             {
-              "$field": "unitPrice"
+              "$get": "unitPrice"
             }
           ]
         }

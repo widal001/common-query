@@ -41,7 +41,7 @@ test("missing and null are distinct", () => {
     "query",
     JSON.stringify({
       commonQueryVersion: "0.1.0",
-      query: { $field: "absent" },
+      query: { $get: "absent" },
     }),
   );
   assert.equal(state.result.get().status, "Missing");

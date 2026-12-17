@@ -21,7 +21,7 @@
     "$transform": {
       "name": "contains-text",
       "value": {
-        "$field": "$$CURRENT"
+        "$get": "$$CURRENT"
       },
       "params": {
         "text": "A123"

@@ -16,7 +16,9 @@ export const collections = [
     {
       $filter: {
         items: root,
-        where: { $compare: { value: { $field: "$$CURRENT" }, op: ">", to: 0 } },
+        where: {
+          $is: { left: { $get: "$$CURRENT" }, operator: "gt", right: 0 },
+        },
       },
     },
     [3, 5],

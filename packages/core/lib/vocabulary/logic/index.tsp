@@ -1,7 +1,7 @@
-import "./compare.tsp";
+import "./is.tsp";
 import "./exists.tsp";
 import "./and.tsp";
 import "./or.tsp";
 import "./not.tsp";
-import "./when.tsp";
+import "./if.tsp";
 import "./match.tsp";

@@ -1,11 +1,30 @@
 import { schemaFormatTabs } from "./schema-format-tabs.mjs";
 
-export function renderExpression(expression, query, source, definitions) {
+const expectedValues = {
+  anyValue: "any value",
+  boolean: "boolean",
+  booleanList: "list of booleans",
+  list: "list",
+  numericValue: "number or decimal string",
+  numericList: "list of numbers or decimal strings",
+  numericOrList: "number or list of numbers (decimal strings accepted)",
+  operatorDependent: "depends on the operator",
+  transformInput: "registered transform’s input type",
+};
+
+function argumentType(arg) {
+  if (!arg.expected) return code(arg.type.replaceAll("|", "\\|"));
+  const expected = expectedValues[arg.expected];
+  if (!expected) throw new Error("Unknown operand shape " + arg.expected);
+  return code(arg.type) + " → " + expected;
+}
+
+export function renderExpression(expression, source, definitions) {
   const { name, description, example, argumentStyle } = expression;
   const rows = Object.entries(expression.arguments).map(([key, arg]) =>
     [
       argumentStyle === "direct" ? "Direct value" : code(key),
-      code(arg.type.replaceAll("|", "\\|")),
+      argumentType(arg),
       arg.required ? "Yes" : "No",
       arg.description.replaceAll("<", "&lt;"),
     ].join(" | "),
@@ -21,7 +40,16 @@ export function renderExpression(expression, query, source, definitions) {
     "",
     description,
     "",
-    ...schemaFormatTabs(expression, query, definitions),
+    "**Returns** " +
+      {
+        array: "a list",
+        boolean: "a boolean",
+        number: "a number",
+        value: "a value of any type",
+      }[expression.result] +
+      ".",
+    "",
+    ...schemaFormatTabs(expression, definitions),
     "",
     "## Arguments",
     "",

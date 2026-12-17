@@ -1,4 +1,4 @@
-import { isArrayModelType } from "@typespec/compiler";
+import { getNamespaceFullName, isArrayModelType } from "@typespec/compiler";
 import type { Program, Type } from "@typespec/compiler";
 import { $ } from "@typespec/compiler/typekit";
 import type { CompiledExpression, Expression } from "./expression.js";
@@ -15,6 +15,13 @@ export function compileCollection(
   const items = visit(source, scope);
   const itemTypes = listItems(program, items, name);
   const item = itemTypes.length === 1 ? itemTypes[0] : undefined;
+  if (name === "Sort") {
+    const by = sortCriteria(mapper, ordering, (expr) => visit(expr, item).json);
+    return {
+      json: { $sort: { items: items.json, ...(by && { by }) } },
+      itemTypes,
+    };
+  }
   const inItemScope = mapper === undefined ? undefined : visit(mapper, item);
   if (name === "Each") {
     const mappedType = inItemScope && knownType(program, inItemScope);
@@ -22,37 +29,64 @@ export function compileCollection(
       json: {
         $each: {
           items: items.json,
-          ...(inItemScope && { map: inItemScope.json }),
+          ...(inItemScope && { return: inItemScope.json }),
         },
       },
       itemTypes: inItemScope ? (mappedType ? [mappedType] : []) : itemTypes,
     };
   }
-  if (name === "Filter") {
-    if (!inItemScope) throw new Error("Filter needs a predicate.");
-    requireBoolean(
-      program,
-      knownType(program, inItemScope),
-      "Filter needs a boolean predicate.",
-    );
-    return {
-      json: { $filter: { items: items.json, where: inItemScope.json } },
-      itemTypes,
-    };
-  }
-  const order = ordering === undefined ? undefined : visit(ordering).json;
-  if (order !== undefined && order !== "asc" && order !== "desc")
-    throw new Error("Sort order must be 'asc' or 'desc'.");
+
+  if (!inItemScope) throw new Error("Filter needs a predicate.");
+  requireBoolean(
+    program,
+    knownType(program, inItemScope),
+    "Filter needs a boolean predicate.",
+  );
   return {
-    json: {
-      $sort: {
-        items: items.json,
-        ...(inItemScope && { by: inItemScope.json }),
-        ...(order !== undefined && { order }),
-      },
-    },
+    json: { $filter: { items: items.json, where: inItemScope.json } },
     itemTypes,
   };
+}
+
+function sortCriteria(
+  by: Expression | undefined,
+  order: Expression | undefined,
+  read: (value: Expression) => unknown,
+) {
+  function criterion(
+    value: Expression | undefined,
+    ordering: Expression | undefined,
+  ) {
+    const direction =
+      ordering?.entityKind === "Type" &&
+      ordering.kind === "Intrinsic" &&
+      ordering.name === "never"
+        ? undefined
+        : ordering && read(ordering);
+    if (direction !== undefined && direction !== "asc" && direction !== "desc")
+      throw new Error("Sort order must be 'asc' or 'desc'.");
+    return {
+      value: value ? read(value) : { $get: "$$CURRENT" },
+      ...(direction && { order: direction }),
+    };
+  }
+  if (by?.entityKind === "Type" && by.kind === "Tuple") {
+    if (order || !by.values.length)
+      throw new Error("Supply one or more By criteria with their own order.");
+    return by.values.map((key) => {
+      if (
+        key.kind !== "Model" ||
+        key.name !== "By" ||
+        !key.namespace ||
+        getNamespaceFullName(key.namespace) !== "CommonQuery.Expr" ||
+        !key.templateMapper
+      )
+        throw new Error("Sort criteria must use By.");
+      const [value, direction] = key.templateMapper.args;
+      return criterion(value, direction);
+    });
+  }
+  return by || order ? [criterion(by, order)] : undefined;
 }
 
 export function knownType(

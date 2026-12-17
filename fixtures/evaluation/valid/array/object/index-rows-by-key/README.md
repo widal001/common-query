@@ -39,7 +39,7 @@ Use each row's SKU as an output key. The example has unique keys. Duplicate-key 
   "query": {
     "$transform": {
       "name": "index-by",
-      "value": {"$field": "$$ROOT"},
+      "value": {"$get": "$$INPUT"},
       "params": {"key": "sku", "value": "quantity", "onDuplicate": "error"}
     }
   }

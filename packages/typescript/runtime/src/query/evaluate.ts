@@ -9,9 +9,14 @@ export function evaluate(
   location: string,
   root: unknown,
   transforms: Transforms,
+  index?: number,
 ): unknown {
-  const child = (expression: unknown, scope: unknown, path: string) =>
-    evaluate(expression, scope, path, root, transforms);
+  const child = (
+    expression: unknown,
+    scope: unknown,
+    path: string,
+    itemIndex = index,
+  ) => evaluate(expression, scope, path, root, transforms, itemIndex);
   if (Array.isArray(expression)) {
     return expression.map(
       (item, index) => child(item, scope, `${location}[${index}]`) ?? null,
@@ -20,11 +25,14 @@ export function evaluate(
   if (!isDataObject(expression)) return expression;
 
   const keys = Object.keys(expression);
-  const word = keys.find((key) => key.startsWith("$"));
+  const word = keys.find((key) => key.startsWith("$") && !key.startsWith("$$"));
   if (!word) {
     const fields = Object.entries(expression).map(
       ([key, value]) =>
-        [key, child(value, scope, `${location}.${key}`)] as const,
+        [
+          key.startsWith("$$") ? key.slice(1) : key,
+          child(value, scope, `${location}.${key}`),
+        ] as const,
     );
     return Object.fromEntries(
       fields.filter(([, value]) => value !== undefined),
@@ -40,6 +48,7 @@ export function evaluate(
   }
   return handler(expression[word], {
     scope,
+    index,
     root,
     location,
     transforms,

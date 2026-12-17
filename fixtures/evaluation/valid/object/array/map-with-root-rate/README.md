@@ -26,11 +26,17 @@ Multiply each line amount by the rate stored outside the array. The item scope c
   },
   "query": {
     "$each": {
-      "items": {"$field": "lines"},
-      "map": {
+      "items": {
+        "$get": "lines"
+      },
+      "return": {
         "$multiply": [
-          {"$field": "$$CURRENT.amount"},
-          {"$field": "$$ROOT.rate"}
+          {
+            "$get": "amount"
+          },
+          {
+            "$get": "$$INPUT.rate"
+          }
         ]
       }
     }

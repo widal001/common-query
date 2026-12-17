@@ -29,7 +29,7 @@ Produce display text with two digits after the decimal point. The result intenti
   "query": {
     "$transform": {
       "name": "format-decimal",
-      "value": {"$field": "$$ROOT"},
+      "value": {"$get": "$$INPUT"},
       "params": {"places": 2}
     }
   }

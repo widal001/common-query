@@ -19,11 +19,11 @@ Read the label when present and nonblank. Use a fallback string otherwise.
     "title": "Provide a fallback for an absent field"
   },
   "query": {
-    "$when": {
+    "$if": {
       "condition": {
-        "$exists": {"$field": "label"}
+        "$exists": {"$get": "label"}
       },
-      "then": {"$field": "label"},
+      "then": {"$get": "label"},
       "else": "Untitled"
     }
   }

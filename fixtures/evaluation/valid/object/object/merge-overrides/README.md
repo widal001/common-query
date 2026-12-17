@@ -40,8 +40,8 @@ Combine two settings objects. An override wins on the same key, even when its va
     "$transform": {
       "name": "merge-objects",
       "value": [
-        {"$field": "defaults"},
-        {"$field": "overrides"}
+        {"$get": "defaults"},
+        {"$get": "overrides"}
       ],
       "params": {"precedence": "last"}
     }

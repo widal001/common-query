@@ -16,18 +16,17 @@ namespace Input {
 
 namespace Output {
   model ResultValueShipping {
-    @value(
-      Property<Input.Document.shipping, Input.DocumentShipping.postal_code>
-    )
+    @value(Input.DocumentShipping.postal_code)
     zip: string;
 
-    @value(Property<Input.Document.shipping, Input.DocumentShipping.city>)
+    @value(Input.DocumentShipping.city)
     city: string;
   }
 
   @query(Versions.v0_1_0, #{ title: "Rename nested fields" })
   @input(Input.Document)
   model Result {
+    @value(Input.Document.shipping)
     shipping: ResultValueShipping;
   }
 }

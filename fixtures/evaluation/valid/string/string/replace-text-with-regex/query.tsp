@@ -20,7 +20,7 @@ namespace Output {
   @value(
     Transform<
       Transforms.regexReplace,
-      Current<string>,
+      $$CURRENT<string>,
       #{ pattern: " +", replacement: "-", all: true }
     >
   )

@@ -23,13 +23,23 @@ Show higher-stock items first. Rows with equal quantities keep their original re
     "title": "Sort rows descending and preserve ties"
   },
   "requires": {
-    "features": ["sort"]
+    "features": [
+      "sort"
+    ]
   },
   "query": {
     "$sort": {
-      "items": {"$field": "$$ROOT"},
-      "by": {"$field": "quantity"},
-      "order": "desc"
+      "items": {
+        "$get": "$$INPUT"
+      },
+      "by": [
+        {
+          "value": {
+            "$get": "quantity"
+          },
+          "order": "desc"
+        }
+      ]
     }
   }
 }

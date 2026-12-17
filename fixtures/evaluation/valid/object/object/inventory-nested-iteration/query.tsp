@@ -26,7 +26,7 @@ namespace Output {
     @value(
       Each<
         Input.DocumentWarehousesItem.items,
-        When<
+        If<
           Exists<Input.DocumentWarehousesItemItemsItem.sku>,
           Input.DocumentWarehousesItemItemsItem.sku,
           "unassigned"
@@ -39,7 +39,7 @@ namespace Output {
   @query(Versions.v0_1_0, #{ title: "Inventory nested iteration" })
   @input(Input.Document)
   model Result {
-    @value(Each<Input.Document.warehouses>)
+    @value(Input.Document.warehouses)
     bins: ResultValueBinsItem[];
   }
 }

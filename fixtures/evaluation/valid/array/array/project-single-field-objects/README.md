@@ -23,9 +23,13 @@ Keep each output row as an object with a single field.
   },
   "query": {
     "$each": {
-      "items": {"$field": "$$ROOT"},
-      "map": {
-        "item_code": {"$field": "item_code"}
+      "items": {
+        "$get": "$$INPUT"
+      },
+      "return": {
+        "item_code": {
+          "$get": "item_code"
+        }
       }
     }
   }

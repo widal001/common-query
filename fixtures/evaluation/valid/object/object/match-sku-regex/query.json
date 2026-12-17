@@ -22,7 +22,7 @@
       "$transform": {
         "name": "regex-match",
         "value": {
-          "$field": "sku"
+          "$get": "sku"
         },
         "params": {
           "pattern": "^SKU-[A-Z][0-9]{3}$"
@@ -33,7 +33,7 @@
       "$transform": {
         "name": "regex-match",
         "value": {
-          "$field": "embedded"
+          "$get": "embedded"
         },
         "params": {
           "pattern": "^SKU-[A-Z][0-9]{3}$"

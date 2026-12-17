@@ -1,5 +1,7 @@
 {
   "sample": {
-    "$multiply": 2
+    "$multiply": {
+      "$bad": 0
+    }
   }
 }

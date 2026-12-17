@@ -12,6 +12,6 @@ namespace Input {
 namespace Output {
   @query(Versions.v0_1_0, #{ title: "Check reorder threshold" })
   @input(Input.Document)
-  @value(Compare<Input.Document.quantity, "<", 10>)
+  @value(Is<Input.Document.quantity, "lt", 10>)
   scalar Result extends boolean;
 }

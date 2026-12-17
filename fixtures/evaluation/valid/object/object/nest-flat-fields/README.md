@@ -18,8 +18,8 @@ Nest flat shipping fields under an address for a delivery API.
   "metadata": {"title": "Nest flat fields"},
   "query": {
     "shipping": {
-      "city": {"$field": "shipCity"},
-      "state": {"$field": "shipState"}
+      "city": {"$get": "shipCity"},
+      "state": {"$get": "shipState"}
     }
   }
 }

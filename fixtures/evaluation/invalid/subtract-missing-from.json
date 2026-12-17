@@ -1,0 +1,12 @@
+{
+  "query": {
+    "commonQueryVersion": "0.1.0",
+    "query": {
+      "$subtract": {
+        "minus": []
+      }
+    }
+  },
+  "input": {},
+  "error": "invalid operands"
+}

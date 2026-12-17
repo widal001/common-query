@@ -2,17 +2,18 @@ using CommonQuery.Semantics;
 
 namespace CommonQuery.Vocabulary;
 
-/** Multiply numbers together. A blank factor produces no value. */
+/** Multiply numbers together. A null factor returns null. */
 @expression(#{
   category: Category.arithmetic,
   result: ResultShape.number,
   example: "evaluation/valid/number/number/convert-kilograms-to-grams",
 })
 model Multiply {
-  /** A list of expressions that supply the factors. */
+  /** Supply a list of factors directly or use an expression that returns a list of numbers. Decimal strings are accepted. */
   @evaluation(#{
+    expected: OperandShape.numericList,
     scope: EvaluationScope.enclosing,
     strategy: EvaluationStrategy.once,
   })
-  $multiply: Expression[];
+  $multiply: NumericListExpression;
 }

@@ -24,7 +24,7 @@
     "$transform": {
       "name": "object-entries",
       "value": {
-        "$field": "$$ROOT"
+        "$get": "$$INPUT"
       },
       "params": {
         "keyField": "warehouse",

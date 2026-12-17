@@ -32,7 +32,7 @@ Compose two registered transforms to make an imported warehouse key safe to comp
       "value": {
         "$transform": {
           "name": "trim",
-          "value": {"$field": "$$CURRENT"}
+          "value": {"$get": "$$CURRENT"}
         }
       }
     }

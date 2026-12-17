@@ -17,10 +17,10 @@ namespace Input {
 
 namespace Output {
   model ResultValueItem {
-    @value(Property<Input.Document.product, Input.DocumentProduct.sku>)
+    @value(Input.DocumentProduct.sku)
     code: string;
 
-    @value(Property<Input.Document.product, Input.DocumentProduct.bin>)
+    @value(Input.DocumentProduct.bin)
     bin?: string;
   }
 
@@ -32,17 +32,18 @@ namespace Output {
   @query(Versions.v0_1_0, #{ title: "Inventory nested output" })
   @input(Input.Document)
   model Result {
+    @value(Input.Document.product)
     item: ResultValueItem;
 
     @value(
       [
-        Property<Input.Document.product, Input.DocumentProduct.sku>,
-        Property<Input.Document.product, Input.DocumentProduct.quantity>
+        Path<[Input.Document.product, Input.DocumentProduct.sku]>,
+        Path<[Input.Document.product, Input.DocumentProduct.quantity]>
       ]
     )
     summary: (numeric | string)[];
 
-    @value(Const<#{ $field: "literal", origin: "warehouse" }>)
+    @value(Literal<#{ $field: "literal", origin: "warehouse" }>)
     metadata: ResultValueMetadata;
   }
 }

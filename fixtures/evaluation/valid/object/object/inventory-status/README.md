@@ -23,16 +23,16 @@ A false condition selects the else branch. Zero, false, an empty list, and an ex
   "metadata": {"title": "Inventory status"},
   "query": {
     "status": {
-      "$when": {
-        "condition": {"$field": "available"},
+      "$if": {
+        "condition": {"$get": "available"},
         "then": "in stock",
         "else": "out of stock"
       }
     },
-    "quantity": {"$field": "quantity"},
-    "available": {"$field": "available"},
-    "substitutes": {"$field": "substitutes"},
-    "nextShipment": {"$field": "nextShipment"}
+    "quantity": {"$get": "quantity"},
+    "available": {"$get": "available"},
+    "substitutes": {"$get": "substitutes"},
+    "nextShipment": {"$get": "nextShipment"}
   }
 }
 ```

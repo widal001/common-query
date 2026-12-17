@@ -12,11 +12,11 @@
     "$and": {
       "$each": {
         "items": {
-          "$field": "$$ROOT"
+          "$get": "$$INPUT"
         },
-        "map": {
+        "return": {
           "$exists": {
-            "$field": "$$CURRENT.sku"
+            "$get": "sku"
           }
         }
       }

@@ -2,7 +2,7 @@ from fractions import Fraction
 from math import prod
 from typing import Any
 
-from ..blank import MISSING, is_blank
+from ..blank import MISSING
 from ..decimal import as_number, decimal
 from .context import EvaluationContext
 
@@ -15,7 +15,11 @@ def evaluate_sum(argument: Any, context: EvaluationContext) -> float:
     values = _list(argument, context, "$sum")
     return as_number(
         sum(
-            (decimal(v, context.location) for v in values if not is_blank(v)),
+            (
+                decimal(v, context.location)
+                for v in values
+                if v is not None and v is not MISSING
+            ),
             start=Fraction(0),
         ),
         context.location,
@@ -24,8 +28,8 @@ def evaluate_sum(argument: Any, context: EvaluationContext) -> float:
 
 def evaluate_multiply(argument: Any, context: EvaluationContext) -> Any:
     values = _list(argument, context, "$multiply")
-    if any(is_blank(value) for value in values):
-        return MISSING
+    if None in values:
+        return None
     return as_number(
         prod((decimal(v, context.location) for v in values), start=Fraction(1)),
         context.location,

@@ -39,7 +39,7 @@
     "$transform": {
       "name": "enrich-by-lookup",
       "value": {
-        "$field": "$$ROOT"
+        "$get": "$$INPUT"
       },
       "params": {
         "key": "sku",

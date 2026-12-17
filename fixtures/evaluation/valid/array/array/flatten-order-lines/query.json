@@ -22,10 +22,10 @@
       "value": {
         "$each": {
           "items": {
-            "$field": "$$ROOT"
+            "$get": "$$INPUT"
           },
-          "map": {
-            "$field": "lines"
+          "return": {
+            "$get": "lines"
           }
         }
       }

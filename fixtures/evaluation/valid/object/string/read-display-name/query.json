@@ -4,6 +4,6 @@
     "title": "Read display name"
   },
   "query": {
-    "$field": "item.name"
+    "$get": "item.name"
   }
 }

@@ -11,7 +11,7 @@ namespace Output {
   @query(Versions.v0_1_0, #{ title: "Wrap sku" })
   @input(Input.Document)
   model Result {
-    @value(Current<string>)
+    @value($$CURRENT<string>)
     sku: string;
   }
 }

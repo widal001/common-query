@@ -7,20 +7,20 @@ namespace CommonQuery.Expr;
  * @example Use this expression in `@value`
  * ```typespec
  * model Row { quantity: numeric; }
- * alias Reorder = Compare<Row.quantity, "<", 10>;
+ * alias Reorder = Is<Row.quantity, "lt", 10>;
  * ```
  *
  * Emitted expression
  * ```json
- * {"$compare":{"value":{"$field":"quantity"},"op":"<","to":10}}
+ * {"$is":{"left":{"$get":"quantity"},"operator":"lt","right":10}}
  * ```
  *
  * Input `{"quantity":4}` gives you `true`.
  */
-model Compare<
-  Value,
-  Op extends valueof CommonQuery.Vocabulary.Comparison,
-  To
+model Is<
+  Left,
+  Operator extends Op | valueof CommonQuery.Vocabulary.Comparison,
+  Right
 > {}
 
 /**
@@ -35,7 +35,7 @@ model Compare<
  *
  * Emitted expression
  * ```json
- * {"$exists":{"$field":"bin"}}
+ * {"$exists":{"$get":"bin"}}
  * ```
  *
  * Input `{"bin":null}` gives you `true`. An input of `{}` returns `false`.
@@ -54,7 +54,7 @@ model Exists<Value> {}
  *
  * Emitted expression
  * ```json
- * {"$and":[{"$field":"active"},{"$field":"ready"}]}
+ * {"$and":[{"$get":"active"},{"$get":"ready"}]}
  * ```
  *
  * Input `{"active":true,"ready":false}` gives you `false`.
@@ -73,7 +73,7 @@ model And<Values> {}
  *
  * Emitted expression
  * ```json
- * {"$or":[{"$field":"pickup"},{"$field":"delivery"}]}
+ * {"$or":[{"$get":"pickup"},{"$get":"delivery"}]}
  * ```
  *
  * Input `{"pickup":false,"delivery":true}` gives you `true`.
@@ -85,12 +85,12 @@ model Or<Values> {}
  *
  * @example Use this expression in `@value`
  * ```typespec
- * alias Available = Not<Root<boolean>>;
+ * alias Available = Not<$$INPUT<boolean>>;
  * ```
  *
  * Emitted expression
  * ```json
- * {"$not":{"$field":"$$ROOT"}}
+ * {"$not":{"$get":"$$INPUT"}}
  * ```
  *
  * Input `false` gives you `true`.
@@ -103,17 +103,17 @@ model Not<Value> {}
  *
  * @example Use this expression in `@value`
  * ```typespec
- * alias Label = When<Root<boolean>, "ready", "waiting">;
+ * alias Label = If<$$INPUT<boolean>, "ready", "waiting">;
  * ```
  *
  * Emitted expression
  * ```json
- * {"$when":{"condition":{"$field":"$$ROOT"},"then":"ready","else":"waiting"}}
+ * {"$if":{"condition":{"$get":"$$INPUT"},"then":"ready","else":"waiting"}}
  * ```
  *
  * Input `true` gives you `"ready"`.
  */
-model When<Condition, Then, Else = never> {}
+model If<Condition, Then, Else = never> {}
 
 /**
  * Look up Value in Case, using its JSON spelling as the key, and use
@@ -122,14 +122,16 @@ model When<Condition, Then, Else = never> {}
  *
  * @example Use this expression in `@value`
  * ```typespec
- * alias Label = Match<Root<numeric>, #{ `1`: "ready" }, "waiting">;
+ * alias Label = Match<$$INPUT<numeric>, #{ `1`: "ready" }, "waiting">;
  * ```
  *
  * Emitted expression
  * ```json
- * {"$match":{"value":{"$field":"$$ROOT"},"case":{"1":"ready"},"default":"waiting"}}
+ * {"$match":{"value":{"$get":"$$INPUT"},"case":{"1":"ready"},"default":"waiting"}}
  * ```
  *
  * Under the grammar, input `1` gives you `"ready"`.
  */
 model Match<Value, Case extends valueof Record<unknown>, Default = never> {}
+
+enum Op { eq, lt, lte, gt, gte, in, like }

@@ -32,14 +32,14 @@ An application registers `regex-match` to test a SKU against an anchored pattern
     "sku": {
       "$transform": {
         "name": "regex-match",
-        "value": {"$field": "sku"},
+        "value": {"$get": "sku"},
         "params": {"pattern": "^SKU-[A-Z][0-9]{3}$"}
       }
     },
     "embedded": {
       "$transform": {
         "name": "regex-match",
-        "value": {"$field": "embedded"},
+        "value": {"$get": "embedded"},
         "params": {"pattern": "^SKU-[A-Z][0-9]{3}$"}
       }
     }

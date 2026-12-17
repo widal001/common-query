@@ -15,13 +15,19 @@ Apply a numeric conversion to each scalar item.
 ```json
 {
   "commonQueryVersion": "0.1.0",
-  "metadata": {"title": "Double numbers"},
+  "metadata": {
+    "title": "Double numbers"
+  },
   "query": {
     "$each": {
-      "items": {"$field": "$$ROOT"},
-      "map": {
+      "items": {
+        "$get": "$$INPUT"
+      },
+      "return": {
         "$multiply": [
-          {"$field": "$$CURRENT"},
+          {
+            "$get": "$$CURRENT"
+          },
           2
         ]
       }

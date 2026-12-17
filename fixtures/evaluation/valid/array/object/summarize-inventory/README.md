@@ -18,16 +18,24 @@ Return one object with the number of rows and total quantity.
 ```json
 {
   "commonQueryVersion": "0.1.0",
-  "metadata": {"title": "Summarize inventory"},
+  "metadata": {
+    "title": "Summarize inventory"
+  },
   "query": {
     "rows": {
-      "$count": {"$field": "$$ROOT"}
+      "$count": {
+        "$get": "$$INPUT"
+      }
     },
     "units": {
       "$sum": {
         "$each": {
-          "items": {"$field": "$$ROOT"},
-          "map": {"$field": "quantity"}
+          "items": {
+            "$get": "$$INPUT"
+          },
+          "return": {
+            "$get": "quantity"
+          }
         }
       }
     }

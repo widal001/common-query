@@ -46,7 +46,7 @@ Turn already-decoded headers and row values into named fields.
   "query": {
     "$transform": {
       "name": "zip-to-object",
-      "value": {"$field": "$$ROOT"},
+      "value": {"$get": "$$INPUT"},
       "params": {"unequalLength": "error"}
     }
   }

@@ -20,31 +20,31 @@ Only the selected conditional branch is evaluated. The skipped branches would fa
   },
   "query": {
     "selected": {
-      "$when": {
+      "$if": {
         "condition": true,
         "then": {
-          "$const": ["A", "B"]
+          "$literal": ["A", "B"]
         },
         "else": {
-          "$each": {"items": {"$field": "invalidItems"}}
+          "$each": {"items": {"$get": "invalidItems"}}
         }
       }
     },
     "omitted": {
-      "$when": {"condition": false, "then": "A"}
+      "$if": {"condition": false, "then": "A"}
     },
     "blank": {
-      "$when": {
-        "condition": {"$field": "missing"},
+      "$if": {
+        "condition": {"$get": "missing"},
         "then": "A",
         "else": "B"
       }
     },
     "fallback": {
-      "$when": {
+      "$if": {
         "condition": false,
         "then": {
-          "$each": {"items": {"$field": "invalidItems"}}
+          "$each": {"items": {"$get": "invalidItems"}}
         },
         "else": "B"
       }

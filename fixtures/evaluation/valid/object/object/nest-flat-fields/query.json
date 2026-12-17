@@ -6,10 +6,10 @@
   "query": {
     "shipping": {
       "city": {
-        "$field": "shipCity"
+        "$get": "shipCity"
       },
       "state": {
-        "$field": "shipState"
+        "$get": "shipState"
       }
     }
   }

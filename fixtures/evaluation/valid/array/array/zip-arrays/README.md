@@ -37,7 +37,7 @@ Pair each SKU with the quantity at the same position. Zipping changes two column
   "query": {
     "$transform": {
       "name": "zip",
-      "value": {"$field": "$$ROOT"},
+      "value": {"$get": "$$INPUT"},
       "params": {"unequalLength": "null-pad"}
     }
   }

@@ -2,11 +2,11 @@
   "sample": {
     "$match": {
       "value": {
-        "$field": "status"
+        "$get": "status"
       },
       "case": {
         "active": {
-          "$field": "sku"
+          "$get": "sku"
         }
       },
       "default": "unassigned"

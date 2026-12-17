@@ -17,7 +17,7 @@
     "$transform": {
       "name": "unique-stable",
       "value": {
-        "$field": "$$ROOT"
+        "$get": "$$INPUT"
       }
     }
   }

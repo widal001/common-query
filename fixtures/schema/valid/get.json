@@ -1,0 +1,17 @@
+{
+  "sample": {
+    "$get": "sku"
+  },
+  "nested": {
+    "$get": "inventory.sku"
+  },
+  "item": {
+    "$get": "items[-1].sku"
+  },
+  "outputField": {
+    "$get": "$$TARGET.total"
+  },
+  "quoted": {
+    "$get": "[\"$$TARGET\"]"
+  }
+}

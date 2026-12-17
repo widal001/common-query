@@ -29,7 +29,7 @@ Combine the SKU and name with a separator. The core has no string concatenation 
   "query": {
     "$transform": {
       "name": "format-template",
-      "value": {"$field": "$$ROOT"},
+      "value": {"$get": "$$INPUT"},
       "params": {"template": "{sku} — {name}"}
     }
   }

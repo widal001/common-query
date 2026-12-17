@@ -2,7 +2,7 @@
   "sample": {
     "$multiply": [
       {
-        "$field": "quantity"
+        "$get": "quantity"
       },
       "1.25"
     ]

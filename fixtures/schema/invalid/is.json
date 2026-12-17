@@ -1,0 +1,9 @@
+{
+  "sample": {
+    "$is": {
+      "left": 1,
+      "operator": "=>",
+      "right": 2
+    }
+  }
+}

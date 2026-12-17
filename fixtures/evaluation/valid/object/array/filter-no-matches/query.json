@@ -11,10 +11,16 @@
   "query": {
     "$filter": {
       "items": {
-        "$field": "rows"
+        "$get": "rows"
       },
       "where": {
-        "$field": "include"
+        "$is": {
+          "left": {
+            "$get": "include"
+          },
+          "operator": "eq",
+          "right": true
+        }
       }
     }
   }

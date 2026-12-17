@@ -29,7 +29,7 @@
     "$transform": {
       "name": "rename-key",
       "value": {
-        "$field": "$$ROOT"
+        "$get": "$$INPUT"
       },
       "params": {
         "from": "item_code",

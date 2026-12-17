@@ -32,7 +32,7 @@
     "$transform": {
       "name": "set-path",
       "value": {
-        "$field": "$$ROOT"
+        "$get": "$$INPUT"
       },
       "params": {
         "path": [

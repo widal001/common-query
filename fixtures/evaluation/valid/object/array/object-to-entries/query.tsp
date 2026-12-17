@@ -24,7 +24,7 @@ namespace Output {
   @value(
     Transform<
       Transforms.objectEntries,
-      Root<Input.Document>,
+      $$INPUT<Input.Document>,
       #{ keyField: "warehouse", valueField: "quantity" }
     >
   )

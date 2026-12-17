@@ -21,34 +21,52 @@ Mark each decoded value as populated for this import. The example explicitly exc
 ```json
 {
   "commonQueryVersion": "0.1.0",
-  "metadata": {"title": "Classify mixed values"},
+  "metadata": {
+    "title": "Classify mixed values"
+  },
   "query": {
     "$each": {
-      "items": {"$field": "$$ROOT"},
-      "map": {
+      "items": {
+        "$get": "$$INPUT"
+      },
+      "return": {
         "$and": [
           {
-            "$exists": {"$field": "$$CURRENT"}
-          },
-          {
-            "$compare": {
-              "value": {"$field": "$$CURRENT"},
-              "op": "!=",
-              "to": null
+            "$exists": {
+              "$get": "$$CURRENT"
             }
           },
           {
-            "$compare": {
-              "value": {"$field": "$$CURRENT"},
-              "op": "!=",
-              "to": ""
+            "$not": {
+              "$is": {
+                "left": {
+                  "$get": "$$CURRENT"
+                },
+                "operator": "eq",
+                "right": null
+              }
             }
           },
           {
-            "$compare": {
-              "value": {"$field": "$$CURRENT"},
-              "op": "!=",
-              "to": []
+            "$not": {
+              "$is": {
+                "left": {
+                  "$get": "$$CURRENT"
+                },
+                "operator": "eq",
+                "right": ""
+              }
+            }
+          },
+          {
+            "$not": {
+              "$is": {
+                "left": {
+                  "$get": "$$CURRENT"
+                },
+                "operator": "eq",
+                "right": []
+              }
             }
           }
         ]

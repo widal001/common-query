@@ -22,7 +22,7 @@ Check whether the label is present. Remove the key to return false.
   },
   "query": {
     "$exists": {
-      "$field": "label"
+      "$get": "label"
     }
   }
 }

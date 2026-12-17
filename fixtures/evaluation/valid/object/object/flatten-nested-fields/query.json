@@ -5,10 +5,10 @@
   },
   "query": {
     "warehouseCode": {
-      "$field": "warehouse.code"
+      "$get": "warehouse.code"
     },
     "state": {
-      "$field": "warehouse.address.state"
+      "$get": "warehouse.address.state"
     }
   }
 }

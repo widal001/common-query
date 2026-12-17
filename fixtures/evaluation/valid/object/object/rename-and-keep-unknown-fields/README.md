@@ -39,7 +39,7 @@ Rename one field and preserve every other field, including ones the author did n
   "query": {
     "$transform": {
       "name": "rename-key",
-      "value": {"$field": "$$ROOT"},
+      "value": {"$get": "$$INPUT"},
       "params": {"from": "item_code", "to": "sku", "onCollision": "error"}
     }
   }

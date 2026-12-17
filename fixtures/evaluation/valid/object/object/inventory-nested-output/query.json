@@ -6,22 +6,22 @@
   "query": {
     "item": {
       "code": {
-        "$field": "product.sku"
+        "$get": "product.sku"
       },
       "bin": {
-        "$field": "product.bin"
+        "$get": "product.bin"
       }
     },
     "summary": [
       {
-        "$field": "product.sku"
+        "$get": "product.sku"
       },
       {
-        "$field": "product.quantity"
+        "$get": "product.quantity"
       }
     ],
     "metadata": {
-      "$const": {
+      "$literal": {
         "$field": "literal",
         "origin": "warehouse"
       }

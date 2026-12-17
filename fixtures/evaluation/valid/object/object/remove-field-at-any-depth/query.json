@@ -19,7 +19,7 @@
     "$transform": {
       "name": "remove-key-recursive",
       "value": {
-        "$field": "$$ROOT"
+        "$get": "$$INPUT"
       },
       "params": {
         "key": "internalNotes"

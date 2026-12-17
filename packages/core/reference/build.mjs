@@ -4,6 +4,7 @@ import {
   getAutoDecoratorValue,
   getDoc,
   getSourceLocation,
+  getTypeName,
   NodeHost,
   resolveCompilerOptions,
 } from "@typespec/compiler";
@@ -35,8 +36,9 @@ for (const [model, semantics] of getAutoDecoratorTargets(
 )) {
   const [operator] = model.properties.values();
   const args = {};
-  const named = operator.type.kind === "Model" && !operator.type.indexer;
-  const properties = named ? operator.type.properties.values() : [operator];
+  const cases = argumentModels(operator.type);
+  const named = cases.length > 0;
+  const properties = named ? cases[0].properties.values() : [operator];
   for (const property of properties) {
     const evaluation = getAutoDecoratorValue(
       program,
@@ -45,8 +47,16 @@ for (const [model, semantics] of getAutoDecoratorTargets(
     );
     if (!evaluation)
       throw new Error("Missing evaluation rule for " + property.name);
+    const type =
+      cases.length > 1
+        ? sharedType(cases, property.name)
+        : sourceText(property.node.value);
+    if (type === "Expression" && !evaluation.metadata.expected)
+      throw new Error(
+        "Missing expected value for " + operator.name + "." + property.name,
+      );
     args[named ? property.name : "value"] = {
-      type: sourceText(property.node.value),
+      type,
       required: !property.optional,
       description: getDoc(program, property),
       ...evaluation.metadata,
@@ -54,8 +64,13 @@ for (const [model, semantics] of getAutoDecoratorTargets(
   }
   expressions.push({
     name: operator.name,
-    typeSpec: (named ? [model, operator.type] : [model])
-      .map((model) => sourceText(model.node))
+    typeSpec: [
+      ...new Set([
+        model.node,
+        ...(named ? [operator.type.node, cases[0].node] : []),
+      ]),
+    ]
+      .map(sourceText)
       .join("\n\n"),
     schemaRef: `${schema}#/$defs/${model.name}`,
     description: getDoc(program, model),
@@ -80,4 +95,29 @@ function serializeEnum(_key, value) {
 function sourceText(node) {
   const { file, pos, end } = getSourceLocation(node);
   return file.text.slice(pos, end);
+}
+
+// A union of instantiations of the same argument template (such as $is)
+// has a common set of fields. Operand unions take a single direct value.
+function argumentModels(type) {
+  if (type.kind === "Model" && !type.indexer) return [type];
+  if (type.kind !== "Union") return [];
+  const variants = Array.from(type.variants.values(), (v) => v.type);
+  return variants.every(
+    (v) =>
+      v.kind === "Model" && v.node === variants[0].node && v.templateMapper,
+  )
+    ? variants
+    : [];
+}
+
+function sharedType(cases, key) {
+  const types = new Set(
+    cases.map((model) =>
+      getTypeName(model.properties.get(key).type, {
+        namespaceFilter: () => false,
+      }),
+    ),
+  );
+  return types.has("Expression") ? "Expression" : [...types].join(" | ");
 }

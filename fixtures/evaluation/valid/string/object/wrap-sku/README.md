@@ -17,7 +17,7 @@ Put a decoded scalar input into a named field.
   "commonQueryVersion": "0.1.0",
   "metadata": {"title": "Wrap sku"},
   "query": {
-    "sku": {"$field": "$$CURRENT"}
+    "sku": {"$get": "$$CURRENT"}
   }
 }
 ```

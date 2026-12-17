@@ -14,6 +14,6 @@ namespace Output {
 
   @query(Versions.v0_1_0, #{ title: "Join values into a string" })
   @input(Input.Document)
-  @value(Transform<Transforms.join, Root<string[]>, #{ separator: ", " }>)
+  @value(Transform<Transforms.join, $$INPUT<string[]>, #{ separator: ", " }>)
   scalar Result extends string;
 }

@@ -5,42 +5,46 @@
   },
   "query": {
     "selected": {
-      "$when": {
+      "$if": {
         "condition": true,
         "then": {
-          "$const": [
+          "$literal": [
             "A",
             "B"
           ]
         },
         "else": {
           "$each": {
-            "items": {"$field": "invalidItems"}
+            "items": {
+              "$get": "invalidItems"
+            }
           }
         }
       }
     },
     "omitted": {
-      "$when": {
+      "$if": {
         "condition": false,
         "then": "A"
       }
     },
     "blank": {
-      "$when": {
+      "$if": {
         "condition": {
-          "$field": "missing"
+          "$get": "missing"
         },
         "then": "A",
         "else": "B"
       }
     },
     "fallback": {
-      "$when": {
+      "$if": {
         "condition": false,
         "then": {
           "$each": {
-            "items": {"$field": "invalidItems"}
+            "items": {
+              "$get": "invalidItems"
+            }
           }
         },
         "else": "B"

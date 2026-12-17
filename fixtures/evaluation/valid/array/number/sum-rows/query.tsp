@@ -15,6 +15,6 @@ namespace Input {
 namespace Output {
   @query(Versions.v0_1_0, #{ title: "Sum rows" })
   @input(Input.Document)
-  @value(Sum<Each<Root<Input.DocumentItem[]>, Input.DocumentItem.quantity>>)
+  @value(Sum<Each<$$INPUT<Input.DocumentItem[]>, Input.DocumentItem.quantity>>)
   scalar Result extends numeric;
 }

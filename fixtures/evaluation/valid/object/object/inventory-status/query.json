@@ -5,25 +5,25 @@
   },
   "query": {
     "status": {
-      "$when": {
+      "$if": {
         "condition": {
-          "$field": "available"
+          "$get": "available"
         },
         "then": "in stock",
         "else": "out of stock"
       }
     },
     "quantity": {
-      "$field": "quantity"
+      "$get": "quantity"
     },
     "available": {
-      "$field": "available"
+      "$get": "available"
     },
     "substitutes": {
-      "$field": "substitutes"
+      "$get": "substitutes"
     },
     "nextShipment": {
-      "$field": "nextShipment"
+      "$get": "nextShipment"
     }
   }
 }

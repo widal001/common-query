@@ -16,7 +16,7 @@ null
 {
   "commonQueryVersion": "0.1.0",
   "metadata": {"title": "Preserve null root"},
-  "query": {"$field": "$$ROOT"}
+  "query": {"$get": "$$INPUT"}
 }
 ```
 

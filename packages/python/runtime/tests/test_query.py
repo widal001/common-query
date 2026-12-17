@@ -31,16 +31,16 @@ def test_shared_query(path):
 
 def test_evaluation_accepts_a_root_array():
     assert evaluate_query(
-        {"commonQueryVersion": "0.1.0", "query": {"$field": "$$ROOT[0]"}}, ["A123"]
+        {"commonQueryVersion": "0.1.0", "query": {"$get": "$$INPUT[0]"}}, ["A123"]
     ) == EvaluationResult(True, "A123")
 
 
 def test_evaluation_distinguishes_missing_and_null():
     assert evaluate_query(
-        {"commonQueryVersion": "0.1.0", "query": {"$field": "sku"}}, {}
+        {"commonQueryVersion": "0.1.0", "query": {"$get": "sku"}}, {}
     ) == EvaluationResult(False)
     assert evaluate_query(
-        {"commonQueryVersion": "0.1.0", "query": {"$field": "sku"}}, {"sku": None}
+        {"commonQueryVersion": "0.1.0", "query": {"$get": "sku"}}, {"sku": None}
     ) == EvaluationResult(True, None)
 
 
@@ -59,3 +59,25 @@ def test_invalid_evaluation(path):
     with pytest.raises((TypeError, ValueError)) as error:
         evaluate_query(fixture["query"], fixture["input"], transforms)
     assert fixture["error"] in str(error.value).lower()
+
+
+def test_scoped_paths_and_like():
+    query = {
+        "$each": {
+            "items": {"$get": "$$INPUT"},
+            "return": {
+                "$$index": {"$get": "$$INDEX"},
+                "matches": {
+                    "$is": {
+                        "left": {"$get": '["a.b"][-1]'},
+                        "operator": "like",
+                        "right": r"_\%%",
+                    }
+                },
+            },
+        }
+    }
+    result = evaluate_query(
+        {"commonQueryVersion": "0.1.0", "query": query}, [{"a.b": ["x", "🌿%done"]}]
+    )
+    assert result.present and result.value == [{"$index": 0, "matches": True}]

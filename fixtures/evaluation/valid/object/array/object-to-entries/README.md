@@ -32,7 +32,7 @@ Turn dynamic keys into values. The fixture uses one key so the conversion does n
   "query": {
     "$transform": {
       "name": "object-entries",
-      "value": {"$field": "$$ROOT"},
+      "value": {"$get": "$$INPUT"},
       "params": {"keyField": "warehouse", "valueField": "quantity"}
     }
   }

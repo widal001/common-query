@@ -5,53 +5,53 @@
   },
   "query": {
     "missing": {
-      "$field": "missing"
+      "$get": "missing"
     },
     "null": {
-      "$field": "null"
+      "$get": "null"
     },
     "emptyText": {
-      "$field": "emptyText"
+      "$get": "emptyText"
     },
     "emptyList": {
-      "$field": "emptyList"
+      "$get": "emptyList"
     },
     "nested": {
       "missing": {
-        "$field": "missing"
+        "$get": "missing"
       }
     },
     "list": [
       {
-        "$field": "missing"
+        "$get": "missing"
       },
       {
-        "$field": "emptyText"
+        "$get": "emptyText"
       }
     ],
     "mapped": {
       "$each": {
         "items": {
-          "$field": "items"
+          "$get": "items"
         },
-        "map": {
-          "$field": "value"
+        "return": {
+          "$get": "value"
         }
       }
     },
     "exists": {
       "$exists": {
-        "$field": "emptyText"
+        "$get": "emptyText"
       }
     },
     "noAlternative": {
-      "$when": {
+      "$if": {
         "condition": false,
         "then": true
       }
     },
     "nullAlternative": {
-      "$when": {
+      "$if": {
         "condition": false,
         "then": true,
         "else": null

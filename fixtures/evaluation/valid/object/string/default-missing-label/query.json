@@ -4,14 +4,14 @@
     "title": "Provide a fallback for an absent field"
   },
   "query": {
-    "$when": {
+    "$if": {
       "condition": {
         "$exists": {
-          "$field": "label"
+          "$get": "label"
         }
       },
       "then": {
-        "$field": "label"
+        "$get": "label"
       },
       "else": "Untitled"
     }

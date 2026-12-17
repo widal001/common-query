@@ -11,12 +11,16 @@
   "query": {
     "$sort": {
       "items": {
-        "$field": "$$ROOT"
+        "$get": "$$INPUT"
       },
-      "by": {
-        "$field": "quantity"
-      },
-      "order": "desc"
+      "by": [
+        {
+          "value": {
+            "$get": "quantity"
+          },
+          "order": "desc"
+        }
+      ]
     }
   }
 }

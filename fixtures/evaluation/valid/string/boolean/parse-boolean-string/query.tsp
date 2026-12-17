@@ -14,6 +14,6 @@ namespace Output {
 
   @query(Versions.v0_1_0, #{ title: "Convert text to a Boolean" })
   @input(Input.Document)
-  @value(Transform<Transforms.parseBoolean, Root<string>>)
+  @value(Transform<Transforms.parseBoolean, $$INPUT<string>>)
   scalar Result extends boolean;
 }

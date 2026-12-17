@@ -22,10 +22,10 @@ Add the recorded amounts on an invoice, skipping an explicit null amount.
     "$sum": {
       "$each": {
         "items": {
-          "$field": "lines"
+          "$get": "lines"
         },
-        "map": {
-          "$field": "amount"
+        "return": {
+          "$get": "amount"
         }
       }
     }

@@ -6,12 +6,12 @@
   "query": {
     "cleared": {
       "$exists": {
-        "$field": "cleared.email"
+        "$get": "cleared.email"
       }
     },
     "unknown": {
       "$exists": {
-        "$field": "unknown.email"
+        "$get": "unknown.email"
       }
     }
   }

@@ -35,18 +35,28 @@ Nested iteration evaluates the list in its enclosing scope and its body in the n
   "query": {
     "bins": {
       "$each": {
-        "items": {"$field": "warehouses"},
-        "map": {
-          "name": {"$field": "name"},
+        "items": {
+          "$get": "warehouses"
+        },
+        "return": {
+          "name": {
+            "$get": "name"
+          },
           "codes": {
             "$each": {
-              "items": {"$field": "items"},
-              "map": {
-                "$when": {
+              "items": {
+                "$get": "items"
+              },
+              "return": {
+                "$if": {
                   "condition": {
-                    "$exists": {"$field": "sku"}
+                    "$exists": {
+                      "$get": "sku"
+                    }
                   },
-                  "then": {"$field": "sku"},
+                  "then": {
+                    "$get": "sku"
+                  },
                   "else": "unassigned"
                 }
               }

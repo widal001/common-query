@@ -27,7 +27,7 @@
     "$transform": {
       "name": "zip",
       "value": {
-        "$field": "$$ROOT"
+        "$get": "$$INPUT"
       },
       "params": {
         "unequalLength": "null-pad"

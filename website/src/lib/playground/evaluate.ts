@@ -1,3 +1,4 @@
+import { pretty } from "../pretty.ts";
 import { transforms } from "./transforms.ts";
 import { evaluateQuery } from "@common-query/runtime";
 
@@ -15,8 +16,4 @@ export function evaluate(input: string, query: string) {
   } catch (error) {
     return { status: "Error", text: context + " — " + String(error) };
   }
-}
-
-export function pretty(value: unknown) {
-  return JSON.stringify(value, null, 2);
 }

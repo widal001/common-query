@@ -10,6 +10,6 @@ namespace Input {
 namespace Output {
   @query(Versions.v0_1_0, #{ title: "Double numbers" })
   @input(Input.Document)
-  @value(Each<Root<numeric[]>, Multiply<[Current<numeric>, 2]>>)
+  @value(Each<$$INPUT<numeric[]>, Multiply<[$$CURRENT<numeric>, 2]>>)
   model Result is numeric[];
 }

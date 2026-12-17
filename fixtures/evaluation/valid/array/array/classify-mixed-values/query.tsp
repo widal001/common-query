@@ -16,29 +16,26 @@ namespace Output {
   @input(Input.Document)
   @value(
     Each<
-      Root<(Input.DocumentItem | unknown[] | numeric | string | null)[]>,
+      $$INPUT<(Input.DocumentItem | unknown[] | numeric | string | null)[]>,
       And<[
-        Exists<Current<
+        Exists<$$CURRENT<
           | Input.DocumentItem
           | unknown[]
           | numeric
           | string
           | null>>,
-        Compare<
-          Current<Input.DocumentItem | unknown[] | numeric | string | null>,
-          "!=",
+        Not<Is<
+          $$CURRENT<Input.DocumentItem | unknown[] | numeric | string | null>, "eq",
           null
-        >,
-        Compare<
-          Current<Input.DocumentItem | unknown[] | numeric | string | null>,
-          "!=",
+        >>,
+        Not<Is<
+          $$CURRENT<Input.DocumentItem | unknown[] | numeric | string | null>, "eq",
           ""
-        >,
-        Compare<
-          Current<Input.DocumentItem | unknown[] | numeric | string | null>,
-          "!=",
+        >>,
+        Not<Is<
+          $$CURRENT<Input.DocumentItem | unknown[] | numeric | string | null>, "eq",
           []
-        >
+        >>
       ]>
     >
   )

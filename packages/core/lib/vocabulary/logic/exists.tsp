@@ -11,6 +11,7 @@ namespace CommonQuery.Vocabulary;
 model Exists {
   /** The expression to check for a missing result. */
   @evaluation(#{
+    expected: OperandShape.anyValue,
     scope: EvaluationScope.enclosing,
     strategy: EvaluationStrategy.once,
   })

@@ -4,6 +4,32 @@
     "title": "Take a range of array items"
   },
   "query": {
-    "$field": "$$ROOT[1:3]"
+    "$filter": {
+      "items": {
+        "$get": "$$INPUT"
+      },
+      "where": {
+        "$and": [
+          {
+            "$is": {
+              "left": {
+                "$get": "$$INDEX"
+              },
+              "operator": "gte",
+              "right": 1
+            }
+          },
+          {
+            "$is": {
+              "left": {
+                "$get": "$$INDEX"
+              },
+              "operator": "lt",
+              "right": 3
+            }
+          }
+        ]
+      }
+    }
   }
 }

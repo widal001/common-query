@@ -25,13 +25,11 @@ func evaluateFilter(argument any, context Context) (any, error) {
 	result := make([]any, 0, len(list))
 	for index, item := range list {
 		path := fmt.Sprintf("%s.$filter.where[%d]", context.Location, index)
-		matches, err := context.Evaluate(predicate, item, path)
+		matches, err := context.EvaluateItem(predicate, item, path, index)
 		if err != nil {
 			return nil, err
 		}
-		if matches == value.Missing {
-			continue
-		}
+
 		keep, ok := matches.(bool)
 		if !ok {
 			return nil, fmt.Errorf("%s: expected a boolean", path)

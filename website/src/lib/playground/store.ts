@@ -1,6 +1,7 @@
 import { parseSnapshot, serializeSnapshot } from "./share.ts";
 import { atom, computed, onMount } from "nanostores";
-import { evaluate, pretty } from "./evaluate.ts";
+import { pretty } from "../pretty.ts";
+import { evaluate } from "./evaluate.ts";
 
 export interface Example {
   id: string;

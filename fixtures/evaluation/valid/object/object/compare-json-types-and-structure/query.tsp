@@ -26,10 +26,10 @@ namespace Output {
   @query(Versions.v0_1_0, #{ title: "Compare JSON types and structures" })
   @input(Input.Document)
   model Result {
-    @value(Compare<Input.Document.numericId, "=", Input.Document.textId>)
+    @value(Is<Input.Document.numericId, "eq", Input.Document.textId>)
     sameId: boolean;
 
-    @value(Compare<Input.Document.before, "=", Input.Document.after>)
+    @value(Is<Input.Document.before, "eq", Input.Document.after>)
     sameRecord: boolean;
   }
 }

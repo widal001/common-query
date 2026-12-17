@@ -15,13 +15,13 @@
   "query": {
     "$each": {
       "items": {
-        "$field": "$$ROOT"
+        "$get": "$$INPUT"
       },
-      "map": {
+      "return": {
         "$transform": {
           "name": "parse-number-or-diagnostic",
           "value": {
-            "$field": "$$CURRENT"
+            "$get": "$$CURRENT"
           }
         }
       }

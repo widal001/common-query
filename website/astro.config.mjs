@@ -1,3 +1,4 @@
+import { groups } from "./src/lib/catalog/expressions.ts";
 import process from "node:process";
 import starlight from "@astrojs/starlight";
 import { defineConfig } from "astro/config";
@@ -28,7 +29,13 @@ export default defineConfig({
           label: "Expressions",
           items: [
             { label: "Browse expressions", slug: "expressions" },
-            { autogenerate: { directory: "expressions" } },
+            ...groups.map(({ title, entries }) => ({
+              label: title,
+              items: entries.map(({ name, href }) => ({
+                label: name,
+                link: href,
+              })),
+            })),
           ],
         },
         {

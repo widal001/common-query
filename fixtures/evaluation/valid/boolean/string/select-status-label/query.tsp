@@ -10,6 +10,6 @@ namespace Input {
 namespace Output {
   @query(Versions.v0_1_0, #{ title: "Select status label" })
   @input(Input.Document)
-  @value(When<Current<boolean>, "active", "inactive">)
+  @value(If<$$CURRENT<boolean>, "active", "inactive">)
   scalar Result extends string;
 }

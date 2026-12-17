@@ -5,10 +5,10 @@
   },
   "query": {
     "sku": {
-      "$field": "sku"
+      "$get": "sku"
     },
     "name": {
-      "$field": "name"
+      "$get": "name"
     }
   }
 }

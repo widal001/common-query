@@ -10,6 +10,6 @@ namespace Input {
 namespace Output {
   @query(Versions.v0_1_0, #{ title: "Sum numbers" })
   @input(Input.Document)
-  @value(Sum<Root<Input.Document>>)
+  @value(Sum<$$INPUT<Input.Document>>)
   scalar SumNumbers extends numeric;
 }

@@ -46,7 +46,7 @@ Turn a row with a missing quantity into a record. This fixture shows the padding
   "query": {
     "$transform": {
       "name": "zip-to-object",
-      "value": {"$field": "$$ROOT"},
+      "value": {"$get": "$$INPUT"},
       "params": {"unequalLength": "null-pad"}
     }
   }

@@ -14,6 +14,6 @@ namespace Output {
 
   @query(Versions.v0_1_0, #{ title: "Check whether a string contains text" })
   @input(Input.Document)
-  @value(Transform<Transforms.containsText, Current<string>, #{ text: "A123" }>)
+  @value(Transform<Transforms.containsText, $$CURRENT<string>, #{ text: "A123" }>)
   scalar Result extends boolean;
 }

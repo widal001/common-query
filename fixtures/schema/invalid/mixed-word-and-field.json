@@ -1,6 +1,6 @@
 {
   "code": {
-    "$field": "sku",
+    "$get": "sku",
     "backup": "B456"
   }
 }

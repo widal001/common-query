@@ -6,37 +6,37 @@
   "query": {
     "missing": {
       "$exists": {
-        "$field": "missing"
+        "$get": "missing"
       }
     },
     "nullValue": {
       "$exists": {
-        "$field": "nullValue"
+        "$get": "nullValue"
       }
     },
     "emptyText": {
       "$exists": {
-        "$field": "emptyText"
+        "$get": "emptyText"
       }
     },
     "emptyList": {
       "$exists": {
-        "$field": "emptyList"
+        "$get": "emptyList"
       }
     },
     "zero": {
       "$exists": {
-        "$field": "zero"
+        "$get": "zero"
       }
     },
     "unavailable": {
       "$exists": {
-        "$field": "unavailable"
+        "$get": "unavailable"
       }
     },
     "emptyObject": {
       "$exists": {
-        "$field": "emptyObject"
+        "$get": "emptyObject"
       }
     }
   }

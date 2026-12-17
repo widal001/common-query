@@ -10,6 +10,6 @@ namespace Input {
 namespace Output {
   @query(Versions.v0_1_0, #{ title: "Return a fixed label" })
   @input(Input.Document)
-  @value(Const<"ready">)
+  @value(Literal<"ready">)
   scalar Result extends string;
 }

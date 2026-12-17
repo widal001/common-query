@@ -37,7 +37,7 @@ namespace Output {
     @value(
       Transform<
         Transforms.removePath,
-        Root<Input.Document>,
+        $$INPUT<Input.Document>,
         #{ path: #["customer", "email"] }
       >
     )

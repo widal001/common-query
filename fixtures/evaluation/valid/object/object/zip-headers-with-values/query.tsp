@@ -26,7 +26,7 @@ namespace Output {
     @value(
       Transform<
         Transforms.zipToObject,
-        Root<Input.Document>,
+        $$INPUT<Input.Document>,
         #{ unequalLength: "error" }
       >
     )

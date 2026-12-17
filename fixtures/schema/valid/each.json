@@ -2,28 +2,28 @@
   "sample": {
     "$each": {
       "items": {
-        "$field": "items"
+        "$get": "items"
       },
-      "map": {
-        "$field": "sku"
+      "return": {
+        "$get": "sku"
       }
     }
   },
   "noMap": {
     "$each": {
       "items": {
-        "$field": "items"
+        "$get": "items"
       }
     }
   },
   "structureMap": {
     "$each": {
       "items": {
-        "$field": "items"
+        "$get": "items"
       },
-      "map": {
+      "return": {
         "code": {
-          "$field": "sku"
+          "$get": "sku"
         }
       }
     }

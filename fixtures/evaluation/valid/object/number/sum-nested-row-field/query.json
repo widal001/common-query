@@ -7,10 +7,10 @@
     "$sum": {
       "$each": {
         "items": {
-          "$field": "lines"
+          "$get": "lines"
         },
-        "map": {
-          "$field": "amount"
+        "return": {
+          "$get": "amount"
         }
       }
     }

@@ -22,14 +22,20 @@ Check whether every order line contains a SKU key. A row with no SKU key makes t
     "title": "Check whether every row matches"
   },
   "requires": {
-    "features": ["computed-boolean-lists"]
+    "features": [
+      "computed-boolean-lists"
+    ]
   },
   "query": {
     "$and": {
       "$each": {
-        "items": {"$field": "$$ROOT"},
-        "map": {
-          "$exists": {"$field": "$$CURRENT.sku"}
+        "items": {
+          "$get": "$$INPUT"
+        },
+        "return": {
+          "$exists": {
+            "$get": "sku"
+          }
         }
       }
     }

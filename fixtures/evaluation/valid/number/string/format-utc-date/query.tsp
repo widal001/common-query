@@ -17,7 +17,7 @@ namespace Output {
   @value(
     Transform<
       Transforms.formatUtcDate,
-      Root<integer>,
+      $$INPUT<integer>,
       #{ pattern: "yyyy-MM-dd" }
     >
   )

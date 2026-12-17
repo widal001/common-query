@@ -28,7 +28,7 @@ namespace Output {
     @value(
       Transform<
         Transforms.groupSum,
-        Root<Input.DocumentItem[]>,
+        $$INPUT<Input.DocumentItem[]>,
         #{ key: "warehouse", amount: "quantity" }
       >
     )

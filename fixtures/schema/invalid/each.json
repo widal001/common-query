@@ -1,8 +1,8 @@
 {
   "sample": {
     "$each": {
-      "map": {
-        "$field": "sku"
+      "return": {
+        "$get": "sku"
       }
     }
   }

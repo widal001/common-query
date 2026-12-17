@@ -22,11 +22,15 @@
       "value": {
         "$sort": {
           "items": {
-            "$field": "$$ROOT"
+            "$get": "$$INPUT"
           },
-          "by": {
-            "$field": "shippedAt"
-          }
+          "by": [
+            {
+              "value": {
+                "$get": "shippedAt"
+              }
+            }
+          ]
         }
       }
     }

@@ -18,14 +18,26 @@ Return rows in ascending quantity order. `$sort` uses the quantity computed in e
 ```json
 {
   "commonQueryVersion": "0.1.0",
-  "metadata": {"title": "Sort rows by a field"},
+  "metadata": {
+    "title": "Sort rows by a field"
+  },
   "requires": {
-    "features": ["sort"]
+    "features": [
+      "sort"
+    ]
   },
   "query": {
     "$sort": {
-      "items": {"$field": "$$ROOT"},
-      "by": {"$field": "quantity"}
+      "items": {
+        "$get": "$$INPUT"
+      },
+      "by": [
+        {
+          "value": {
+            "$get": "quantity"
+          }
+        }
+      ]
     }
   }
 }

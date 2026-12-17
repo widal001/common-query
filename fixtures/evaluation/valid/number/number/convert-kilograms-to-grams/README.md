@@ -20,7 +20,7 @@ Apply arithmetic directly to a numeric input.
   },
   "query": {
     "$multiply": [
-      {"$field": "$$CURRENT"},
+      {"$get": "$$CURRENT"},
       1000
     ]
   }

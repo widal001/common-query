@@ -157,7 +157,7 @@ export function registeredRequirements(
   const transforms: Record<string, unknown> = Object.create(null);
   function visit(expression: unknown) {
     if (!expression || typeof expression !== "object") return;
-    if ("$const" in expression) return;
+    if ("$literal" in expression) return;
     if ("$transform" in expression) {
       const call = expression.$transform as { name: string; value: unknown };
       if (!Object.hasOwn(transforms, call.name)) {

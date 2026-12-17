@@ -6,15 +6,15 @@
   "query": {
     "$each": {
       "items": {
-        "$field": "lines"
+        "$get": "lines"
       },
-      "map": {
+      "return": {
         "$multiply": [
           {
-            "$field": "$$CURRENT.amount"
+            "$get": "amount"
           },
           {
-            "$field": "$$ROOT.rate"
+            "$get": "$$INPUT.rate"
           }
         ]
       }

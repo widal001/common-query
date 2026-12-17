@@ -17,7 +17,7 @@ true
   "commonQueryVersion": "0.1.0",
   "metadata": {"title": "Invert a Boolean flag"},
   "query": {
-    "$not": {"$field": "$$CURRENT"}
+    "$not": {"$get": "$$CURRENT"}
   }
 }
 ```

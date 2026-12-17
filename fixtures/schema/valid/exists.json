@@ -1,7 +1,7 @@
 {
   "sample": {
     "$exists": {
-      "$field": "bin"
+      "$get": "bin"
     }
   },
   "blank": {
@@ -9,7 +9,7 @@
   },
   "nested": {
     "$exists": {
-      "$when": {
+      "$if": {
         "condition": true,
         "then": "A"
       }

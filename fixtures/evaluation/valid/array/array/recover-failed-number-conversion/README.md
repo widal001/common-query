@@ -21,17 +21,23 @@ Parse quantity strings and flag an invalid value without losing its position or 
   "requires": {
     "transforms": {
       "parse-number-or-diagnostic": {
-        "value": {"type": "string"}
+        "value": {
+          "type": "string"
+        }
       }
     }
   },
   "query": {
     "$each": {
-      "items": {"$field": "$$ROOT"},
-      "map": {
+      "items": {
+        "$get": "$$INPUT"
+      },
+      "return": {
         "$transform": {
           "name": "parse-number-or-diagnostic",
-          "value": {"$field": "$$CURRENT"}
+          "value": {
+            "$get": "$$CURRENT"
+          }
         }
       }
     }

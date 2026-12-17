@@ -5,10 +5,14 @@
         2,
         1
       ],
-      "by": {
-        "$field": "$$CURRENT"
-      },
-      "order": "desc"
+      "by": [
+        {
+          "value": {
+            "$get": "$$CURRENT"
+          },
+          "order": "desc"
+        }
+      ]
     }
   }
 }

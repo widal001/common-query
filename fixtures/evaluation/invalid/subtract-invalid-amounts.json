@@ -1,0 +1,13 @@
+{
+  "query": {
+    "commonQueryVersion": "0.1.0",
+    "query": {
+      "$subtract": {
+        "value": 1,
+        "minus": false
+      }
+    }
+  },
+  "input": {},
+  "error": "expected a decimal number"
+}

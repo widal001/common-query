@@ -41,7 +41,7 @@ for (const path of cases) {
 test("evaluation accepts a root array", () => {
   assert.deepEqual(
     evaluateQuery(
-      { commonQueryVersion: "0.1.0", query: { $field: "$$ROOT[0]" } },
+      { commonQueryVersion: "0.1.0", query: { $get: "$$INPUT[0]" } },
       ["A123"],
     ),
     {
@@ -53,15 +53,12 @@ test("evaluation accepts a root array", () => {
 
 test("evaluation distinguishes missing and null results", () => {
   assert.deepEqual(
-    evaluateQuery(
-      { commonQueryVersion: "0.1.0", query: { $field: "sku" } },
-      {},
-    ),
+    evaluateQuery({ commonQueryVersion: "0.1.0", query: { $get: "sku" } }, {}),
     { present: false },
   );
   assert.deepEqual(
     evaluateQuery(
-      { commonQueryVersion: "0.1.0", query: { $field: "sku" } },
+      { commonQueryVersion: "0.1.0", query: { $get: "sku" } },
       { sku: null },
     ),
     {

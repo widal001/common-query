@@ -23,10 +23,16 @@ Reshape decoded rows from a CSV file or JSON array, preserving row order.
   },
   "query": {
     "$each": {
-      "items": {"$field": "$$ROOT"},
-      "map": {
-        "sku": {"$field": "item_code"},
-        "units": {"$field": "quantity"}
+      "items": {
+        "$get": "$$INPUT"
+      },
+      "return": {
+        "sku": {
+          "$get": "item_code"
+        },
+        "units": {
+          "$get": "quantity"
+        }
       }
     }
   }

@@ -24,6 +24,6 @@ namespace Output {
     #{ features: #["sort"] }
   )
   @input(Input.Document)
-  @value(Sort<Root<Input.DocumentItem[]>, Input.DocumentItem.quantity>)
+  @value(Sort<$$INPUT<Input.DocumentItem[]>, Input.DocumentItem.quantity>)
   model Result is ResultValueItem[];
 }

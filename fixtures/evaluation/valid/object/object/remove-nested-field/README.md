@@ -43,7 +43,7 @@ Remove a customer email from an export while preserving the rest of the record.
   "query": {
     "$transform": {
       "name": "remove-path",
-      "value": {"$field": "$$ROOT"},
+      "value": {"$get": "$$INPUT"},
       "params": {
         "path": ["customer", "email"]
       }

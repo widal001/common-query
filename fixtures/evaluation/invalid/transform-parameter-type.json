@@ -5,7 +5,7 @@
       "$transform": {
         "name": "pad",
         "value": {
-          "$field": "$$ROOT"
+          "$get": "$$INPUT"
         },
         "params": {
           "width": "8"

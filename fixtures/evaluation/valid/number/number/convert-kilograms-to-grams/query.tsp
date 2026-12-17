@@ -10,6 +10,6 @@ namespace Input {
 namespace Output {
   @query(Versions.v0_1_0, #{ title: "Convert kilograms to grams" })
   @input(Input.Document)
-  @value(Multiply<[Current<numeric>, 1000]>)
+  @value(Multiply<[$$CURRENT<numeric>, 1000]>)
   scalar Result extends numeric;
 }

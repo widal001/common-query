@@ -7,7 +7,7 @@ query. Here, the input is a list and the query picks its first item.
 from common_query import evaluate_query
 
 result = evaluate_query(
-    {"commonQueryVersion": "0.1.0", "query": {"$field": "$$ROOT[0]"}}, ["A123"]
+    {"commonQueryVersion": "0.1.0", "query": {"$get": "$$INPUT[0]"}}, ["A123"]
 )
 # EvaluationResult(present=True, value="A123")
 ```

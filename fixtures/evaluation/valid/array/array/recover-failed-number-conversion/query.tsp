@@ -21,8 +21,8 @@ namespace Output {
   @input(Input.Document)
   @value(
     Each<
-      Root<string[]>,
-      Transform<Transforms.parseNumberOrDiagnostic, Current<string>>
+      $$INPUT<string[]>,
+      Transform<Transforms.parseNumberOrDiagnostic, $$CURRENT<string>>
     >
   )
   model Result is ResultValueItem[];

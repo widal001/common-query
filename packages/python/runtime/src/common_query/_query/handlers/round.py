@@ -1,6 +1,6 @@
 from typing import Any
 
-from ..blank import MISSING, is_blank
+from ..blank import MISSING
 from ..decimal import as_number, decimal, round_decimal
 from .context import EvaluationContext
 
@@ -12,8 +12,8 @@ def evaluate_round(argument: Any, context: EvaluationContext) -> Any:
     value = context.evaluate(
         argument["value"], context.scope, f"{location}.$round.value"
     )
-    if is_blank(value):
-        return MISSING
+    if value is MISSING or value is None:
+        return value
     places = context.evaluate(
         argument.get("places", 0), context.scope, f"{location}.$round.places"
     )

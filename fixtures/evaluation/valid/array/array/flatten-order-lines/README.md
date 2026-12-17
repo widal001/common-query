@@ -27,13 +27,18 @@ Combine the lines from several orders into one array. Mapping can produce one ar
 ```json
 {
   "commonQueryVersion": "0.1.0",
-  "metadata": {"title": "Flatten order lines"},
+  "metadata": {
+    "title": "Flatten order lines"
+  },
   "requires": {
     "transforms": {
       "flatten-one": {
         "value": {
           "type": "array",
-          "items": {"type": "array", "items": true}
+          "items": {
+            "type": "array",
+            "items": true
+          }
         }
       }
     }
@@ -43,8 +48,12 @@ Combine the lines from several orders into one array. Mapping can produce one ar
       "name": "flatten-one",
       "value": {
         "$each": {
-          "items": {"$field": "$$ROOT"},
-          "map": {"$field": "lines"}
+          "items": {
+            "$get": "$$INPUT"
+          },
+          "return": {
+            "$get": "lines"
+          }
         }
       }
     }

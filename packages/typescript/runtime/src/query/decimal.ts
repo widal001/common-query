@@ -65,3 +65,45 @@ function numberFrom({ digits, scale }: Decimal): number {
     throw new Error("Numeric result exceeds the JSON number range");
   return result;
 }
+
+export function subtract(from: Decimal, amounts: Decimal[]) {
+  return reduceDecimal(
+    [from, ...amounts.map(({ digits, scale }) => ({ digits: -digits, scale }))],
+    "sum",
+  );
+}
+
+export function divide(a: Decimal, b: Decimal, location: string) {
+  if (b.digits === 0n) throw new Error(location + ": division by zero");
+  const scale = b.scale - a.scale;
+  const sign = a.digits < 0n !== b.digits < 0n ? -1 : 1;
+  const numerator =
+    (a.digits < 0n ? -a.digits : a.digits) * power(Math.max(scale, 0));
+  const denominator =
+    (b.digits < 0n ? -b.digits : b.digits) * power(Math.max(-scale, 0));
+  return sign * ratioAsNumber(numerator, denominator, location);
+}
+
+// Round the exact rational once to binary64, matching Fraction and big.Rat.
+function ratioAsNumber(n: bigint, d: bigint, location: string) {
+  if (!n) return 0;
+  let exponent = n.toString(2).length - d.toString(2).length;
+  if (n << BigInt(-exponent) < d) exponent--;
+  // Use 53 significant bits, respecting the minimum subnormal step.
+  const step = Math.max(exponent - 52, -1074);
+  const numerator = n << BigInt(Math.max(0, -step));
+  const denominator = d << BigInt(Math.max(0, step));
+  let units = numerator / denominator;
+  const twiceRemainder = 2n * (numerator % denominator);
+  if (
+    twiceRemainder > denominator ||
+    (twiceRemainder === denominator && units % 2n)
+  )
+    units++;
+  const result = Number(units) * 2 ** step;
+  if (!Number.isFinite(result))
+    throw new Error(
+      location + ": numeric result exceeds the JSON number range",
+    );
+  return result;
+}

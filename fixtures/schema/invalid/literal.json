@@ -1,0 +1,6 @@
+{
+  "sample": {
+    "$literal": true,
+    "extra": false
+  }
+}

@@ -21,8 +21,8 @@ namespace Output {
   @input(Input.Document)
   @value(
     And<Each<
-      Root<Input.DocumentItem[]>,
-      Exists<Property<Current<Input.DocumentItem>, Input.DocumentItem.sku>>
+      $$INPUT<Input.DocumentItem[]>,
+      Exists<Input.DocumentItem.sku>
     >>
   )
   scalar Result extends boolean;

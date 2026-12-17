@@ -25,7 +25,7 @@ Count all positions in a list under an object field, including an explicit null.
     "title": "Count items in a nested array"
   },
   "query": {
-    "$count": {"$field": "lines"}
+    "$count": {"$get": "lines"}
   }
 }
 ```

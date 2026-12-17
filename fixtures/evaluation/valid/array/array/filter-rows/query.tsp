@@ -22,8 +22,8 @@ namespace Output {
   @input(Input.Document)
   @value(
     Filter<
-      Root<Input.DocumentItem[]>,
-      Compare<Input.DocumentItem.quantity, "<", 10>
+      $$INPUT<Input.DocumentItem[]>,
+      Is<Input.DocumentItem.quantity, "lt", 10>
     >
   )
   model Result is ResultValueItem[];

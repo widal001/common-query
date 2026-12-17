@@ -4,19 +4,19 @@
     "title": "Use a default label for null"
   },
   "query": {
-    "$when": {
+    "$if": {
       "condition": {
-        "$compare": {
-          "value": {
-            "$field": "$$CURRENT"
+        "$is": {
+          "left": {
+            "$get": "$$CURRENT"
           },
-          "op": "=",
-          "to": null
+          "operator": "eq",
+          "right": null
         }
       },
       "then": "Untitled",
       "else": {
-        "$field": "$$CURRENT"
+        "$get": "$$CURRENT"
       }
     }
   }

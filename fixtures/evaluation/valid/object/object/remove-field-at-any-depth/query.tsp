@@ -45,7 +45,7 @@ namespace Output {
     @value(
       Transform<
         Transforms.removeKeyRecursive,
-        Root<Input.Document>,
+        $$INPUT<Input.Document>,
         #{ key: "internalNotes" }
       >
     )

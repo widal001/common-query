@@ -27,7 +27,7 @@
     "$transform": {
       "name": "group-sum",
       "value": {
-        "$field": "$$ROOT"
+        "$get": "$$INPUT"
       },
       "params": {
         "key": "warehouse",

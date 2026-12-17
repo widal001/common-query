@@ -40,22 +40,22 @@ for (const [pattern, valid] of [
 // Take the outer and nested operators from the shared fixtures. Each path
 // identifies an argument slot that accepts an Expression, including array items.
 const expressionSlots = {
-  compare: [["value"], ["to"]],
+  is: [["left"], ["right"]],
   exists: [[]],
   and: [[], [0]],
   or: [[], [0]],
   not: [[]],
-  when: [["condition"], ["then"], ["else"]],
+  if: [["condition"], ["then"], ["else"]],
   match: [["value"], ["case", "active"], ["default"]],
   sum: [[]],
-  subtract: [["from"], ["amounts", 0]],
-  multiply: [[0]],
-  divide: [["dividend"], ["divisor"]],
+  subtract: [["value"], ["minus"], ["minus", 0]],
+  multiply: [[], [0]],
+  divide: [["value"], ["by"]],
   round: [["value"]],
   count: [[]],
-  each: [["items"], ["map"]],
+  each: [["items"], ["return"]],
   filter: [["items"], ["where"]],
-  sort: [["items"], ["by"]],
+  sort: [["items"], ["by", 0, "value"]],
   transform: [["value"]],
 };
 
@@ -106,11 +106,53 @@ const expressions = {
   structure: { label: "inventory" },
 };
 
+// Independent expectations for each sample above. Dynamic lookups, transforms
+// and conditional results can fit any slot until the input is known.
+const dynamic = ["get", "transform", "if", "match"];
+const boolean = [...dynamic, "boolean", "is", "exists", "not", "and", "or"];
+const numeric = [
+  ...dynamic,
+  "number",
+  "null",
+  "position",
+  "multiply",
+  "sum",
+  "subtract",
+  "divide",
+  "round",
+  "count",
+];
+const computedList = [...dynamic, "each", "filter", "sort"];
+const list = [...computedList, "list"];
+const allowed: Record<string, string[]> = {
+  $and: computedList,
+  $or: computedList,
+  $not: boolean,
+  "$and.0": boolean,
+  "$or.0": boolean,
+  "$if.condition": boolean,
+  "$filter.where": boolean,
+  "$filter.items": list,
+  "$sort.items": list,
+  "$sort.by.0.value": [...numeric, "string"],
+  "$each.items": list,
+  $count: list,
+  $multiply: computedList,
+  "$multiply.0": numeric,
+  $sum: computedList,
+  "$subtract.value": numeric,
+  "$subtract.minus": [...numeric, ...computedList],
+  "$subtract.minus.0": numeric,
+  "$divide.value": numeric,
+  "$divide.by": numeric,
+  "$round.value": numeric,
+};
+
 for (const [outer, paths] of Object.entries(expressionSlots)) {
   for (const path of paths) {
     const word = `$${outer}`;
     const slot = [word, ...path].join(".");
-    test(`every expression shape can occupy ${slot}`, () => {
+    test(`compatible expression shapes can occupy ${slot}`, () => {
       for (const [inner, expression] of Object.entries(expressions)) {
         const sample = structuredClone(samples[outer]);
         const keys = [word, ...path];
@@ -131,8 +173,9 @@ for (const [outer, paths] of Object.entries(expressionSlots)) {
           `Fixture is missing slot ${slot}`,
         );
         Reflect.set(parent, key, expression);
-        assert.ok(
+        assert.equal(
           validateExpression({ sample }),
+          allowed[slot]?.includes(inner) ?? true,
           `${slot} with ${inner}: ${validator.errorsText(validateExpression.errors)}`,
         );
       }

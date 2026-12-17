@@ -15,6 +15,6 @@ namespace Input {
 namespace Output {
   @query(Versions.v0_1_0, #{ title: "Pluck field values" })
   @input(Input.Document)
-  @value(Each<Root<Input.DocumentItem[]>, Input.DocumentItem.item_code>)
+  @value(Each<$$INPUT<Input.DocumentItem[]>, Input.DocumentItem.item_code>)
   model Result is string[];
 }

@@ -23,10 +23,10 @@ Distinguish an explicit null email from an absent email. The null field exists.
   },
   "query": {
     "cleared": {
-      "$exists": {"$field": "cleared.email"}
+      "$exists": {"$get": "cleared.email"}
     },
     "unknown": {
-      "$exists": {"$field": "unknown.email"}
+      "$exists": {"$get": "unknown.email"}
     }
   }
 }

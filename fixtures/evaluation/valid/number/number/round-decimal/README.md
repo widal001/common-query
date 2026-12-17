@@ -18,7 +18,7 @@ Round to one decimal place using the draft half-up rule.
   "metadata": {"title": "Round a number"},
   "query": {
     "$round": {
-      "value": {"$field": "$$ROOT"},
+      "value": {"$get": "$$INPUT"},
       "places": 1
     }
   }

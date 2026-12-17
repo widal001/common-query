@@ -2,24 +2,24 @@
   "sample": {
     "$sum": [
       {
-        "$field": "quantity"
+        "$get": "quantity"
       },
       "1.25"
     ]
   },
   "fieldList": {
     "$sum": {
-      "$field": "quantities"
+      "$get": "quantities"
     }
   },
   "each": {
     "$sum": {
       "$each": {
         "items": {
-          "$field": "items"
+          "$get": "items"
         },
-        "map": {
-          "$field": "quantity"
+        "return": {
+          "$get": "quantity"
         }
       }
     }

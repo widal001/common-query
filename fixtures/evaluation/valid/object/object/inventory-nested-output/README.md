@@ -17,18 +17,31 @@ Dotted paths read nested fields. Expressions inside a list evaluate in order. A 
 ```json
 {
   "commonQueryVersion": "0.1.0",
-  "metadata": {"title": "Inventory nested output"},
+  "metadata": {
+    "title": "Inventory nested output"
+  },
   "query": {
     "item": {
-      "code": {"$field": "product.sku"},
-      "bin": {"$field": "product.bin"}
+      "code": {
+        "$get": "product.sku"
+      },
+      "bin": {
+        "$get": "product.bin"
+      }
     },
     "summary": [
-      {"$field": "product.sku"},
-      {"$field": "product.quantity"}
+      {
+        "$get": "product.sku"
+      },
+      {
+        "$get": "product.quantity"
+      }
     ],
     "metadata": {
-      "$const": {"$field": "literal", "origin": "warehouse"}
+      "$literal": {
+        "$field": "literal",
+        "origin": "warehouse"
+      }
     }
   }
 }
@@ -40,6 +53,6 @@ Dotted paths read nested fields. Expressions inside a list evaluate in order. A 
 {
   "item": {"code": "B456"},
   "summary": ["B456", 12],
-  "metadata": {"$field": "literal", "origin": "warehouse"}
+  "metadata": {"$get": "literal", "origin": "warehouse"}
 }
 ```

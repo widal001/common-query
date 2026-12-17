@@ -18,11 +18,17 @@ Return one SKU string per input object.
 ```json
 {
   "commonQueryVersion": "0.1.0",
-  "metadata": {"title": "Pluck field values"},
+  "metadata": {
+    "title": "Pluck field values"
+  },
   "query": {
     "$each": {
-      "items": {"$field": "$$ROOT"},
-      "map": {"$field": "item_code"}
+      "items": {
+        "$get": "$$INPUT"
+      },
+      "return": {
+        "$get": "item_code"
+      }
     }
   }
 }

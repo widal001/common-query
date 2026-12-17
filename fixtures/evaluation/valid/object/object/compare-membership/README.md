@@ -23,31 +23,41 @@ Check whether a shipping region is in a list and whether the list contains a giv
   },
   "query": {
     "regionAllowed": {
-      "$compare": {
-        "value": {"$field": "region"},
-        "op": "in",
-        "to": {"$field": "allowedRegions"}
+      "$is": {
+        "left": {
+          "$get": "region"
+        },
+        "operator": "in",
+        "right": {
+          "$get": "allowedRegions"
+        }
       }
     },
     "centralAllowed": {
-      "$compare": {
-        "value": "central",
-        "op": "in",
-        "to": {"$field": "allowedRegions"}
+      "$is": {
+        "left": "central",
+        "operator": "in",
+        "right": {
+          "$get": "allowedRegions"
+        }
       }
     },
     "listContainsEast": {
-      "$compare": {
-        "value": {"$field": "allowedRegions"},
-        "op": "contains",
-        "to": "east"
+      "$is": {
+        "left": "east",
+        "operator": "in",
+        "right": {
+          "$get": "allowedRegions"
+        }
       }
     },
     "listContainsCentral": {
-      "$compare": {
-        "value": {"$field": "allowedRegions"},
-        "op": "contains",
-        "to": "central"
+      "$is": {
+        "left": "central",
+        "operator": "in",
+        "right": {
+          "$get": "allowedRegions"
+        }
       }
     }
   }

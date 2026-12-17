@@ -46,7 +46,7 @@ for (const path of authoredPaths)
     if (path === "proposed/letter-activity-rows/query.tsp") {
       // Position names the mapped list while the emitter only knows the item.
       assert.deepEqual(diagnostics, [
-        "Field reference does not belong to the query source model.",
+        "Get reference does not belong to the query source model.",
       ]);
       return;
     }

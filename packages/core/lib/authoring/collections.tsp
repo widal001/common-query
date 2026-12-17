@@ -9,24 +9,24 @@ enum PositionFormat {
 }
 
 /**
- * Run `Map` for each item and collect the results in input order. If your
- * query returns a named array, you can leave out `Map` and put `@value`
+ * Evaluate `Return` for each item and collect the results in input order. If your
+ * query returns a named array, you can leave out `Return` and put `@value`
  * on the fields of its item model.
  *
  * @example Use this expression in `@value`
  * ```typespec
  * model Row { sku: string; }
- * alias SKUs = Each<Root<Row[]>, Row.sku>;
+ * alias SKUs = Each<$$INPUT<Row[]>, Row.sku>;
  * ```
  *
  * Emitted expression
  * ```json
- * {"$each":{"items":{"$field":"$$ROOT"},"map":{"$field":"sku"}}}
+ * {"$each":{"items":{"$get":"$$INPUT"},"return":{"$get":"sku"}}}
  * ```
  *
  * Input `[{"sku":"A"},{"sku":"B"}]` gives you `["A","B"]`.
  */
-model Each<Items, Map = never> {}
+model Each<Items, Return = never> {}
 
 /**
  * Keep original items for which Where is true, in input order. The
@@ -35,12 +35,12 @@ model Each<Items, Map = never> {}
  * @example Use this expression in `@value`
  * ```typespec
  * model Row { ready: boolean; }
- * alias Ready = Filter<Root<Row[]>, Row.ready>;
+ * alias Ready = Filter<$$INPUT<Row[]>, Row.ready>;
  * ```
  *
  * Emitted expression
  * ```json
- * {"$filter":{"items":{"$field":"$$ROOT"},"where":{"$field":"ready"}}}
+ * {"$filter":{"items":{"$get":"$$INPUT"},"where":{"$get":"ready"}}}
  * ```
  *
  * Input `[{"ready":true},{"ready":false}]` gives you `[{"ready":true}]`.
@@ -54,17 +54,20 @@ model Filter<Items, Where> {}
  *
  * @example Use this expression in `@value`
  * ```typespec
- * alias LargestFirst = Sort<Root<numeric[]>, Current<numeric>, "desc">;
+ * alias LargestFirst = Sort<$$INPUT<numeric[]>, $$CURRENT<numeric>, "desc">;
  * ```
  *
  * Emitted expression
  * ```json
- * {"$sort":{"items":{"$field":"$$ROOT"},"by":{"$field":"$$CURRENT"},"order":"desc"}}
+ * {"$sort":{"items":{"$get":"$$INPUT"},"by":[{"value":{"$get":"$$CURRENT"},"order":"desc"}]}}
  * ```
  *
  * Input `[2,1,3]` gives you `[3,2,1]`.
  */
 model Sort<Items, By = never, Order extends "asc" | "desc" = never> {}
+
+/** A sort key in a list such as Sort<Rows, [By<Row.priority, "desc">, By<Row.name>]>. */
+model By<Value, Order extends "asc" | "desc" = never> {}
 
 /**
  * Return the array length, including entries that are null or empty. To
@@ -72,12 +75,12 @@ model Sort<Items, By = never, Order extends "asc" | "desc" = never> {}
  *
  * @example Use this expression in `@value`
  * ```typespec
- * alias Length = Count<Root<(string | null)[]>>;
+ * alias Length = Count<$$INPUT<(string | null)[]>>;
  * ```
  *
  * Emitted expression
  * ```json
- * {"$count":{"$field":"$$ROOT"}}
+ * {"$count":{"$get":"$$INPUT"}}
  * ```
  *
  * Input `["",null,"A"]` gives you `3`.

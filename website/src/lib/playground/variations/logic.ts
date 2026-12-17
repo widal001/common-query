@@ -1,21 +1,28 @@
 import { demo, root } from "./demo.ts";
 
-const active = { $field: "active" };
-const enabled = [active, { $field: "verified" }];
+const active = { $get: "active" };
+const enabled = [active, { $get: "verified" }];
 
 export const logic = [
+  demo(
+    "like-code",
+    "Match a product code",
+    "AB-802",
+    { $is: { left: root, operator: "like", right: "AB-___" } },
+    true,
+  ),
   demo(
     "has-null",
     "Find an explicit null",
     { label: null },
-    { $exists: { $field: "label" } },
+    { $exists: { $get: "label" } },
     true,
   ),
   demo(
     "missing-key",
     "Check a missing property",
     {},
-    { $exists: { $field: "label" } },
+    { $exists: { $get: "label" } },
     false,
   ),
   demo(
@@ -44,21 +51,21 @@ export const logic = [
     "no-email",
     "Find a missing email",
     {},
-    { $not: { $exists: { $field: "email" } } },
+    { $not: { $exists: { $get: "email" } } },
     true,
   ),
   demo(
     "membership",
     "Check a list of regions",
     "CA",
-    { $compare: { value: root, op: "in", to: ["CA", "NY"] } },
+    { $is: { left: root, operator: "in", right: ["CA", "NY"] } },
     true,
   ),
   demo(
     "exact-match",
     "Match a status",
     "sent",
-    { $compare: { value: root, op: "=", to: "sent" } },
+    { $is: { left: root, operator: "eq", right: "sent" } },
     true,
   ),
 ];

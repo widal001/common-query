@@ -14,16 +14,16 @@ namespace Output {
   @query(Versions.v0_1_0, #{ title: "Inventory branch selection" })
   @input(Input.Document)
   model Result {
-    @value(When<true, Const<#["A", "B"]>, Each<Input.Document.invalidItems>>)
+    @value(If<true, Literal<#["A", "B"]>, Each<Input.Document.invalidItems>>)
     selected: unknown;
 
-    @value(When<false, "A">)
+    @value(If<false, "A">)
     omitted?: unknown;
 
-    @value(When<Input.Document.missing, "A", "B">)
+    @value(If<Input.Document.missing, "A", "B">)
     blank?: unknown;
 
-    @value(When<false, Each<Input.Document.invalidItems>, "B">)
+    @value(If<false, Each<Input.Document.invalidItems>, "B">)
     fallback: unknown;
   }
 }

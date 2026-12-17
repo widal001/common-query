@@ -20,11 +20,17 @@ Return SKU strings from the items in an order.
 ```json
 {
   "commonQueryVersion": "0.1.0",
-  "metadata": {"title": "Pluck line skus"},
+  "metadata": {
+    "title": "Pluck line skus"
+  },
   "query": {
     "$each": {
-      "items": {"$field": "lines"},
-      "map": {"$field": "sku"}
+      "items": {
+        "$get": "lines"
+      },
+      "return": {
+        "$get": "sku"
+      }
     }
   }
 }

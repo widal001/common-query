@@ -46,7 +46,7 @@ namespace Output {
     @value(
       Transform<
         Transforms.setPath,
-        Root<Input.Document>,
+        $$INPUT<Input.Document>,
         #{ path: #["shipment", "status"], replacement: "ready" }
       >
     )

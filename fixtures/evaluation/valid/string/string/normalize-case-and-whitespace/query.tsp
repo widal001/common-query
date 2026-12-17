@@ -15,7 +15,7 @@ namespace Output {
   @query(Versions.v0_1_0, #{ title: "Trim and normalize case" })
   @input(Input.Document)
   @value(
-    Transform<Transforms.lowercase, Transform<Transforms.trim, Current<string>>>
+    Transform<Transforms.lowercase, Transform<Transforms.trim, $$CURRENT<string>>>
   )
   scalar Result extends string;
 }

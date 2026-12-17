@@ -29,7 +29,7 @@ namespace Output {
   @value(
     Transform<
       Transforms.flattenOne,
-      Each<Root<Input.DocumentItem[]>, Input.DocumentItem.lines>
+      Each<$$INPUT<Input.DocumentItem[]>, Input.DocumentItem.lines>
     >
   )
   model Result is ResultValueItem[];

@@ -21,11 +21,8 @@ namespace Output {
     Each<
       Input.Document.lines,
       Multiply<[
-        Property<
-          Current<Input.DocumentLinesItem>,
-          Input.DocumentLinesItem.amount
-        >,
-        Property<Root<Input.Document>, Input.Document.rate>
+        Input.DocumentLinesItem.amount,
+        $$INPUT<Input.Document.rate>
       ]>
     >
   )

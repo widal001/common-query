@@ -32,13 +32,13 @@ An application registers `uppercase` and `lowercase`. The query builds an upperc
     "displayCode": {
       "$transform": {
         "name": "uppercase",
-        "value": {"$field": "$$CURRENT"}
+        "value": {"$get": "$$CURRENT"}
       }
     },
     "lookupKey": {
       "$transform": {
         "name": "lowercase",
-        "value": {"$field": "$$CURRENT"}
+        "value": {"$get": "$$CURRENT"}
       }
     }
   }

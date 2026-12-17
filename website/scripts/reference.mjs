@@ -32,9 +32,7 @@ for (const expression of expressions) {
     throw new Error(expression.name);
   const fixture = "../fixtures/" + expression.example;
   const source = readFileSync(fixture + "/query.tsp", "utf8");
-  const { query } = JSON.parse(readFileSync(fixture + "/query.json", "utf8"));
-  if (!Object.hasOwn(query, expression.name)) throw new Error(fixture);
-  pages.set(slug, renderExpression(expression, query, source, $defs));
+  pages.set(slug, renderExpression(expression, source, $defs));
 }
 
 for (const [slug, page] of pages)

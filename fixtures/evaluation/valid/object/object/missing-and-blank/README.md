@@ -23,33 +23,62 @@ Object mappings omit missing properties and preserve explicit JSON values. An em
 ```json
 {
   "commonQueryVersion": "0.1.0",
-  "metadata": {"title": "Missing and blank values"},
+  "metadata": {
+    "title": "Missing and blank values"
+  },
   "query": {
-    "missing": {"$field": "missing"},
-    "null": {"$field": "null"},
-    "emptyText": {"$field": "emptyText"},
-    "emptyList": {"$field": "emptyList"},
+    "missing": {
+      "$get": "missing"
+    },
+    "null": {
+      "$get": "null"
+    },
+    "emptyText": {
+      "$get": "emptyText"
+    },
+    "emptyList": {
+      "$get": "emptyList"
+    },
     "nested": {
-      "missing": {"$field": "missing"}
+      "missing": {
+        "$get": "missing"
+      }
     },
     "list": [
-      {"$field": "missing"},
-      {"$field": "emptyText"}
+      {
+        "$get": "missing"
+      },
+      {
+        "$get": "emptyText"
+      }
     ],
     "mapped": {
       "$each": {
-        "items": {"$field": "items"},
-        "map": {"$field": "value"}
+        "items": {
+          "$get": "items"
+        },
+        "return": {
+          "$get": "value"
+        }
       }
     },
     "exists": {
-      "$exists": {"$field": "emptyText"}
+      "$exists": {
+        "$get": "emptyText"
+      }
     },
     "noAlternative": {
-      "$when": {"condition": false, "then": true}
+      "$if": {
+        "condition": false,
+        "then": true
+      }
     },
     "nullAlternative": {
-      "$when": {"condition": false, "then": true, "else": null}
+      "$if": {
+        "condition": false,
+        "then": true,
+        "else": null
+      }
     }
   }
 }

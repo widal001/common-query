@@ -10,16 +10,15 @@ namespace Input {
 }
 
 namespace Output {
-  alias StatusIs<Status extends string> = Compare<
+  alias StatusIs<Status extends string> = Is<
     Input.Document.status,
-    "=",
+    "eq",
     Status
   >;
-  alias StatusIsNot<Status extends string> = Compare<
-    Input.Document.status,
-    "!=",
+  alias StatusIsNot<Status extends string> = Not<Is<
+    Input.Document.status, "eq",
     Status
-  >;
+  >>;
 
   @query(Versions.v0_1_0, #{ title: "Compare equality and inequality" })
   @input(Input.Document)

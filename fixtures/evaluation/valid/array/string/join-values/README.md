@@ -34,7 +34,7 @@ Join strings using a separator. The core has no join operator. A named transform
   "query": {
     "$transform": {
       "name": "join",
-      "value": {"$field": "$$ROOT"},
+      "value": {"$get": "$$INPUT"},
       "params": {"separator": ", "}
     }
   }

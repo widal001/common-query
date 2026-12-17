@@ -43,7 +43,11 @@ const featured = [
   ),
   fixture(
     "array/array/slice-items",
-    "Change [1:3] to [1:] to include the rest of the array.",
+    "Change the lower bound from 1 to 0 to include the first item.",
+  ),
+  fixture(
+    "array/array/sort-priority",
+    "Change the first order to asc. Ties still sort by name.",
   ),
   fixture(
     "array/array/sort-rows-descending",
@@ -64,6 +68,10 @@ const featured = [
   fixture(
     "string/array/split-on-delimiter",
     "Change the separator and the input together.",
+  ),
+  fixture(
+    "object/object/form-answers",
+    "Remove answer to omit it, or set it to false to keep an explicit response.",
   ),
   ...variations.map(({ expected, ...example }) => {
     assert.deepEqual(

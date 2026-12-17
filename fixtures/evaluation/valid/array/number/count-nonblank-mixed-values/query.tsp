@@ -26,7 +26,7 @@ namespace Output {
   @input(Input.Document)
   @value(
     Count<Filter<
-      Root<(
+      $$INPUT<(
         | Input.DocumentItem
         | unknown[]
         | boolean
@@ -34,46 +34,43 @@ namespace Output {
         | string
         | null)[]>,
       And<[
-        Exists<Current<
+        Exists<$$CURRENT<
           | Input.DocumentItem
           | unknown[]
           | boolean
           | numeric
           | string
           | null>>,
-        Compare<
-          Current<
+        Not<Is<
+          $$CURRENT<
             | Input.DocumentItem
             | unknown[]
             | boolean
             | numeric
             | string
-            | null>,
-          "!=",
+            | null>, "eq",
           null
-        >,
-        Compare<
-          Current<
+        >>,
+        Not<Is<
+          $$CURRENT<
             | Input.DocumentItem
             | unknown[]
             | boolean
             | numeric
             | string
-            | null>,
-          "!=",
+            | null>, "eq",
           ""
-        >,
-        Compare<
-          Current<
+        >>,
+        Not<Is<
+          $$CURRENT<
             | Input.DocumentItem
             | unknown[]
             | boolean
             | numeric
             | string
-            | null>,
-          "!=",
+            | null>, "eq",
           []
-        >
+        >>
       ]>
     >>
   )

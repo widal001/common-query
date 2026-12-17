@@ -4,6 +4,6 @@
     "title": "Read count"
   },
   "query": {
-    "$field": "quantity"
+    "$get": "quantity"
   }
 }

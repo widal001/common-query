@@ -5,7 +5,7 @@
   },
   "query": {
     "$not": {
-      "$field": "$$CURRENT"
+      "$get": "$$CURRENT"
     }
   }
 }

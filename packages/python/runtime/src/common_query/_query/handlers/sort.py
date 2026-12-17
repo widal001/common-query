@@ -6,35 +6,39 @@ from .context import EvaluationContext
 
 
 def evaluate_sort(argument: Any, context: EvaluationContext) -> Any:
-    """Sort a new list by one numeric or string key per item."""
-    location = context.location
-    if (
-        not isinstance(argument, dict)
-        or "items" not in argument
-        or argument.get("order", "asc") not in ("asc", "desc")
-    ):
-        raise TypeError(f"{location}: invalid $sort arguments")
+    if not isinstance(argument, dict) or "items" not in argument or "order" in argument:
+        raise TypeError("Invalid $sort arguments")
+    criteria = argument.get("by", [{"value": {"$get": "$$CURRENT"}}])
+    if not isinstance(criteria, list) or not criteria:
+        raise TypeError("$sort.by requires a nonempty array")
     items = context.evaluate(
-        argument["items"], context.scope, f"{location}.$sort.items"
+        argument["items"], context.scope, context.location + ".$sort.items"
     )
-    if items is MISSING:
-        return MISSING
+    if items is None or items is MISSING:
+        return items
     if not isinstance(items, list):
-        raise TypeError(f"{location}: $sort expects a list")
-    rows = []
-    for index, item in enumerate(items):
-        path = f"{location}.$sort.by[{index}]"
-        key = context.evaluate(argument["by"], item, path) if "by" in argument else item
-        if not isinstance(key, str) and not (
-            type(key) in (int, float) and isfinite(key)
+        raise TypeError("$sort expects a list")
+    # Stable passes from least to most significant preserve the original indices.
+    rows = list(enumerate(items))
+    for entry in reversed(criteria):
+        if (
+            not isinstance(entry, dict)
+            or "value" not in entry
+            or entry.get("order", "asc") not in ("asc", "desc")
         ):
-            raise TypeError(f"{path}: expected a number or string")
-        rows.append((key, item))
-    if any(isinstance(key, str) != isinstance(rows[0][0], str) for key, _ in rows):
-        raise TypeError(f"{location}: sort keys must have the same type")
-    return [
-        item
-        for _, item in sorted(
-            rows, key=lambda row: row[0], reverse=argument.get("order") == "desc"
-        )
-    ]
+            raise TypeError("Invalid $sort criterion")
+        present = []
+        missing = []
+        for i, item in rows:
+            key = context.evaluate(
+                entry["value"], item, f"{context.location}.$sort.by[{i}]", i
+            )
+            if key is None or key is MISSING:
+                missing.append((i, item))
+            elif isinstance(key, str) or (type(key) in (float, int) and isfinite(key)):
+                present.append((key, (i, item)))
+            else:
+                raise TypeError("Expected a number or string")
+        present.sort(key=lambda row: row[0], reverse=entry.get("order") == "desc")
+        rows = [row for _, row in present] + missing
+    return [item for _, item in rows]

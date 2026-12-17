@@ -31,7 +31,7 @@ An application registers `split-literal` to return the parts of an already-decod
   "query": {
     "$transform": {
       "name": "split-literal",
-      "value": {"$field": "$$CURRENT"},
+      "value": {"$get": "$$CURRENT"},
       "params": {"separator": "|"}
     }
   }

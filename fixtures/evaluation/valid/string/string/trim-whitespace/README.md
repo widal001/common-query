@@ -26,7 +26,7 @@ An application registers `trim` to remove leading and trailing whitespace from a
   "query": {
     "$transform": {
       "name": "trim",
-      "value": {"$field": "$$CURRENT"}
+      "value": {"$get": "$$CURRENT"}
     }
   }
 }

@@ -18,12 +18,18 @@ Total the quantities from the decoded rows.
 ```json
 {
   "commonQueryVersion": "0.1.0",
-  "metadata": {"title": "Sum rows"},
+  "metadata": {
+    "title": "Sum rows"
+  },
   "query": {
     "$sum": {
       "$each": {
-        "items": {"$field": "$$ROOT"},
-        "map": {"$field": "quantity"}
+        "items": {
+          "$get": "$$INPUT"
+        },
+        "return": {
+          "$get": "quantity"
+        }
       }
     }
   }

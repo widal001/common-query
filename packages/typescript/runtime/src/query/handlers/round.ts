@@ -1,15 +1,15 @@
-import { isBlank, isDataObject } from "../value.js";
+import { isDataObject } from "../value.js";
 import { decimal, roundDecimal } from "../decimal.js";
 import type { EvaluationContext } from "./context.js";
 
 export function evaluateRound(
   argument: unknown,
   { scope, location, evaluate }: EvaluationContext,
-): number | undefined {
+): number | null | undefined {
   if (!isDataObject(argument) || !Object.hasOwn(argument, "value"))
     throw new Error(`${location}: $round requires value`);
   const value = evaluate(argument.value, scope, `${location}.$round.value`);
-  if (isBlank(value)) return undefined;
+  if (value == null) return value;
   const places = Object.hasOwn(argument, "places")
     ? evaluate(argument.places, scope, `${location}.$round.places`)
     : 0;

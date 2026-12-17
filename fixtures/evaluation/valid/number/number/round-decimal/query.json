@@ -6,7 +6,7 @@
   "query": {
     "$round": {
       "value": {
-        "$field": "$$ROOT"
+        "$get": "$$INPUT"
       },
       "places": 1
     }

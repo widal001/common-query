@@ -18,8 +18,8 @@ func evaluateRound(argument any, context Context) (any, error) {
 	if err != nil {
 		return nil, err
 	}
-	if value.IsBlank(result) {
-		return value.Missing, nil
+	if result == nil || result == value.Missing {
+		return result, nil
 	}
 	places := 0.0
 	if expression, ok := parts["places"]; ok {

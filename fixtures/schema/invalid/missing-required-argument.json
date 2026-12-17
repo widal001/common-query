@@ -1,6 +1,6 @@
 {
   "status": {
-    "$when": {
+    "$if": {
       "condition": true
     }
   }

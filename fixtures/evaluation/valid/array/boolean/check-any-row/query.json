@@ -12,15 +12,15 @@
     "$or": {
       "$each": {
         "items": {
-          "$field": "$$ROOT"
+          "$get": "$$INPUT"
         },
-        "map": {
-          "$compare": {
-            "value": {
-              "$field": "quantity"
+        "return": {
+          "$is": {
+            "left": {
+              "$get": "quantity"
             },
-            "op": "<",
-            "to": 10
+            "operator": "lt",
+            "right": 10
           }
         }
       }

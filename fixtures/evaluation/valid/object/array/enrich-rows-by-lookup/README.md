@@ -48,7 +48,7 @@ Add a product name to each line using its SKU. The unknown SKU stays in the arra
   "query": {
     "$transform": {
       "name": "enrich-by-lookup",
-      "value": {"$field": "$$ROOT"},
+      "value": {"$get": "$$INPUT"},
       "params": {"key": "sku", "into": "productName"}
     }
   }

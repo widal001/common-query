@@ -12,10 +12,10 @@ On success, a query returns at most one JSON value. The expression at the root d
 
 | Query | Result |
 |---|---|
-| `{"$field":"$$ROOT"}` | `[{"amount":10},{"amount":20}]` |
-| `{"$each":{"items":{"$field":"$$ROOT"},"map":{"$field":"amount"}}}` | `[10,20]` |
-| `{"$sum":{"$each":{"items":{"$field":"$$ROOT"},"map":{"$field":"amount"}}}}` | `30` |
-| `{"firstAmount":{"$field":"[0].amount"}}` | `{"firstAmount":10}` |
+| `{"$get":"$$INPUT"}` | `[{"amount":10},{"amount":20}]` |
+| `{"$each":{"items":{"$get":"$$INPUT"},"return":{"$get":"amount"}}}` | `[10,20]` |
+| `{"$sum":{"$each":{"items":{"$get":"$$INPUT"},"return":{"$get":"amount"}}}}` | `30` |
+| `{"firstAmount":{"$get":"[0].amount"}}` | `{"firstAmount":10}` |
 | `null` | `null` |
 
 An array result is one value, even when it is empty or its items are processed incrementally. Emitting multiple independent results is reserved for a future release.
@@ -36,7 +36,7 @@ A query is a versioned JSON object that contains an expression. The same object 
 
 Readers check version compatibility and required features before evaluating the query. Readers can ignore metadata they do not recognize. For a new optional top-level field to work with an older reader, ignoring it must leave the query's meaning unchanged. A writer that uses a field to change evaluation declares the corresponding capability in `requires.features`. A reader that lacks a required capability or transform reports an error before evaluation. Within the versions a reader supports, unknown top-level fields are otherwise ignorable. An older reader can still read its existing documents after a compatible addition. [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html)
 
-### Reusable definitions
+### Reusable definitions (deferred)
 
 The proposed `definitions` object maps names to parameter declarations and expression bodies. Each entry in a definition's `params` object maps a parameter name to a valid Draft 2020-12 JSON Schema. Use the established schema vocabulary for constraints such as `type`, `required`, `enum`, and `items`. Keep the first examples self-contained so a saved query can be checked without retrieving another document. [JSON Schema Draft 2020-12](https://json-schema.org/draft/2020-12)
 
@@ -56,23 +56,23 @@ This illustrative document selects rows whose quantity is below their reorder th
         "reorderAt": { "type": "number" }
       },
       "body": {
-        "$compare": {
-          "value": { "$param": "quantity" },
-          "op": "<",
-          "to": { "$param": "reorderAt" }
+        "$is": {
+          "left": { "$param": "quantity" },
+          "operator": "lt",
+          "right": { "$param": "reorderAt" }
         }
       }
     }
   },
   "query": {
     "$filter": {
-      "items": { "$field": "$$ROOT" },
+      "items": { "$get": "$$INPUT" },
       "where": {
         "$call": {
           "name": "needsReorder",
           "args": {
-            "quantity": { "$field": "quantity" },
-            "reorderAt": { "$field": "reorderAt" }
+            "quantity": { "$get": "quantity" },
+            "reorderAt": { "$get": "reorderAt" }
           }
         }
       }
@@ -101,7 +101,7 @@ For example, this document requires a transform that formats a timestamp string.
   "query": {
     "$transform": {
       "name": "format-utc-date",
-      "value": { "$field": "shippedAt" },
+      "value": { "$get": "shippedAt" },
       "params": { "pattern": "yyyy-MM-dd" }
     }
   }
@@ -123,9 +123,9 @@ For Go, the general entry point is `EvaluateQuery(document, input any, options .
 ## Expressions
 
 - **One argument:** the word takes it directly. `{ "$not": <expr> }`
-- **Several arguments:** the word takes an object of named arguments. `{ "$divide": { "dividend": <expr>, "divisor": <expr> } }`
+- **Several arguments:** the word takes an object of named arguments. `{ "$divide": { "value": <expr>, "by": <expr> } }`
 - **A list of arguments:** the word takes a list expression. `{ "$sum": [<expr>, <expr>] }`
-- **A plain string, number, boolean, or null** is a literal wherever an expression goes. `$const` is only needed for a literal list or object.
+- **A plain string, number, boolean, or null** is a literal wherever an expression goes. `$literal` is only needed for a literal list or object.
 - **An array** is a list. In a mapping, it's also how repeated elements are written.
 - **An object without a `$` key** constructs an object. Each key names a property in the result.
 
@@ -135,36 +135,38 @@ A lookup of an absent field produces no value. Object expressions omit propertie
 
 | Expression | Input | Result |
 |---|---|---|
-| `{"code":{"$field":"sku"}}` | `{}` | `{}` |
-| `{"code":{"$field":"sku"}}` | `{"sku":null}` | `{"code":null}` |
-| `[{"$field":"sku"}]` | `{}` | `[null]` |
-| `{"$field":"sku"}` | `{}` | No result |
+| `{"code":{"$get":"sku"}}` | `{}` | `{}` |
+| `{"code":{"$get":"sku"}}` | `{"sku":null}` | `{"code":null}` |
+| `[{"$get":"sku"}]` | `{}` | `[null]` |
+| `{"$get":"sku"}` | `{}` | No result |
 
-Operators can apply a blank-value rule independently of how objects are built. The proposed rule treats missing values, `null`, empty strings, and empty arrays as blank. For example, `$sum` skips blank entries. `$exists` checks presence, independently of blank-value rules. An explicit null, an empty string, array, or object, zero, and false are all present. An invalid operation, such as dividing by zero or calling an unknown transform, produces an error with its location in the query.
+Arithmetic accepts numbers and decimal strings. Empty strings are invalid. Each operation returns a finite binary64 number. Division by zero is an error. Missing and null are distinct. `$exists` returns true for every present value, including null.
 
 ## Paths
 
 ```json
-{ "$field": "warehouse.address.state" }
+{ "$get": "warehouse.address.state" }
 ```
 
 - A path is field names joined by `.`, read from the current scope.
-- A path never crosses a list. `[i]` selects one item and the path can go on (`sites[0].name`, `codes[-1]`); `[start:stop]` selects a range, which is a list, so it ends the path (`sites[1:]`).
-- Use `$each` to map a list's items: `{ "$each": { "items": { "$field": "lines" }, "map": { "$field": "amount" } } }`.
-- `$each`, `$filter`, and `$sort` open a scope per item. Their `items` expressions are evaluated in the enclosing scope, and `map`, `where`, and `by` are evaluated in each item's scope.
+- A path never crosses a list. `[i]` selects one item and the path can go on (`sites[0].name`, `codes[-1]`). Use `$filter` with `$$INDEX` to select a range.
+- Use `$each` to map a list's items: `{ "$each": { "items": { "$get": "lines" }, "return": { "$get": "amount" } } }`.
+- `$each`, `$filter`, and `$sort` open a scope per item. Their `items` expressions are evaluated in the enclosing scope, and `return`, `where`, and `by` are evaluated in each item's scope.
 
 **Scope references.** A plain field path reads from the current scope. A named scope can also be used alone to read that entire value, or followed by path steps to read part of it.
 
 | Reference | Reads |
 |---|---|
 | `$$CURRENT` | The current value. It starts as the input and becomes the current item inside `$each`, `$filter`, or `$sort`. |
-| `$$ROOT` | The original input, including from inside a nested `$each`, `$filter`, or `$sort`. |
+| `$$INPUT` | The original input, including from inside a nested `$each`, `$filter`, or `$sort`. |
+| `$$INDEX` | The zero-based position in the innermost collection. Missing outside a collection. |
 | `$$TARGET` | The output values in a query that supports target references. |
 
+- Scope names are special only at the start of a path. A later step such as `query.$field` reads that exact key. In constructed objects, double a leading dollar sign to emit it literally.
 - The evaluator leaves its input unchanged.
 - `$$THIS` and `$$PARENT` are reserved.
 - A bracketed, quoted step can read a field literally named like a scope, such as `["$$TARGET"]`.
-- Field references use `{"$field": …}`. A plain string is a literal.
+- Field references use `{"$get": …}`. A plain string is a literal.
 
 **Proposed output dependencies.** A query that declares `target-references`
 in `requires.features` can use `$$TARGET` to read calculated output fields.
@@ -176,38 +178,39 @@ still needs a decision.
 
 ## Vocabulary
 
+The TypeScript, Python, and Go runtimes implement the expressions below except the schema-only proposals `$match` and `$position`.
+
 | Word | Argument | Result |
 |---|---|---|
-| `$field` | path | The value at the path |
-| `$const` | any JSON | That value |
+| `$get` | path | The value at the path |
+| `$literal` | any JSON | That value |
 | `$position` | `{ start?, step?, format? }` | The current item's position, `start + index × step`, as `number`, `letter`, or `roman` |
-| `$compare` | `{ value, op, to }` | Whether `value op to` holds. `op` is one of `=`, `!=`, `<`, `<=`, `>`, `>=`, `in` (`to` is a list), or `contains` (`value` is a list) |
+| `$is` | `{ left, operator, right }` | Use eq, lt, lte, gt, gte, in (array membership) or like (case-sensitive whole-string matching with % and _ wildcards). Use `$not` to negate a comparison. Guard missing operands with `$exists` when needed. |
 | `$exists` | expr | Whether the expression produces a value, including null or empty values |
 | `$and`, `$or` | An expression that evaluates to a list of booleans | Whether every or any entry is true, respectively |
 | `$not` | expr | Whether the entry doesn't hold |
-| `$when` | `{ condition, then, else? }` | The selected branch, or no value when the condition is blank or false with no `else` |
+| `$if` | `{ condition, then, else? }` | The selected branch, or no value when the condition is missing or false with no `else` |
 | `$match` | `{ value, case, default? }` | The entry for the value, keyed as JSON writes it |
 | `$sum` | list | The sum of the entries |
-| `$subtract` | `{ from, amounts }` | `from` minus each amount |
+| `$subtract` | `{ value, minus }` | Subtract one number or each number in a list from `value` |
 | `$multiply` | list | The product |
-| `$divide` | `{ dividend, divisor }` | The quotient. Division by zero is an error |
-| `$round` | `{ value, places? }` | Rounded half up to `places` (default 0) |
+| `$divide` | `{ value, by }` | The quotient. Division by zero is an error |
+| `$round` | `{ value, places? }` | Rounded with ties away from zero to `places` (default 0) |
 | `$count` | An expression that evaluates to a list | The array length, including entries that are null or empty |
-| `$each` | `{ items, map? }` | A list: `map` once per item, in its scope, or the items themselves |
+| `$each` | `{ items, return? }` | A list: `return` once per item, in its scope, or the items themselves |
 | `$filter` | `{ items, where }` | The original items for which `where` evaluates to true, in input order |
-| `$sort` | `{ items, by?, order? }` | A newly ordered list. Evaluate `by` in each item's scope or use the item itself. Order defaults to `asc` and equal keys keep their input order. |
+| `$sort` | `{ items, by? }` | Supply a nonempty list of `{ value, order? }` criteria. Ascending by default. Null and missing tie for last in either direction. Equal keys retain input order. |
 | `$transform` | `{ name, value, params? }` | The value, changed by a transform the program registered |
 
-`$position` is only available in the mapping expression of an enclosing
+The proposed `$position` would only be available in the mapping expression of an enclosing
 `$each`. The index is zero-based and belongs to the list that `$each`
 iterates. For example, if `$each` takes the result of `$filter`, the first
-remaining item has index zero. A filter predicate, sort key, or root
-expression has no position of its own. See the
+remaining item has index zero. For ordinary indexing use `$$INDEX` in a mapping, filter predicate or sort key. See the
 [lettered activity rows fixture](fixtures/evaluation/proposed/letter-activity-rows/README.md).
 
 To count only matching items, pass a `$filter` expression to `$count`.
 
-`$each`, `$filter`, and `$sort` preserve an empty input array as an empty result, and a missing source produces no value. A missing `$filter` predicate excludes the item. A present predicate must be Boolean. `$and` of an empty array is true, and `$or` of an empty array is false.
+`$each`, `$filter`, and `$sort` preserve an empty input array as an empty result, and a missing source produces no value. A filter predicate must return a boolean. `$and` of an empty array is true, and `$or` of an empty array is false.
 
 The draft `$sort` supports one key per item. Keys must be all numbers or all strings. Numbers sort numerically and strings sort by Unicode code point. Missing keys, null keys, and mixed key types produce an error. An empty list returns an empty list. A global sort may need the full collection before it can return a result.
 

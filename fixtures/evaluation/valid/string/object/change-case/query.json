@@ -22,7 +22,7 @@
       "$transform": {
         "name": "uppercase",
         "value": {
-          "$field": "$$CURRENT"
+          "$get": "$$CURRENT"
         }
       }
     },
@@ -30,7 +30,7 @@
       "$transform": {
         "name": "lowercase",
         "value": {
-          "$field": "$$CURRENT"
+          "$get": "$$CURRENT"
         }
       }
     }

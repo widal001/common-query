@@ -1,0 +1,21 @@
+{
+  "sample": {
+    "$if": {
+      "condition": {
+        "$exists": {
+          "$get": "bin"
+        }
+      },
+      "then": {
+        "$get": "bin"
+      },
+      "else": "unassigned"
+    }
+  },
+  "withoutAlternative": {
+    "$if": {
+      "condition": true,
+      "then": 1
+    }
+  }
+}

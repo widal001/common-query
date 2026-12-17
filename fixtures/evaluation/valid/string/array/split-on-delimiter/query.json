@@ -21,7 +21,7 @@
     "$transform": {
       "name": "split-literal",
       "value": {
-        "$field": "$$CURRENT"
+        "$get": "$$CURRENT"
       },
       "params": {
         "separator": "|"

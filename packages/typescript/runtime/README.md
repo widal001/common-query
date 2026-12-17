@@ -6,7 +6,7 @@ query. Here, the input is an array and the query picks its first item.
 ```ts
 import { evaluateQuery } from "@common-query/runtime";
 
-const result = evaluateQuery({ commonQueryVersion: "0.1.0", query: { $field: "$$ROOT[0]" } }, ["A123"]);
+const result = evaluateQuery({ commonQueryVersion: "0.1.0", query: { $get: "$$INPUT[0]" } }, ["A123"]);
 // { present: true, value: "A123" }
 ```
 

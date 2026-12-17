@@ -23,6 +23,7 @@ model TransformArguments {
 
   /** Input to the transform. A missing value skips the call. */
   @evaluation(#{
+    expected: OperandShape.transformInput,
     scope: EvaluationScope.enclosing,
     strategy: EvaluationStrategy.once,
   })

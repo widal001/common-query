@@ -6,10 +6,10 @@
   "query": {
     "$each": {
       "items": {
-        "$field": "lines"
+        "$get": "lines"
       },
-      "map": {
-        "$field": "sku"
+      "return": {
+        "$get": "sku"
       }
     }
   }

@@ -27,7 +27,7 @@ namespace CommonQuery {
    *
    * `Inventory.query.json` contains
    * ```json
-   * {"commonQueryVersion":"0.1.0","query":{"code":{"$field":"sku"}}}
+   * {"commonQueryVersion":"0.1.0","query":{"code":{"$get":"sku"}}}
    * ```
    *
    * Input `{"sku":"A123"}` gives you `{"code":"A123"}`.
@@ -40,7 +40,7 @@ namespace CommonQuery {
   );
   /**
    * Put this next to `@query` to show what goes in. The type describes
-   * `$$ROOT` and lets the compiler check your field references.
+   * `$$INPUT` and lets the compiler check your field references.
    *
    * @param source Input type, which can come from an existing library.
    *
@@ -50,13 +50,13 @@ namespace CommonQuery {
    *
    * @query(Versions.v0_1_0)
    * @input(string[])
-   * @value(Count<Root<string[]>>)
+   * @value(Count<$$INPUT<string[]>>)
    * scalar CountLabels extends numeric;
    * ```
    *
    * Emitted query
    * ```json
-   * {"commonQueryVersion":"0.1.0","query":{"$count":{"$field":"$$ROOT"}}}
+   * {"commonQueryVersion":"0.1.0","query":{"$count":{"$get":"$$INPUT"}}}
    * ```
    *
    * Input `["small","large"]` gives you `2`.
@@ -80,7 +80,7 @@ namespace CommonQuery {
    * @transforms(TextTransforms)
    * @query(Versions.v0_1_0)
    * @input(string)
-   * @value(Expr.Transform<TextTransforms.containsText, Expr.Root<string>, #{ text: "A" }>)
+   * @value(Expr.Transform<TextTransforms.containsText, Expr.$$INPUT<string>, #{ text: "A" }>)
    * scalar ContainsA extends boolean;
    * ```
    *
@@ -109,7 +109,7 @@ namespace CommonQuery {
    * namespace Output {
    *   @query(Versions.v0_1_0)
    *   @input(string)
-   *   @value(Expr.Transform<TextTransforms.upper, Expr.Root<string>>)
+   *   @value(Expr.Transform<TextTransforms.upper, Expr.$$INPUT<string>>)
    *   scalar Uppercase extends string;
    * }
    * ```
@@ -119,7 +119,7 @@ namespace CommonQuery {
    * {
    *   "commonQueryVersion": "0.1.0",
    *   "requires": {"transforms":{"upper":{"value":{"type":"string"}}}},
-   *   "query": {"$transform":{"name":"upper","value":{"$field":"$$ROOT"}}}
+   *   "query": {"$transform":{"name":"upper","value":{"$get":"$$INPUT"}}}
    * }
    * ```
    *
@@ -143,16 +143,16 @@ namespace CommonQuery {
    *
    * @query(Versions.v0_1_0)
    * @input(Row[])
-   * @value(Count<Root<Row[]>>)
+   * @value(Count<$$INPUT<Row[]>>)
    * scalar RowCount extends numeric;
    * ```
    *
    * Emitted query
    * ```json
-   * {"commonQueryVersion":"0.1.0","query":{"$count":{"$field":"$$ROOT"}}}
+   * {"commonQueryVersion":"0.1.0","query":{"$count":{"$get":"$$INPUT"}}}
    * ```
    *
    * Input `[{"sku":"A123"},{"sku":"B456"}]` gives you `2`.
    */
-  extern dec value(target: Model | ModelProperty | Scalar, expression: unknown);
+  extern dec value(target: Model | ModelProperty | Scalar, expression: unknown | valueof unknown);
 }

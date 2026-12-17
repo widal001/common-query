@@ -49,10 +49,10 @@ namespace Output {
     @value(Exists<Input.Document.emptyText>)
     exists: boolean;
 
-    @value(When<false, true>)
+    @value(If<false, true>)
     noAlternative?: unknown;
 
-    @value(When<false, true, null>)
+    @value(If<false, true, null>)
     nullAlternative: unknown;
   }
 }

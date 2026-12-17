@@ -40,7 +40,7 @@ Remove internal notes from a report and from each nested row without changing ar
   "query": {
     "$transform": {
       "name": "remove-key-recursive",
-      "value": {"$field": "$$ROOT"},
+      "value": {"$get": "$$INPUT"},
       "params": {"key": "internalNotes"}
     }
   }

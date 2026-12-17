@@ -14,6 +14,6 @@ namespace Output {
 
   @query(Versions.v0_1_0, #{ title: "Trim whitespace" })
   @input(Input.Document)
-  @value(Transform<Transforms.trim, Current<string>>)
+  @value(Transform<Transforms.trim, $$CURRENT<string>>)
   scalar Result extends string;
 }

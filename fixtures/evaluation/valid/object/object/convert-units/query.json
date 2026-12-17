@@ -5,12 +5,12 @@
   },
   "query": {
     "sku": {
-      "$field": "sku"
+      "$get": "sku"
     },
     "weightGrams": {
       "$multiply": [
         {
-          "$field": "weightKg"
+          "$get": "weightKg"
         },
         1000
       ]

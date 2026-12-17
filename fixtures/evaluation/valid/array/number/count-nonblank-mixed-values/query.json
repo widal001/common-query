@@ -12,40 +12,46 @@
     "$count": {
       "$filter": {
         "items": {
-          "$field": "$$ROOT"
+          "$get": "$$INPUT"
         },
         "where": {
           "$and": [
             {
               "$exists": {
-                "$field": "$$CURRENT"
+                "$get": "$$CURRENT"
               }
             },
             {
-              "$compare": {
-                "value": {
-                  "$field": "$$CURRENT"
-                },
-                "op": "!=",
-                "to": null
+              "$not": {
+                "$is": {
+                  "left": {
+                    "$get": "$$CURRENT"
+                  },
+                  "operator": "eq",
+                  "right": null
+                }
               }
             },
             {
-              "$compare": {
-                "value": {
-                  "$field": "$$CURRENT"
-                },
-                "op": "!=",
-                "to": ""
+              "$not": {
+                "$is": {
+                  "left": {
+                    "$get": "$$CURRENT"
+                  },
+                  "operator": "eq",
+                  "right": ""
+                }
               }
             },
             {
-              "$compare": {
-                "value": {
-                  "$field": "$$CURRENT"
-                },
-                "op": "!=",
-                "to": []
+              "$not": {
+                "$is": {
+                  "left": {
+                    "$get": "$$CURRENT"
+                  },
+                  "operator": "eq",
+                  "right": []
+                }
               }
             }
           ]

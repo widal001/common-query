@@ -29,19 +29,29 @@ The TypeSpec compiler test emits this query and compares it with the saved query
     "version": "2.0.0"
   },
   "query": {
-    "code": {"$field": "sku"},
+    "code": {
+      "$get": "sku"
+    },
     "location": {
-      "$when": {
+      "$if": {
         "condition": {
-          "$exists": {"$field": "bin"}
+          "$exists": {
+            "$get": "bin"
+          }
         },
-        "then": {"$field": "bin"}
+        "then": {
+          "$get": "bin"
+        }
       }
     },
     "labels": {
       "$each": {
-        "items": {"$field": "variants"},
-        "map": {"$field": "label"}
+        "items": {
+          "$get": "variants"
+        },
+        "return": {
+          "$get": "label"
+        }
       }
     }
   }

@@ -24,12 +24,24 @@ A missing predicate drops its row, as does a false predicate. With no matches, t
     "title": "Keep an empty array when no items match"
   },
   "requires": {
-    "features": ["filter"]
+    "features": [
+      "filter"
+    ]
   },
   "query": {
     "$filter": {
-      "items": {"$field": "rows"},
-      "where": {"$field": "include"}
+      "items": {
+        "$get": "rows"
+      },
+      "where": {
+        "$is": {
+          "left": {
+            "$get": "include"
+          },
+          "operator": "eq",
+          "right": true
+        }
+      }
     }
   }
 }

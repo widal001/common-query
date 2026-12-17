@@ -4,12 +4,12 @@
     "title": "Check reorder threshold"
   },
   "query": {
-    "$compare": {
-      "value": {
-        "$field": "quantity"
+    "$is": {
+      "left": {
+        "$get": "quantity"
       },
-      "op": "<",
-      "to": 10
+      "operator": "lt",
+      "right": 10
     }
   }
 }

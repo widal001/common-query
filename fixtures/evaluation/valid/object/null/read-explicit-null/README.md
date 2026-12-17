@@ -16,7 +16,7 @@ A present null field returns one JSON value.
 {
   "commonQueryVersion": "0.1.0",
   "metadata": {"title": "Read explicit null"},
-  "query": {"$field": "discontinuedAt"}
+  "query": {"$get": "discontinuedAt"}
 }
 ```
 

@@ -1,0 +1,20 @@
+{
+  "sample": {
+    "$literal": {
+      "$field": "literal"
+    }
+  },
+  "list": {
+    "$literal": [
+      1,
+      false,
+      null
+    ]
+  },
+  "scalar": {
+    "$literal": 42
+  },
+  "empty": {
+    "$literal": null
+  }
+}

@@ -31,7 +31,7 @@ An application registers `contains-text` for a case-sensitive literal substring 
   "query": {
     "$transform": {
       "name": "contains-text",
-      "value": {"$field": "$$CURRENT"},
+      "value": {"$get": "$$CURRENT"},
       "params": {"text": "A123"}
     }
   }

@@ -11,8 +11,9 @@ namespace CommonQuery.Vocabulary;
 model Count {
   /** An expression producing an array. */
   @evaluation(#{
+    expected: OperandShape.list,
     scope: EvaluationScope.enclosing,
     strategy: EvaluationStrategy.once,
   })
-  $count: Expression;
+  $count: ListExpression;
 }

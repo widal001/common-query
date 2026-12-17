@@ -32,7 +32,7 @@ namespace Output {
     @value(
       Transform<
         Transforms.last,
-        Sort<Root<Input.DocumentItem[]>, Input.DocumentItem.shippedAt>
+        Sort<$$INPUT<Input.DocumentItem[]>, Input.DocumentItem.shippedAt>
       >
     )
     value: ResultValue;

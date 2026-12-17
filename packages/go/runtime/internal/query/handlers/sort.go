@@ -1,7 +1,6 @@
 package handlers
 
 import (
-	"cmp"
 	"fmt"
 	"slices"
 
@@ -9,66 +8,102 @@ import (
 )
 
 type sortRow struct {
-	item      any
-	number    float64
-	text      string
-	stringKey bool
+	item any
+	keys []any
 }
 
-// evaluateSort sorts a new list by one numeric or string key per item.
-func evaluateSort(argument any, context Context) (any, error) {
-	parts, _ := argument.(map[string]any)
-	itemsExpr, hasItems := parts["items"]
-	direction := 1
-	if requested, ok := parts["order"]; ok {
-		switch requested {
-		case "asc":
-		case "desc":
-			direction = -1
-		default:
-			return nil, fmt.Errorf("%s: invalid $sort order", context.Location)
+type criterion struct {
+	expression any
+	direction  int
+}
+
+func criteria(parts map[string]any) ([]criterion, error) {
+	by, exists := parts["by"]
+	if !exists {
+		return []criterion{{map[string]any{"$get": "$$CURRENT"}, 1}}, nil
+	}
+	entries, ok := by.([]any)
+	if !ok || len(entries) == 0 {
+		return nil, fmt.Errorf("$sort.by requires a nonempty array")
+	}
+	result := make([]criterion, len(entries))
+	for i, entry := range entries {
+		fields, _ := entry.(map[string]any)
+		expr, ok := fields["value"]
+		order, explicit := fields["order"]
+		if !ok || explicit && order != "asc" && order != "desc" {
+			return nil, fmt.Errorf("invalid $sort criterion")
+		}
+		result[i] = criterion{expr, 1}
+		if order == "desc" {
+			result[i].direction = -1
 		}
 	}
-	if !hasItems {
-		return nil, fmt.Errorf("%s: $sort requires items", context.Location)
+	return result, nil
+}
+
+func evaluateSort(argument any, context Context) (any, error) {
+	parts, _ := argument.(map[string]any)
+	expr, ok := parts["items"]
+	if _, legacy := parts["order"]; legacy || !ok {
+		return nil, fmt.Errorf("invalid $sort arguments")
 	}
-	items, err := context.Evaluate(itemsExpr, context.Scope, context.Location+".$sort.items")
-	if err != nil || items == value.Missing {
+	by, err := criteria(parts)
+	if err != nil {
+		return nil, err
+	}
+	items, err := context.Evaluate(expr, context.Scope, context.Location+".$sort.items")
+	if err != nil || items == nil || items == value.Missing {
 		return items, err
 	}
 	list, ok := items.([]any)
 	if !ok {
-		return nil, fmt.Errorf("%s: $sort expects a list", context.Location)
+		return nil, fmt.Errorf("$sort expects a list")
 	}
-	rows := make([]sortRow, 0, len(list))
+	rows := make([]sortRow, len(list))
+	samples := make([]any, len(by))
 	for i, item := range list {
-		path := fmt.Sprintf("%s.$sort.by[%d]", context.Location, i)
-		key := item
-		if expr, ok := parts["by"]; ok {
-			key, err = context.Evaluate(expr, item, path)
+		keys := make([]any, len(by))
+		for j, c := range by {
+			path := fmt.Sprintf("%s.$sort.by[%d]", context.Location, j)
+			key, err := context.EvaluateItem(c.expression, item, path, i)
 			if err != nil {
 				return nil, err
 			}
+			if key == nil || key == value.Missing {
+				continue
+			}
+			if samples[j] == nil {
+				samples[j] = key
+			}
+			if _, ok := ordered(samples[j], key); !ok {
+				return nil, fmt.Errorf("%s: expected consistent number or string keys", path)
+			}
+			keys[j] = key
 		}
-		text, stringKey := key.(string)
-		number, numeric := value.Number(key)
-		if !stringKey && !numeric {
-			return nil, fmt.Errorf("%s: expected a number or string", path)
-		}
-		if i > 0 && rows[0].stringKey != stringKey {
-			return nil, fmt.Errorf("%s: sort keys must have the same type", path)
-		}
-		rows = append(rows, sortRow{item: item, number: number, text: text, stringKey: stringKey})
+		rows[i] = sortRow{item, keys}
 	}
 	slices.SortStableFunc(rows, func(a, b sortRow) int {
-		if a.stringKey {
-			return direction * cmp.Compare(a.text, b.text)
+		for j, c := range by {
+			x, y := a.keys[j], b.keys[j]
+			if x == nil && y == nil {
+				continue
+			}
+			if x == nil {
+				return 1
+			}
+			if y == nil {
+				return -1
+			}
+			if diff, _ := ordered(x, y); diff != 0 {
+				return c.direction * diff
+			}
 		}
-		return direction * cmp.Compare(a.number, b.number)
+		return 0
 	})
 	result := make([]any, len(rows))
-	for index, row := range rows {
-		result[index] = row.item
+	for i, row := range rows {
+		result[i] = row.item
 	}
 	return result, nil
 }

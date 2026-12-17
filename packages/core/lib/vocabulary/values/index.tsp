@@ -1,3 +1,3 @@
-import "./field.tsp";
-import "./const.tsp";
+import "./get.tsp";
+import "./literal.tsp";
 import "./transform.tsp";

@@ -25,6 +25,10 @@ export default defineConfig({
           ],
         },
         {
+          label: "Expressions",
+          items: [{ autogenerate: { directory: "expressions" } }],
+        },
+        {
           label: "Reference",
           items: [
             { label: "TypeSpec", slug: "typespec" },

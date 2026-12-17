@@ -4,9 +4,11 @@ import Toolbar from "./Toolbar.astro";
 import Panels from "./Panels.astro";
 import "../../styles/playground.css";
 
-interface Props { embedded?: boolean }
+interface Props { embedded?: boolean; fixtureId?: string }
 const { embedded = false } = Astro.props;
-const choices = embedded ? examples.slice(0, 1) : examples;
+const selected = examples.find(({ id }) => id === (Astro.props.fixtureId ?? examples[0].id));
+if (!selected) throw new Error("Missing playground example " + Astro.props.fixtureId);
+const choices = embedded ? [selected] : examples;
 ---
 
 <cq-playground class:list={["not-content", { embedded }]} data-examples={JSON.stringify(choices)}>

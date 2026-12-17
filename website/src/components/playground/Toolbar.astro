@@ -14,7 +14,7 @@ const { examples, embedded } = Astro.props;
   }
   <button data-reset>Reset</button>
   {embedded ?
-    <LinkButton variant="minimal" href="/playground/" icon="right-arrow">Open playground</LinkButton> :
+    <LinkButton variant="minimal" href={`/playground/?example=${examples[0].id}`} icon="right-arrow">Open playground</LinkButton> :
     <button data-share title="Includes the current input and query">Copy share link</button>}
 </div>
 {!embedded && <p data-hint>{examples[0].hint}</p>}

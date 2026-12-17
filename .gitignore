@@ -11,3 +11,5 @@ __pycache__/
 .env
 .env.*
 .dev.vars*
+/website/src/content/docs/expressions/
+/website/public/reference/

@@ -4,6 +4,9 @@ on:
   pull_request:
     paths: &paths
       - 'website/**'
+      - 'packages/core/**'
+      - 'packages/typescript/runtime/**'
+      - 'fixtures/evaluation/**'
       - 'package.json'
       - 'pnpm-lock.yaml'
       - 'pnpm-workspace.yaml'
@@ -29,4 +32,5 @@ jobs:
       - run: pnpm exec eslint website/src website/astro.config.mjs eslint.config.mjs
       - run: pnpm exec prettier --check "website/src/**/*.ts" website/astro.config.mjs eslint.config.mjs
       - run: pnpm --filter @common-query/website build
+      - run: pnpm --filter @common-query/website test
       - run: pnpm --filter @common-query/website check

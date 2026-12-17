@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - website/**
+      - 'packages/core/**'
+      - 'packages/typescript/runtime/**'
+      - 'fixtures/evaluation/**'
       - package.json
       - pnpm-workspace.yaml
       - pnpm-lock.yaml

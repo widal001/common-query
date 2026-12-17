@@ -5,7 +5,7 @@ import { evaluateQuery } from "@common-query/runtime";
 import type { Example } from "./store";
 
 /** Read and verify shared examples at build time, from the website package. */
-export const examples = [
+const featured = [
   fixture(
     "array/array/pluck-field-values",
     "Change item_code to quantity to return the stock count for each row.",
@@ -19,6 +19,21 @@ export const examples = [
     "Change a quantity in the input and watch the total units update.",
   ),
 ];
+
+const reference = JSON.parse(
+  readFileSync("public/reference/reference.json", "utf8"),
+) as { expressions: { example: string; description: string }[] };
+
+export const examples = [...featured];
+for (const { example, description } of reference.expressions) {
+  const item = fixture(
+    example.replace(/^evaluation\/valid\//, ""),
+    description,
+  );
+  const existing = examples.find(({ id }) => id === item.id);
+  if (existing) assert.deepEqual(item.query, existing.query, example);
+  else examples.push(item);
+}
 
 function fixture(path: string, hint: string): Example {
   const read = (file: string) =>

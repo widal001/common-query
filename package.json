@@ -11,8 +11,8 @@
     "docs:dev": "pnpm --filter @common-query/website dev",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "format": "prettier --write \"packages/{typespec,runtime-ts}/{src,test}/**/*.ts\" \"website/src/**/*.ts\" website/astro.config.mjs eslint.config.mjs",
-    "format:check": "prettier --check \"packages/{typespec,runtime-ts}/{src,test}/**/*.ts\" \"website/src/**/*.ts\" website/astro.config.mjs eslint.config.mjs"
+    "format": "prettier --write \"packages/{typespec,typescript/runtime}/{src,test}/**/*.ts\" \"website/src/**/*.ts\" website/astro.config.mjs eslint.config.mjs",
+    "format:check": "prettier --check \"packages/{typespec,typescript/runtime}/{src,test}/**/*.ts\" \"website/src/**/*.ts\" website/astro.config.mjs eslint.config.mjs"
   },
   "type": "module",
   "imports": {

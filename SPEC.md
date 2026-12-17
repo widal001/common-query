@@ -2,11 +2,11 @@
 
 **Status:** Draft. This document describes the language and runtime interfaces under design. The current runtimes evaluate the shared fixtures, including root expressions, and implement a subset of the vocabulary. The generated public query schema validates saved queries, including general root expressions. The TypeSpec tests also generate the saved fixture queries through the public authoring API. See the [runtime documentation](website/src/content/docs/runtimes.md) and [TypeSpec package](packages/typespec) for implementation coverage.
 
-CommonQuery describes queries and mappings as JSON. The same query can process decoded data from different sources. For example, JSON records and CSV rows can feed the same inventory mapping.
+CommonQuery describes queries and mappings as JSON. The same query can process parsed data from different sources. For example, JSON records and CSV rows can feed the same inventory mapping.
 
 ## Query input and result
 
-A query is one JSON expression evaluated against one decoded JSON value. The input can be an object, array, string, number, boolean, or null. Format adapters supply decoded values, so a CSV reader and a JSON reader can pass the same array of records to the same query.
+A query is one JSON expression evaluated against one parsed JSON value. The input can be an object, array, string, number, boolean, or null. Format adapters supply parsed values, so a CSV reader and a JSON reader can pass the same array of records to the same query.
 
 On success, a query returns at most one JSON value. The expression at the root determines its shape. For example, on input `[{"amount":10},{"amount":20}]`:
 
@@ -20,11 +20,11 @@ On success, a query returns at most one JSON value. The expression at the root d
 
 An array result is one value, even when it is empty or its items are processed incrementally. Emitting multiple independent results is reserved for a future release.
 
-A missing root result means the evaluation succeeded with no value. An explicit `null` is a present JSON value. The runtime reports presence separately from both the decoded value and an evaluation error.
+A missing root result means the evaluation succeeded with no value. An explicit `null` is a present JSON value. The runtime reports presence separately from both the parsed value and an evaluation error.
 
 ## Saved query documents
 
-A query is a versioned JSON object that contains an expression. The same object is used in memory and in serialized form. The runtime accepts the decoded object and evaluates the expression under `query`.
+A query is a versioned JSON object that contains an expression. The same object is used in memory and in serialized form. The runtime accepts the parsed object and evaluates the expression under `query`.
 
 | Field | Purpose |
 |---|---|
@@ -110,15 +110,15 @@ For example, this document requires a transform that formats a timestamp string.
 
 Keep the two call forms for the first design. `$call` passes named expression arguments to a definition. `$transform` passes one evaluated value and optional literal JSON parameters to a registered implementation. Bundled and third-party transforms use the same registration and validation path. We can revisit a shared call syntax if the fixtures show equivalent calls are hard to move between definitions and registered transforms.
 
-## Runtime and codecs
+## Runtime and formats
 
-The runtime evaluates a decoded query against decoded input in memory. Runtimes currently support `commonQueryVersion` `0.1.0`. The runtime checks required features and registrations before it evaluates the expression. Before calling a declared transform, it validates the decoded value and checks that the call supplies exactly the declared parameters with matching values. Transform schemas should be self-contained Draft 2020-12 schemas. It returns a decoded result and its presence. It has no responsibility for opening files, choosing formats, or writing bytes.
+The runtime evaluates a parsed query against parsed input in memory. Runtimes currently support `commonQueryVersion` `0.1.0`. The runtime checks required features and registrations before it evaluates the expression. Before calling a declared transform, it validates the parsed value and checks that the call supplies exactly the declared parameters with matching values. Transform schemas should be self-contained Draft 2020-12 schemas. It returns a parsed result and its presence. It has no responsibility for opening files, choosing formats, or writing bytes.
 
-A codec converts between an encoded representation and a decoded JSON value. Bundled and third-party codecs use the same interface. A caller such as a CLI, REST API, or ETL pipeline chooses codecs for the query, input, and result. For example, a CLI can decode a query from JSON, decode CSV rows into an array of objects, evaluate that array, and encode the result with a JSON codec.
+A format uses `parse` to turn text or bytes into a JSON-compatible value and `serialize` to turn a value back into text or bytes. Bundled and third-party formats use the same interface. A caller such as a CLI, REST API, or ETL pipeline chooses formats for the query, input, and result. For example, a CLI can parse a query from JSON, parse CSV rows into an array of objects, evaluate that array, and serialize the result with a JSON format.
 
-When evaluation produces no value, the caller handles the absence without invoking an encoder. A CLI can create a zero-byte file in that case. An empty file contains no JSON value. An explicit `null` result goes through the JSON encoder and is written as `null`.
+When evaluation produces no value, the caller handles the absence without calling `serialize`. A CLI can create a zero-byte file in that case. An empty file contains no JSON value. An explicit `null` result goes through the JSON serializer and is written as `null`.
 
-For Go, the general entry point is `EvaluateQuery(document, input any, options ...EvaluateOptions) (result any, present bool, err error)`. A missing root result is `(nil, false, nil)`. A present JSON null is `(nil, true, nil)`. The evaluator's missing marker stays private. Pass an optional `EvaluateOptions` to supply transforms for a call. The Go package exposes `ParseData` and `SerializeData` for JSON and accepts custom codecs through `ParseDataWith` and `SerializeDataWith`.
+For Go, the general entry point is `EvaluateQuery(document, input any, options ...EvaluateOptions) (result any, present bool, err error)`. A missing root result is `(nil, false, nil)`. A present JSON null is `(nil, true, nil)`. The evaluator's missing marker stays private. Pass an optional `EvaluateOptions` to supply transforms for a call. The Go package exposes `ParseData` and `SerializeData` for JSON and accepts custom formats through `ParseDataWith` and `SerializeDataWith`.
 
 ## Expressions
 
@@ -227,7 +227,7 @@ explicitly when they want to record a query revision. The emitted
 
 ## Open design work
 
-- Input field paths match decoded keys exactly. Serialized query fields such as `commonQueryVersion` use the same spelling across languages. As a future consideration, callers may want an explicit step for converting key styles such as camelCase and snake_case at the data boundary. Any such conversion needs a rule for collisions, for example when both `userId` and `user_id` occur.
+- Input field paths match parsed keys exactly. Serialized query fields such as `commonQueryVersion` use the same spelling across languages. As a future consideration, callers may want an explicit step for converting key styles such as camelCase and snake_case at the data boundary. Any such conversion needs a rule for collisions, for example when both `userId` and `user_id` occur.
 - Object exclusion (`$exclude`) is deferred.
 - Grouping is a planned collection operation. Its syntax and behavior are still under discussion.
 - Named definitions and their call syntax are designed in [Saved query documents](#saved-query-documents). Their schemas, reference resolution, and runtime implementation are deferred.

@@ -11,20 +11,20 @@
       "tag-separator": "@",
       "include-v-in-tag": false
     },
-    "packages/runtime-ts": {
+    "packages/typescript/runtime": {
       "release-type": "node",
       "package-name": "@common-query/runtime",
       "component": "@common-query/runtime",
       "tag-separator": "@",
       "include-v-in-tag": false
     },
-    "packages/runtime-python": {
+    "packages/python/runtime": {
       "release-type": "python",
       "component": "common-query-python"
     },
-    "packages/runtime-go": {
+    "packages/go/runtime": {
       "release-type": "simple",
-      "component": "packages/runtime-go",
+      "component": "packages/go/runtime",
       "tag-separator": "/"
     }
   }

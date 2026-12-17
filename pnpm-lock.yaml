@@ -219,7 +219,7 @@ importers:
         specifier: 5.1.2
         version: 5.1.2(@types/node@26.6.11)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.1))
 
-  packages/runtime-ts:
+  packages/typescript/runtime:
     dependencies:
       ajv:
         specifier: 8.20.0

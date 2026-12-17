@@ -7,7 +7,7 @@ description: Load and run CommonQuery queries.
 | --- | --- | --- |
 | TypeScript | `@common-query/runtime` | `evaluateQuery(query, input, transforms?)` |
 | Python | `common-query` | `common_query.evaluate_query(query, input, transforms=None)` |
-| Go | `github.com/widal001/common-query/packages/runtime-go` | `commonquery.EvaluateQuery(query, input, options...)` |
+| Go | `github.com/widal001/common-query/packages/go/runtime` | `commonquery.EvaluateQuery(query, input, options...)` |
 
 Give the runtime a parsed query and one input. The input can be any JSON
 value, including an array or a scalar.
@@ -65,7 +65,7 @@ import (
     "log"
     "os"
 
-    "github.com/widal001/common-query/packages/runtime-go"
+    "github.com/widal001/common-query/packages/go/runtime"
 )
 
 func main() {
@@ -86,11 +86,11 @@ func main() {
         log.Fatal(err)
     }
     if present {
-        encoded, err := commonquery.SerializeData(value)
+        serialized, err := commonquery.SerializeData(value)
         if err != nil {
             log.Fatal(err)
         }
-        fmt.Println(string(encoded))
+        fmt.Println(string(serialized))
     }
 }
 ```
@@ -103,14 +103,14 @@ transforms your query asks for before they run it. When a transform
 runs, the runtime checks the input and parameters against its declared
 contract before calling your function.
 
-## Read and write data
+## Parse and serialize data
 
-Use the JSON codec to read the query file or input data and serialize a
+Use the JSON format to parse the query or input data and serialize a
 result. In TypeScript that's `parseData` and `serializeData`, in Python
 it's `parse_data` and `serialize_data`, and in Go it's `ParseData` and
 `SerializeData`.
 
-If your data comes from CSV, YAML, or XML, decode it into values the
+If your data comes from CSV, YAML, or XML, parse it into values the
 runtime can work with first. For example, turn a CSV into an array of
 row objects, then pass that array to the same query you'd use with a
-JSON array. You can plug in your own codec for that.
+JSON array. You can plug in your own format for that.

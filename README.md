@@ -9,9 +9,9 @@ A query evaluates one decoded JSON input and produces at most one JSON value. An
 | Path | Purpose |
 | --- | --- |
 | [packages/typespec](packages/typespec) | `@common-query/typespec` models, decorators, compiler diagnostics, and JSON emitter |
-| [packages/runtime-ts](packages/runtime-ts) | `@common-query/runtime` for TypeScript |
-| [packages/runtime-python](packages/runtime-python) | `common-query` for Python |
-| [packages/runtime-go](packages/runtime-go) | Go runtime module |
+| [packages/typescript/runtime](packages/typescript/runtime) | `@common-query/runtime` for TypeScript |
+| [packages/python/runtime](packages/python/runtime) | `common-query` for Python |
+| [packages/go/runtime](packages/go/runtime) | Go runtime module |
 | [fixtures](fixtures) | Shared test inputs for the language implementations |
 | [website](website) | Astro Starlight documentation |
 

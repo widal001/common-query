@@ -24,8 +24,8 @@ jobs:
           manifest-file: .release-please-manifest.json
     outputs:
       typespec: ${{ steps.release.outputs['packages/typespec--tag_name'] }}
-      typescript: ${{ steps.release.outputs['packages/runtime-ts--tag_name'] }}
-      python: ${{ steps.release.outputs['packages/runtime-python--tag_name'] }}
+      typescript: ${{ steps.release.outputs['packages/typescript/runtime--tag_name'] }}
+      python: ${{ steps.release.outputs['packages/python/runtime--tag_name'] }}
 
   npm:
     needs: release
@@ -74,7 +74,7 @@ jobs:
       id-token: write
     defaults:
       run:
-        working-directory: packages/runtime-python
+        working-directory: packages/python/runtime
     steps:
       - uses: actions/checkout@v7.0.1
         with:

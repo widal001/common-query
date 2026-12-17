@@ -15,8 +15,8 @@ pnpm format:check
 pnpm test
 pnpm build
 pnpm --filter @common-query/website check
-(cd packages/runtime-python && uv run ruff check . && uv run ruff format --check . && uv run pytest && uv build)
-(cd packages/runtime-go && go vet ./... && go test ./...)
+(cd packages/python/runtime && uv run ruff check . && uv run ruff format --check . && uv run pytest && uv build)
+(cd packages/go/runtime && go vet ./... && go test ./...)
 ```
 
 Use `pnpm format` for TypeScript and `uv run ruff format .` from the Python package for Python. The JavaScript packages emit ES modules, and Vitest runs their TypeScript suites. The Python development group supplies Ruff and pytest.
@@ -55,4 +55,4 @@ Set the repository Actions variable `PACKAGE_RELEASE_ENABLED` to `true` when you
 
 Configure npm trusted publishing for both npm packages with `release-please.yml` and the `npm` environment. Configure a PyPI trusted publisher for `common-query` with the same workflow and the `pypi` environment. Create the npm scope and claim the package names during registry setup.
 
-Go reads the `packages/runtime-go/vX.Y.Z` tags directly from the repository. The Go module path assumes the repository will be published as `widal001/common-query`. If the destination changes before the first release, change the module path and repository links together.
+Go reads the `packages/go/runtime/vX.Y.Z` tags directly from the repository. The Go module path assumes the repository will be published as `widal001/common-query`. If the destination changes before the first release, change the module path and repository links together.

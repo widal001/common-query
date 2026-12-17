@@ -3,7 +3,7 @@ name: CI / Python runtime
 on:
   pull_request:
     paths: &paths
-      - 'packages/runtime-python/**'
+      - 'packages/python/runtime/**'
       - 'fixtures/codecs/**'
       - 'fixtures/evaluation/**'
       - '.github/workflows/ci-runtime-python.yml'
@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: packages/runtime-python
+        working-directory: packages/python/runtime
     steps:
       - uses: actions/checkout@v7.0.1
         with:

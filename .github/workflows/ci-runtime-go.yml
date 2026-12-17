@@ -3,7 +3,7 @@ name: CI / Go runtime
 on:
   pull_request:
     paths: &paths
-      - 'packages/runtime-go/**'
+      - 'packages/go/runtime/**'
       - 'fixtures/codecs/**'
       - 'fixtures/evaluation/**'
       - '.github/workflows/ci-runtime-go.yml'
@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: packages/runtime-go
+        working-directory: packages/go/runtime
     steps:
       - uses: actions/checkout@v7.0.1
         with:

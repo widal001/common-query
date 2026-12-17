@@ -9,6 +9,6 @@ updates:
     schedule:
       interval: weekly
   - package-ecosystem: uv
-    directory: /packages/runtime-python
+    directory: /packages/python/runtime
     schedule:
       interval: weekly

@@ -1,6 +1,6 @@
 packages:
   - packages/typespec
-  - packages/runtime-ts
+  - packages/typescript/runtime
   - website
 
 catalog:

@@ -24,7 +24,13 @@ its annotations into `dist/reference.json`. Resolve `schema` and each
 the matching definition. The package ships its own `tspconfig.yaml` to enable
 auto-decorators locally. Consumers do not need to turn them on.
 
-Only `$each` has metadata so far. Version projections, automatic template
+[`$field`](lib/vocabulary/values/field.tsp) demonstrates a direct value.
+`$each` demonstrates named arguments. Both appear in
+`@common-query/core/reference.json`. The website reads this manifest to
+generate a page per annotated expression. Each example points to a shared
+fixture with a TypeSpec program, a query, input and expected output.
+
+Version projections, automatic template
 links and position support checks remain open. The prototype leaves null
 inputs and missing mapped values unspecified.
 

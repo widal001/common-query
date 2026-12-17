@@ -45,7 +45,15 @@ All three runtimes execute the shared saved-query cases through their public eva
 
 ## Website
 
-Use `pnpm docs:dev` for local development. Docs CI runs without deployment. When you're ready to publish to the `common-query-docs` Cloudflare Worker, set the repository Actions variable `DOCS_DEPLOY_ENABLED` to `true` to enable production deploys and PR previews. Set `DOCS_SITE_URL` for the canonical public URL.
+Use `pnpm docs:dev` for local development. The website builds core and the
+TypeScript runtime before generating the expression pages. Edit the
+[operator declarations](packages/core/lib/vocabulary/index.tsp) or the
+[page template](website/scripts/render-expression.mjs). Restart the dev
+server after changing those inputs to regenerate the pages. The generated
+`website/src/content/docs/expressions/` and `website/public/reference/`
+directories are ignored by Git.
+
+Docs CI runs without deployment. When you're ready to publish to the `common-query-docs` Cloudflare Worker, set the repository Actions variable `DOCS_DEPLOY_ENABLED` to `true` to enable production deploys and PR previews. Set `DOCS_SITE_URL` for the canonical public URL.
 
 Configure `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` in the `cloudflare-production` and `cloudflare-preview` GitHub environments. Enable a workers.dev subdomain in the Cloudflare account and allow Workers Scripts edits for the deployment token. GitHub Actions runs the build and invokes Wrangler directly. A same-repository pull request gets a named preview on the same Worker. The preview updates on each push to the PR branch. Fork PRs run the CI checks. The Cloudflare Git integration can stay disconnected.
 

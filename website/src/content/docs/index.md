@@ -5,6 +5,9 @@ template: splash
 hero:
   tagline: Describe queries and mappings across data sources.
   actions:
+    - text: Open playground
+      link: /playground/
+      icon: right-arrow
     - text: Get started
       link: /getting-started/
       icon: right-arrow

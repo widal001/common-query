@@ -23,7 +23,7 @@ jobs:
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
     outputs:
-      typespec: ${{ steps.release.outputs['packages/typespec--tag_name'] }}
+      typespec: ${{ steps.release.outputs['packages/core--tag_name'] }}
       typescript: ${{ steps.release.outputs['packages/typescript/runtime--tag_name'] }}
       python: ${{ steps.release.outputs['packages/python/runtime--tag_name'] }}
 
@@ -34,7 +34,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - package: "@common-query/typespec"
+          - package: "@common-query/core"
             tag: ${{ needs.release.outputs.typespec }}
           - package: "@common-query/runtime"
             tag: ${{ needs.release.outputs.typescript }}

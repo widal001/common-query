@@ -4,10 +4,10 @@
   "include-component-in-tag": true,
   "bump-minor-pre-major": true,
   "packages": {
-    "packages/typespec": {
+    "packages/core": {
       "release-type": "node",
-      "package-name": "@common-query/typespec",
-      "component": "@common-query/typespec",
+      "package-name": "@common-query/core",
+      "component": "@common-query/core",
       "tag-separator": "@",
       "include-v-in-tag": false
     },

@@ -1,5 +1,5 @@
 {
-  "packages/typespec": "0.0.1",
+  "packages/core": "0.0.1",
   "packages/typescript/runtime": "0.0.1",
   "packages/python/runtime": "0.0.1",
   "packages/go/runtime": "0.0.1"

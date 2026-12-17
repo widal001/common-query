@@ -3,7 +3,7 @@ name: CI / TypeSpec
 on:
   pull_request:
     paths: &paths
-      - 'packages/typespec/**'
+      - 'packages/core/**'
       - 'fixtures/evaluation/valid/**'
       - 'fixtures/evaluation/proposed/**'
       - 'fixtures/evaluation/transforms.tsp'
@@ -30,6 +30,6 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup-js
-      - run: pnpm exec eslint packages/typespec/src packages/typespec/test eslint.config.mjs
-      - run: pnpm exec prettier --check "packages/typespec/{src,test}/**/*.ts" eslint.config.mjs
-      - run: pnpm --filter @common-query/typespec test
+      - run: pnpm exec eslint packages/core/src packages/core/test eslint.config.mjs
+      - run: pnpm exec prettier --check "packages/core/{src,test}/**/*.ts" eslint.config.mjs
+      - run: pnpm --filter @common-query/core test

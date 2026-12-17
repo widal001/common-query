@@ -10,11 +10,11 @@ puts an array into a string field.
 
 ## Compile a query
 
-With `@typespec/compiler` and `@common-query/typespec` installed, save
+With `@typespec/compiler` and `@common-query/core` installed, save
 this as `main.tsp`. It reads `sku` from the input and returns it as `code`.
 
 ```typespec
-import "@common-query/typespec";
+import "@common-query/core";
 
 using CommonQuery;
 
@@ -31,11 +31,11 @@ model Inventory {
 ```
 
 ```sh
-tsp compile main.tsp --emit @common-query/typespec
+tsp compile main.tsp --emit @common-query/core
 ```
 
 If you installed `tsp` locally, run it through your package manager with
-`pnpm exec tsp compile main.tsp --emit @common-query/typespec`.
+`pnpm exec tsp compile main.tsp --emit @common-query/core`.
 The emitter writes `Inventory.query.json`.
 
 ```json
@@ -82,7 +82,7 @@ If you only use the nested object here, you can define it inline. Its
 `@value` expressions still read from the same input row.
 
 ```typespec
-import "@common-query/typespec";
+import "@common-query/core";
 
 using CommonQuery;
 
@@ -130,6 +130,6 @@ by name.
 ## Validate emitted queries
 
 If your app needs to validate a query file, use the Draft 2020-12 schema
-at `@common-query/typespec/query.schema.json`. Validate the whole file,
+at `@common-query/core/query.schema.json`. Validate the whole file,
 including the version and any metadata or requirements, then pass the
 parsed object to the runtime.

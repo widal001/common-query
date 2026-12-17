@@ -1,5 +1,5 @@
 packages:
-  - packages/typespec
+  - packages/core
   - packages/typescript/runtime
   - website
 

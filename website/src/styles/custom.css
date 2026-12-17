@@ -9,3 +9,19 @@
   --sl-color-accent: #126579;
   --sl-color-accent-high: #123c49;
 }
+
+/* Shared surfaces and controls follow Starlight's active theme. */
+:root {
+  --cq-surface: var(--sl-color-bg);
+  --cq-subtle: var(--sl-color-bg-nav);
+  --cq-ink: var(--sl-color-white);
+  --cq-muted: var(--sl-color-gray-2);
+  --cq-line: var(--sl-color-gray-5);
+  --cq-action: var(--sl-color-text-accent);
+  --cq-selected: var(--sl-color-accent-low);
+  --cq-on-selected: var(--sl-color-accent-high);
+  --cq-danger: var(--sl-color-red-high);
+  --cq-radius: 0.75rem;
+  --cq-gap: 1rem;
+  --cq-code: 0.875rem/1.55 var(--sl-font-mono, var(--sl-font-system-mono));
+}

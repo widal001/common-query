@@ -1,4 +1,4 @@
-import "@common-query/typespec";
+import "@common-query/core";
 
 using CommonQuery;
 using CommonQuery.Expr;

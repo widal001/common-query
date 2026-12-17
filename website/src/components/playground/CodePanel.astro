@@ -1,0 +1,15 @@
+---
+interface Props { name: "input" | "query" | "output" }
+const { name } = Astro.props;
+const title = name[0].toUpperCase() + name.slice(1);
+---
+<section data-panel={name} data-active={name === "query"}>
+  <header>
+    <strong>{title}</strong>
+    <button data-copy={name} aria-label={`Copy ${name}`}>Copy</button>
+  </header>
+  <div class="editor">
+    <pre aria-hidden="true"></pre>
+    <textarea name={name} aria-label={title} readonly={name === "output"} spellcheck="false" autocapitalize="off" wrap="off"></textarea>
+  </div>
+</section>

@@ -1,0 +1,28 @@
+---
+import { examples } from "../../lib/playground/examples";
+import Toolbar from "./Toolbar.astro";
+import Panels from "./Panels.astro";
+import "../../styles/playground.css";
+
+interface Props { embedded?: boolean }
+const { embedded = false } = Astro.props;
+const choices = embedded ? examples.slice(0, 1) : examples;
+---
+
+<cq-playground class:list={["not-content", { embedded }]} data-examples={JSON.stringify(choices)}>
+  <Toolbar examples={choices} embedded={embedded} />
+  <Panels embedded={embedded} />
+  <footer>
+    <span data-result role="status"></span>
+    <span data-notice role="status"></span>
+  </footer>
+  <details>
+    <summary>What’s shared?</summary>
+    <p>The link contains a compressed copy of your input and query, including edits. Anyone with the link can read both.
+      Avoid sensitive data. The sharing limit is 1 MiB before compression. Very long links may be truncated by other apps. Reset restores the original example.</p>
+  </details>
+</cq-playground>
+
+<script>
+  import "../../scripts/playground";
+</script>

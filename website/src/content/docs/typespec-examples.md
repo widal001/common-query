@@ -19,7 +19,7 @@ so `location` is `""` here. If there's no `bin` key, the output leaves
 ### TypeSpec program
 
 ```typespec
-import "@common-query/typespec";
+import "@common-query/core";
 
 using CommonQuery;
 using CommonQuery.Expr;
@@ -120,7 +120,7 @@ the same shape.
 ### TypeSpec program
 
 ```typespec
-import "@common-query/typespec";
+import "@common-query/core";
 
 using CommonQuery;
 using CommonQuery.Expr;
@@ -196,7 +196,7 @@ null amount is skipped, so you get `42.25`.
 ### TypeSpec program
 
 ```typespec
-import "@common-query/typespec";
+import "@common-query/core";
 
 using CommonQuery;
 using CommonQuery.Expr;
@@ -270,7 +270,7 @@ for the supplied `text`. With that function, `"SKU-A123"` returns `true`.
 ### TypeSpec program
 
 ```typespec
-import "@common-query/typespec";
+import "@common-query/core";
 
 using CommonQuery;
 using CommonQuery.Expr;

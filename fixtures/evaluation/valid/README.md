@@ -1,6 +1,6 @@
 # Query fixture index
 
-[Shared fixture guide](../../README.md) · [TypeSpec fixture programs](../../../packages/typespec/README.md#fixture-programs)
+[Shared fixture guide](../../README.md) · [TypeSpec fixture programs](../../../packages/core/README.md#fixture-programs)
 
 Cases are grouped by action, then sorted by input and output shape within each group.
 

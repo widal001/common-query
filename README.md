@@ -8,7 +8,7 @@ A query evaluates one decoded JSON input and produces at most one JSON value. An
 
 | Path | Purpose |
 | --- | --- |
-| [packages/typespec](packages/typespec) | `@common-query/typespec` models, decorators, compiler diagnostics, and JSON emitter |
+| [packages/core](packages/core) | `@common-query/core` models, decorators, compiler diagnostics, and JSON emitter |
 | [packages/typescript/runtime](packages/typescript/runtime) | `@common-query/runtime` for TypeScript |
 | [packages/python/runtime](packages/python/runtime) | `common-query` for Python |
 | [packages/go/runtime](packages/go/runtime) | Go runtime module |

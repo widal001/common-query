@@ -1,0 +1,93 @@
+main:has(cq-playground:not(.embedded)) .sl-container {
+  max-width: 88rem;
+}
+
+cq-playground {
+  display: block;
+  container-type: inline-size;
+  color: var(--cq-ink);
+  font-size: .95rem;
+
+  & :is(.toolbar, header, footer, .switcher) {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  & .toolbar > :first-child { margin-inline-end: auto; }
+  & .toolbar { margin-bottom: .75rem; }
+  & :is(button, select) {
+    font: inherit;
+    color: inherit;
+    background: var(--cq-surface);
+    border: 1px solid var(--cq-line);
+    border-radius: .5rem;
+    padding: .35em .8em;
+    cursor: pointer;
+  }
+  & button:disabled { opacity: .55; cursor: default; }
+  & :is(button:enabled,select):hover { border-color: var(--cq-action); }
+  & [data-share], & [aria-pressed=true] {
+    color: var(--cq-on-selected);
+    background: var(--cq-selected);
+    font-weight: 600;
+  }
+  & :is(p, details, footer) { color: var(--cq-muted); }
+  & p { margin-bottom: var(--cq-gap); }
+  & summary { cursor: pointer; color: var(--cq-action); width: fit-content; }
+  & .panels, &.embedded section {
+    border: 1px solid var(--cq-line);
+    border-radius: var(--cq-radius);
+    overflow: hidden;
+  }
+  & .switcher { padding: .5rem; }
+  & .switcher button { flex: 1; }
+  & section { min-width: 0; }
+  & :is(header, footer) { font-size: .9rem; padding: .5rem var(--cq-gap); }
+  & header { background: var(--cq-subtle); }
+  &[data-status=Error] footer { color: var(--cq-danger); }
+}
+
+@container (width < 58rem) {
+  .panels [data-active="false"] { display: none; }
+}
+@container (width >= 58rem) {
+  cq-playground .panels {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr 1fr;
+    & .switcher { display: none; }
+    & section + section { border-inline-start: 1px solid var(--cq-line); }
+    & .editor { height: clamp(25rem, 100dvh - 26rem, 52rem); }
+  }
+}
+
+/* The highlighted layer and native selection must use identical metrics. */
+cq-playground .editor {
+  position: relative;
+  height: 20rem;
+  background: var(--cq-surface);
+  & :is(textarea, pre) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    white-space: pre;
+    margin: 0;
+    padding: var(--cq-gap);
+    border: none;
+    background: transparent;
+    font: var(--cq-code);
+    tab-size: 2;
+  }
+  & pre { overflow: hidden; }
+  & textarea {
+    resize: none;
+    color: transparent;
+    caret-color: var(--cq-ink);
+    outline-offset: -2px;
+  }
+  & span { color: var(--shiki-dark); }
+  @media (forced-colors: active) { & pre { display: none; } & textarea { color: CanvasText; } }
+  [data-theme=light] & span { color: var(--shiki-light); }
+}

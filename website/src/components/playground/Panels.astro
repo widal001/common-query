@@ -1,0 +1,22 @@
+---
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+import CodePanel from "./CodePanel.astro";
+interface Props { embedded: boolean }
+---
+{Astro.props.embedded ? (
+  <Tabs>
+    <TabItem label="Query"><CodePanel name="query" /></TabItem>
+    <TabItem label="Input"><CodePanel name="input" /></TabItem>
+    <TabItem label="Output"><CodePanel name="output" /></TabItem>
+  </Tabs>
+) : (
+  <div class="panels">
+    <div class="switcher" role="group" aria-label="Visible panel">
+      {["Input", "Query", "Output"].map(name =>
+        <button data-show={name.toLowerCase()} aria-pressed={name === "Query"}>{name}</button>)}
+    </div>
+    <CodePanel name="input" />
+    <CodePanel name="query" />
+    <CodePanel name="output" />
+  </div>
+)}

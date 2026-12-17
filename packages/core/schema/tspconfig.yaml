@@ -1,0 +1,10 @@
+kind: project
+features:
+  - auto-decorators
+emit:
+  - "@typespec/json-schema"
+options:
+  "@typespec/json-schema":
+    emitter-output-dir: "{project-root}/../dist/schema"
+    file-type: json
+    seal-object-schemas: true

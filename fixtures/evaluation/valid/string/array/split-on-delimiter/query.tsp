@@ -1,4 +1,4 @@
-import "@common-query/typespec";
+import "@common-query/core";
 import "#fixture-transforms";
 
 using CommonQuery;

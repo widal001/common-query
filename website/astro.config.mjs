@@ -19,7 +19,10 @@ export default defineConfig({
       sidebar: [
         {
           label: "Welcome",
-          items: [{ label: "Getting started", slug: "getting-started" }],
+          items: [
+            { label: "Getting started", slug: "getting-started" },
+            { label: "Playground", slug: "playground" },
+          ],
         },
         {
           label: "Reference",

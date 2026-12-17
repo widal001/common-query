@@ -1,0 +1,20 @@
+---
+import { LinkButton } from "@astrojs/starlight/components";
+import type { Example } from "../../lib/playground/store";
+interface Props { examples: Example[]; embedded: boolean }
+const { examples, embedded } = Astro.props;
+---
+<div class="toolbar">
+  {embedded ? <strong>{examples[0].title}</strong> :
+    <label>Example
+      <select>
+        {examples.map(({ id, title }) => <option value={id}>{title}</option>)}
+      </select>
+    </label>
+  }
+  <button data-reset>Reset</button>
+  {embedded ?
+    <LinkButton variant="minimal" href="/playground/" icon="right-arrow">Open playground</LinkButton> :
+    <button data-share title="Includes the current input and query">Copy share link</button>}
+</div>
+{!embedded && <p data-hint>{examples[0].hint}</p>}

@@ -15,6 +15,13 @@ cq-playground {
     flex-wrap: wrap;
     justify-content: space-between;
   }
+  & .toolbar label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .25rem .75rem;
+  }
+  & .toolbar :is(label, .example-picker, select) { max-width: 100%; }
   & .toolbar > :first-child { margin-inline-end: auto; }
   & .toolbar { margin-bottom: .75rem; }
   & :is(button, select) {
@@ -25,6 +32,18 @@ cq-playground {
     border-radius: .5rem;
     padding: .35em .8em;
     cursor: pointer;
+  }
+  & .example-picker { position: relative; }
+  & .example-picker select {
+    appearance: none;
+    padding-inline-end: 2.5rem;
+  }
+  & .example-picker svg {
+    position: absolute;
+    inset-inline-end: .75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
   }
   & button:disabled { opacity: .55; cursor: default; }
   & :is(button:enabled,select):hover { border-color: var(--cq-action); }

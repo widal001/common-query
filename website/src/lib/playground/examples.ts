@@ -2,6 +2,9 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { evaluateQuery } from "@common-query/runtime";
+import { expressions } from "../catalog/expressions.ts";
+import { variations } from "./variations.ts";
+import { transforms } from "./transforms.ts";
 import type { Example } from "./store";
 
 /** Read and verify shared examples at build time, from the website package. */
@@ -18,14 +21,62 @@ const featured = [
     "array/object/summarize-inventory",
     "Change a quantity in the input and watch the total units update.",
   ),
+  fixture(
+    "array/array/double-numbers",
+    "Change the multiplier from 2 to 3 to triple each number.",
+  ),
+  fixture(
+    "array/array/rename-fields-per-object",
+    "Rename units to stock in the mapping and inspect the output keys.",
+  ),
+  fixture(
+    "object/array/map-with-root-rate",
+    "Change the root rate to apply it to every line.",
+  ),
+  fixture(
+    "object/string/read-display-name",
+    "Change item.name to item to return the entire object.",
+  ),
+  fixture(
+    "array/string/read-first-sku",
+    "Change [0] to [1] to read the second product code.",
+  ),
+  fixture(
+    "array/array/slice-items",
+    "Change [1:3] to [1:] to include the rest of the array.",
+  ),
+  fixture(
+    "array/array/sort-rows-descending",
+    "Change desc to asc to reverse the order.",
+  ),
+  fixture("array/number/sum-rows", "Change a row to update the total."),
+  fixture("object/number/sum-fields", "Try adding another number to the list."),
+  fixture(
+    "array/boolean/check-all-empty",
+    "Try the same condition on a nonempty array.",
+  ),
+  fixture(
+    "object/string/default-missing-label",
+    "Add the missing label to the input.",
+  ),
+  fixture("null/string/use-default-label", "Replace null with a string."),
+  fixture("object/array/filter-no-matches", "Set include to true for one row."),
+  fixture(
+    "string/array/split-on-delimiter",
+    "Change the separator and the input together.",
+  ),
+  ...variations.map(({ expected, ...example }) => {
+    assert.deepEqual(
+      evaluateQuery(example.query, example.input, transforms),
+      { present: true, value: expected },
+      example.id,
+    );
+    return example;
+  }),
 ];
 
-const reference = JSON.parse(
-  readFileSync("public/reference/reference.json", "utf8"),
-) as { expressions: { example: string; description: string }[] };
-
 export const examples = [...featured];
-for (const { example, description } of reference.expressions) {
+for (const { example, description } of expressions) {
   const item = fixture(
     example.replace(/^evaluation\/valid\//, ""),
     description,
@@ -33,6 +84,16 @@ for (const { example, description } of reference.expressions) {
   const existing = examples.find(({ id }) => id === item.id);
   if (existing) assert.deepEqual(item.query, existing.query, example);
   else examples.push(item);
+}
+
+/** Keep the documented example first and offer other uses of the same operator. */
+export function examplesFor(operator: string, fixtureId: string) {
+  const matches = examples.filter(({ query }) =>
+    Object.hasOwn((query as { query: object }).query, operator),
+  );
+  const primary = matches.find(({ id }) => id === fixtureId);
+  if (!primary) throw new Error("Missing example for " + operator);
+  return [primary, ...matches.filter((item) => item !== primary)];
 }
 
 function fixture(path: string, hint: string): Example {
@@ -46,7 +107,7 @@ function fixture(path: string, hint: string): Example {
   const input = read("input");
   const query = read("query");
   assert.deepEqual(
-    evaluateQuery(query, input),
+    evaluateQuery(query, input, transforms),
     { present: true, value: read("output") },
     path,
   );

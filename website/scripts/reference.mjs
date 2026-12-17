@@ -22,6 +22,9 @@ copyFileSync(
   "public/reference/schema/Query.json",
 );
 
+const { $defs } = JSON.parse(
+  readFileSync("public/reference/schema/Query.json", "utf8"),
+);
 const pages = new Map();
 for (const expression of expressions) {
   const slug = expression.name.slice(1);
@@ -31,7 +34,7 @@ for (const expression of expressions) {
   const source = readFileSync(fixture + "/query.tsp", "utf8");
   const { query } = JSON.parse(readFileSync(fixture + "/query.json", "utf8"));
   if (!Object.hasOwn(query, expression.name)) throw new Error(fixture);
-  pages.set(slug, renderExpression(expression, query, source));
+  pages.set(slug, renderExpression(expression, query, source, $defs));
 }
 
 for (const [slug, page] of pages)

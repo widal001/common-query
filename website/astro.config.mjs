@@ -26,7 +26,10 @@ export default defineConfig({
         },
         {
           label: "Expressions",
-          items: [{ autogenerate: { directory: "expressions" } }],
+          items: [
+            { label: "Browse expressions", slug: "expressions" },
+            { autogenerate: { directory: "expressions" } },
+          ],
         },
         {
           label: "Reference",

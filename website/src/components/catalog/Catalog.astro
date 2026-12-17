@@ -1,0 +1,64 @@
+---
+import { Icon } from "@astrojs/starlight/components";
+interface Props {
+  groups: {
+    id: string;
+    title: string;
+    entries: { name: string; description: string; href: string; keywords: string }[];
+  }[];
+  label: string;
+}
+const { groups, label } = Astro.props;
+---
+<cq-catalog class="not-content">
+  <label>
+    <Icon name="magnifier" size="1.2rem" />
+    <input type="search" placeholder={label} aria-label={label} />
+  </label>
+  <nav aria-label="Categories">
+    {groups.map(group => <a href={'#'+group.id}>{group.title} <span>{group.entries.length}</span></a>)}
+  </nav>
+  <p role="status" aria-live="polite"></p>
+  {groups.map(group => (
+    <section id={group.id} aria-labelledby={group.id+'-heading'}>
+      <h2 id={group.id+'-heading'}>{group.title}</h2>
+      <ul>
+        {group.entries.map(entry => (
+          <li data-search={[group.title, entry.name, entry.description, entry.keywords].join(" ")}>
+            <a href={entry.href}>
+              <code>{entry.name}</code>
+              <span>{entry.description}</span>
+              <Icon name="right-arrow" size="1rem" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</cq-catalog>
+<script>
+  import "../../scripts/catalog";
+</script>
+<style>
+  cq-catalog { display: block; margin-block: 1.5rem; }
+  label, nav, nav a { display: flex; align-items: center; gap: .6rem; }
+  label { padding: .7rem 1rem; border: 1px solid var(--cq-line); border-radius: var(--cq-radius); }
+  label:focus-within { outline: 2px solid var(--cq-action); }
+  input { width: 100%; min-width: 0; font: inherit; color: inherit; background: transparent; border: none; outline: none; }
+  nav { flex-wrap: wrap; margin-block: 1rem; }
+  nav a { border-radius: 2rem; background: var(--cq-subtle); padding: .3rem .8rem; font-size: .9rem; }
+  nav span, li span { color: var(--cq-muted); }
+  a { text-decoration: none; color: var(--cq-action); }
+  section { margin-block: 2rem; scroll-margin-top: calc(var(--sl-nav-height) + 1rem); }
+  h2 { font-size: var(--sl-text-xl); margin-bottom: .7rem; }
+  ul { padding: 0; list-style: none; border: 1px solid var(--cq-line); border-radius: var(--cq-radius); }
+  li + li { border-top: 1px solid var(--cq-line); }
+  li a { display: grid; grid-template-columns: 8rem 1fr auto; align-items: center; gap: .8rem; padding: 1rem; }
+  code { font-weight: 600; font-family: var(--sl-font-mono); }
+  a:hover code, nav a:hover { text-decoration: underline; }
+  [hidden] { display: none; }
+  @media (max-width: 38rem) {
+    li a { grid-template-columns: 1fr auto; gap: .3rem; }
+    li span { grid-row: 2; grid-column: 1 / -1; }
+  }
+</style>

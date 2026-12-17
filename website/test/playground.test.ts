@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { expressions } from "../src/lib/catalog/expressions.ts";
 import { createPlayground } from "../src/lib/playground/store.ts";
-import { examples } from "../src/lib/playground/examples.ts";
+import { examples, examplesFor } from "../src/lib/playground/examples.ts";
 
 const base = new URL("https://example.org/playground/");
 
@@ -125,3 +126,27 @@ test("only the most recent edit becomes shareable", async () => {
   assert.equal(restored.draft.get().input, "last");
   assert.equal(seen.length, 1);
 });
+
+for (const { name: operator, example } of expressions) {
+  const primary = example.split("/").pop()!;
+  test(
+    operator + " examples reset and open in the full playground",
+    async () => {
+      const choices = examplesFor(operator, primary);
+      assert.equal(choices[0].id, primary);
+      assert.ok(choices.length >= 3);
+      const embed = createPlayground(choices, base);
+      for (const { id } of choices) {
+        embed.select(id);
+        const selected = embed.draft.get();
+        assert.ok(Object.hasOwn(JSON.parse(selected.query).query, operator));
+        assert.equal(embed.result.get().status, "Ready");
+        embed.edit("input", "null");
+        embed.reset();
+        assert.deepEqual(embed.draft.get(), selected);
+        const full = createPlayground(examples, new URL(await embed.link()));
+        assert.deepEqual(full.draft.get(), selected);
+      }
+    },
+  );
+}

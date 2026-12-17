@@ -35,7 +35,7 @@ pnpm docs:dev
 
 Open [the playground](http://localhost:4321/playground/) and select **Pluck field values**. The same [example files](fixtures/evaluation/valid/array/array/pluck-field-values) include the TypeSpec source and expected output.
 
-The docs build generates reference pages for [`$each`](http://localhost:4321/expressions/each/) and [`$field`](http://localhost:4321/expressions/field/) and a [JSON Schema for query documents](http://localhost:4321/reference/schema/Query.json). The schema covers the full serialized vocabulary. The reference pages cover the first two annotated expressions.
+Browse the [searchable expression reference](http://localhost:4321/expressions/) to explore the runtime handlers by category. Each page includes runnable examples, TypeSpec usage and the corresponding fragment of the [full query schema](http://localhost:4321/reference/schema/Query.json).
 
 ## Repository layout
 

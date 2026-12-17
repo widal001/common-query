@@ -11,6 +11,9 @@ hero:
     - text: Get started
       link: /getting-started/
       icon: right-arrow
+    - text: Browse expressions
+      link: /expressions/
+      icon: right-arrow
     - text: Browse the repository
       link: https://github.com/widal001/common-query
       variant: minimal

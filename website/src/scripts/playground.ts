@@ -10,17 +10,16 @@ class Playground extends HTMLElement {
     const editor = (name: string) =>
       find<HTMLTextAreaElement>(`textarea[name="${name}"]`);
     const menu = find<HTMLSelectElement>("select");
+    const embedded = this.classList.contains("embedded");
     const state = createPlayground(
       JSON.parse(this.dataset.examples!),
-      new URL(menu ? location.href : location.origin),
+      new URL(embedded ? location.origin : location.href),
     );
     const copy = (text: string) =>
       state.copy(text, (value) => navigator.clipboard.writeText(value));
 
-    if (menu) {
-      menu.onchange = () => state.select(menu.value);
-      window.addEventListener("hashchange", this.restore);
-    }
+    if (menu) menu.onchange = () => state.select(menu.value);
+    if (!embedded) window.addEventListener("hashchange", this.restore);
     for (const key of ["input", "query"] as const)
       editor(key).oninput = () => state.edit(key, editor(key).value);
 

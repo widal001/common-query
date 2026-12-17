@@ -3,6 +3,7 @@ import {
   getAutoDecoratorTargets,
   getAutoDecoratorValue,
   getDoc,
+  getSourceLocation,
   NodeHost,
   resolveCompilerOptions,
 } from "@typespec/compiler";
@@ -34,7 +35,7 @@ for (const [model, semantics] of getAutoDecoratorTargets(
 )) {
   const [operator] = model.properties.values();
   const args = {};
-  const named = operator.type.kind === "Model";
+  const named = operator.type.kind === "Model" && !operator.type.indexer;
   const properties = named ? operator.type.properties.values() : [operator];
   for (const property of properties) {
     const evaluation = getAutoDecoratorValue(
@@ -45,7 +46,7 @@ for (const [model, semantics] of getAutoDecoratorTargets(
     if (!evaluation)
       throw new Error("Missing evaluation rule for " + property.name);
     args[named ? property.name : "value"] = {
-      type: property.type.name,
+      type: sourceText(property.node.value),
       required: !property.optional,
       description: getDoc(program, property),
       ...evaluation.metadata,
@@ -53,6 +54,9 @@ for (const [model, semantics] of getAutoDecoratorTargets(
   }
   expressions.push({
     name: operator.name,
+    typeSpec: (named ? [model, operator.type] : [model])
+      .map((model) => sourceText(model.node))
+      .join("\n\n"),
     schemaRef: `${schema}#/$defs/${model.name}`,
     description: getDoc(program, model),
     ...semantics.metadata,
@@ -71,4 +75,9 @@ function serializeEnum(_key, value) {
   return value?.valueKind === "EnumValue"
     ? (value.value.value ?? value.value.name)
     : value;
+}
+
+function sourceText(node) {
+  const { file, pos, end } = getSourceLocation(node);
+  return file.text.slice(pos, end);
 }

@@ -4,10 +4,14 @@ namespace CommonQuery.Semantics;
 
 enum Category {
   collections,
+  arithmetic,
+  logic,
   values,
 }
 enum ResultShape {
   array,
+  boolean,
+  number,
   value,
 }
 enum MissingBehavior {
@@ -21,6 +25,7 @@ enum EvaluationStrategy {
   once,
   literal,
   perItem,
+  selectedBranch,
 }
 
 model ExpressionMetadata {

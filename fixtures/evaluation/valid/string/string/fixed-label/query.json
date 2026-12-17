@@ -1,0 +1,9 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Return a fixed label"
+  },
+  "query": {
+    "$const": "ready"
+  }
+}

@@ -32,8 +32,40 @@ for (const entry of manifest.expressions) {
     );
     assert.ok(page.includes('fixtureId="' + id + '"'));
     assert.ok(page.includes(entry.schemaRef.split("#")[1]));
-    assert.ok(
-      page.includes(read("../fixtures/" + entry.example + "/query.tsp").trim()),
-    );
+    const source = read("../fixtures/" + entry.example + "/query.tsp").trim();
+    const [reference, usage] = page.split("\n## Usage\n");
+    assert.ok(!reference.includes(source));
+    assert.ok(usage.includes("~~~typespec\n" + source + "\n~~~"));
+    assert.ok(!usage.includes("<details>"));
   });
+}
+
+const schema = JSON.parse(read("public/reference/" + manifest.schema));
+for (const entry of manifest.expressions) {
+  test(
+    entry.name + " shows its schema and declaration alongside the example",
+    () => {
+      const page = read(
+        "src/content/docs/expressions/" + entry.name.slice(1) + ".mdx",
+      );
+      const tabs = [
+        ...page.matchAll(/<TabItem label="([^"]+)">([\s\S]*?)<\/TabItem>/g),
+      ];
+      assert.deepEqual(
+        tabs.map((match) => match[1]),
+        ["Example", "JSON Schema", "TypeSpec"],
+      );
+      const model = entry.schemaRef.split("/").pop();
+      const definition = schema.$defs[model];
+      assert.ok(tabs[1][2].includes(JSON.stringify(definition, null, 2)));
+      assert.ok(tabs[2][2].includes("model " + model + " {"));
+      if (entry.argumentStyle === "named") {
+        const args = definition.properties[entry.name].$ref.split("/").pop();
+        assert.ok(
+          tabs[1][2].includes(JSON.stringify(schema.$defs[args], null, 2)),
+        );
+        assert.ok(tabs[2][2].includes("model " + args + " {"));
+      }
+    },
+  );
 }

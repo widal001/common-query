@@ -1,0 +1,11 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Check for a label"
+  },
+  "query": {
+    "$exists": {
+      "$field": "label"
+    }
+  }
+}

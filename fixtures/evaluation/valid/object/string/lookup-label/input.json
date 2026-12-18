@@ -1,0 +1,8 @@
+{
+  "status": "A",
+  "labels": {
+    "A": "Approved",
+    "P": "Pending"
+  },
+  "fallback": "Unknown"
+}

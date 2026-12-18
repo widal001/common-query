@@ -28,7 +28,7 @@ func evaluateTransform(argument any, context Context) (any, error) {
 	if err != nil || input == value.Missing {
 		return input, err
 	}
-	result, err := transform(input, params)
+	result, err := transform(value.NormalizeJSON(input), params)
 	if err != nil {
 		return nil, fmt.Errorf("%s: transform %s failed: %w", context.Location, name, err)
 	}

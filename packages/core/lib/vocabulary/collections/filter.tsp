@@ -21,7 +21,7 @@ model FilterArguments {
   })
   items: ListExpression;
 
-  /** Return true to keep the current item. */
+  /** Return true to keep the current item. A missing predicate excludes it. */
   @evaluation(#{
     expected: OperandShape.boolean,
     scope: EvaluationScope.item,

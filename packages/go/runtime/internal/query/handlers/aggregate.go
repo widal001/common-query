@@ -8,17 +8,23 @@ import (
 )
 
 func evaluateCount(argument any, context Context) (any, error) {
-	values, err := evaluateListArgument(argument, context, "$count")
+	values, missing, err := evaluateListArgument(argument, context, "$count")
 	if err != nil {
 		return nil, err
+	}
+	if missing {
+		return value.Missing, nil
 	}
 	return float64(len(values)), nil
 }
 
 func evaluateSum(argument any, context Context) (any, error) {
-	values, err := evaluateListArgument(argument, context, "$sum")
+	values, missing, err := evaluateListArgument(argument, context, "$sum")
 	if err != nil {
 		return nil, err
+	}
+	if missing {
+		return value.Missing, nil
 	}
 	total := new(big.Rat)
 	for _, item := range values {
@@ -35,14 +41,22 @@ func evaluateSum(argument any, context Context) (any, error) {
 }
 
 func evaluateMultiply(argument any, context Context) (any, error) {
-	values, err := evaluateListArgument(argument, context, "$multiply")
+	values, missing, err := evaluateListArgument(argument, context, "$multiply")
 	if err != nil {
 		return nil, err
 	}
+	if missing {
+		return value.Missing, nil
+	}
+	hasNull := false
 	for _, item := range values {
-		if item == nil || item == value.Missing {
-			return item, nil
+		if item == value.Missing {
+			return value.Missing, nil
 		}
+		hasNull = hasNull || item == nil
+	}
+	if hasNull {
+		return nil, nil
 	}
 	result := big.NewRat(1, 1)
 	for _, item := range values {
@@ -55,14 +69,17 @@ func evaluateMultiply(argument any, context Context) (any, error) {
 	return value.AsNumber(result, context.Location)
 }
 
-func evaluateListArgument(argument any, context Context, word string) ([]any, error) {
+func evaluateListArgument(argument any, context Context, word string) ([]any, bool, error) {
 	result, err := context.Evaluate(argument, context.Scope, context.Location+"."+word)
 	if err != nil {
-		return nil, err
+		return nil, false, err
+	}
+	if result == value.Missing {
+		return nil, true, nil
 	}
 	values, ok := result.([]any)
 	if !ok {
-		return nil, fmt.Errorf("%s: %s expects a list", context.Location, word)
+		return nil, false, fmt.Errorf("%s: %s expects a list", context.Location, word)
 	}
-	return values, nil
+	return values, false, nil
 }

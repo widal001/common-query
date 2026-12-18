@@ -17,6 +17,8 @@ def evaluate_round(argument: Any, context: EvaluationContext) -> Any:
     places = context.evaluate(
         argument.get("places", 0), context.scope, f"{location}.$round.places"
     )
+    if places is MISSING:
+        places = 0
     if type(places) not in (int, float) or abs(places) > 308 or places != int(places):
         raise TypeError(f"{location}: invalid decimal places")
     return as_number(round_decimal(decimal(value, location), int(places)), location)

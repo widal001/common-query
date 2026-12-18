@@ -26,7 +26,12 @@ export function renderExpression(expression, source, definitions) {
       argumentStyle === "direct" ? "Direct value" : code(key),
       argumentType(arg),
       arg.required ? "Yes" : "No",
-      arg.description.replaceAll("<", "&lt;"),
+      [
+        arg.status && "**" + arg.status + "**.",
+        arg.description.replaceAll("<", "&lt;"),
+      ]
+        .filter(Boolean)
+        .join(" "),
     ].join(" | "),
   );
   return [

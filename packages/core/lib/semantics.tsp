@@ -60,3 +60,14 @@ auto dec evaluation(
   target: ModelProperty,
   metadata: valueof EvaluationMetadata
 );
+
+/** Maturity of grammar declarations and extensions. */
+enum FeatureStatus {
+  reserved,
+  proposed,
+  experimental,
+  stable,
+  deprecated,
+}
+
+auto dec maturity(target: Model | ModelProperty, status: valueof FeatureStatus);

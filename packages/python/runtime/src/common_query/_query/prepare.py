@@ -6,7 +6,7 @@ from referencing import Registry
 
 from .transform import Transform, Transforms
 
-_SUPPORTED_FEATURES = {"filter", "sort", "computed-boolean-lists"}
+_SUPPORTED_FEATURES = {"filter", "sort", "computed-boolean-lists", "typed-comparisons"}
 
 
 def prepare_query(query: Any, transforms: Transforms) -> tuple[Any, Transforms]:

@@ -2,7 +2,7 @@ using CommonQuery.Semantics;
 
 namespace CommonQuery.Vocabulary;
 
-/** Multiply numbers together. A null factor returns null. */
+/** Multiply numbers together. A missing factor produces no value. Otherwise, a null factor returns null. */
 @expression(#{
   category: Category.arithmetic,
   result: ResultShape.number,

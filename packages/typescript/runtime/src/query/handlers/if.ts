@@ -16,8 +16,7 @@ export function evaluateIf(
   const childLocation = `${location}.$if`;
   const condition = evaluate(argument.condition, scope, childLocation);
 
-  if (condition === undefined) return undefined;
-  if (typeof condition !== "boolean") {
+  if (condition !== undefined && typeof condition !== "boolean") {
     throw new Error(`${location}: expected a boolean condition`);
   }
   return evaluate(

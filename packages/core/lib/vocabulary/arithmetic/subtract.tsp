@@ -2,7 +2,7 @@ using CommonQuery.Semantics;
 
 namespace CommonQuery.Vocabulary;
 
-/** Subtract each amount from a starting value. An empty list leaves it unchanged. Missing operands omit the result. Null operands return null. */
+/** Subtract each amount from a starting value. An empty list leaves it unchanged. Missing deductions are skipped; a missing starting value omits the result. Null operands return null. */
 @expression(#{
   category: Category.arithmetic,
   result: ResultShape.number,

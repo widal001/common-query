@@ -1,3 +1,4 @@
+import { normalizeJson } from "./value.js";
 import { evaluate } from "./evaluate.js";
 import { prepareQuery } from "./prepare.js";
 import type { Transforms } from "./transform.js";
@@ -19,5 +20,7 @@ export function evaluateQuery(
     input,
     prepared.transforms,
   );
-  return value === undefined ? { present: false } : { present: true, value };
+  return value === undefined
+    ? { present: false }
+    : { present: true, value: normalizeJson(value) };
 }

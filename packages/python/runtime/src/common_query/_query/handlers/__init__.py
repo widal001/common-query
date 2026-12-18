@@ -8,6 +8,7 @@ from .get import evaluate_get
 from .if_ import evaluate_if
 from .is_ import evaluate_is
 from .literal import evaluate_literal
+from .lookup import evaluate_lookup
 from .logic import evaluate_and, evaluate_not, evaluate_or
 from .round import evaluate_round
 from .sort import evaluate_sort
@@ -21,6 +22,7 @@ HANDLERS: dict[str, KeywordHandler] = {
     "$if": evaluate_if,
     "$and": evaluate_and,
     "$is": evaluate_is,
+    "$lookup": evaluate_lookup,
     "$count": evaluate_count,
     "$filter": evaluate_filter,
     "$multiply": evaluate_multiply,

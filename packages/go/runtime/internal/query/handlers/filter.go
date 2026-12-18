@@ -30,6 +30,9 @@ func evaluateFilter(argument any, context Context) (any, error) {
 			return nil, err
 		}
 
+		if matches == value.Missing {
+			continue
+		}
 		keep, ok := matches.(bool)
 		if !ok {
 			return nil, fmt.Errorf("%s: expected a boolean", path)

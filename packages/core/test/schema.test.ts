@@ -46,7 +46,7 @@ const expressionSlots = {
   or: [[], [0]],
   not: [[]],
   if: [["condition"], ["then"], ["else"]],
-  match: [["value"], ["case", "active"], ["default"]],
+  lookup: [["value"], ["in"], ["else"]],
   sum: [[]],
   subtract: [["value"], ["minus"], ["minus", 0]],
   multiply: [[], [0]],
@@ -108,13 +108,12 @@ const expressions = {
 
 // Independent expectations for each sample above. Dynamic lookups, transforms
 // and conditional results can fit any slot until the input is known.
-const dynamic = ["get", "transform", "if", "match"];
+const dynamic = ["get", "transform", "if", "lookup"];
 const boolean = [...dynamic, "boolean", "is", "exists", "not", "and", "or"];
 const numeric = [
   ...dynamic,
   "number",
   "null",
-  "position",
   "multiply",
   "sum",
   "subtract",
@@ -131,6 +130,8 @@ const allowed: Record<string, string[]> = {
   "$and.0": boolean,
   "$or.0": boolean,
   "$if.condition": boolean,
+  "$lookup.in": [...dynamic, "structure", "literal"],
+  "$lookup.value": [...dynamic, "string"],
   "$filter.where": boolean,
   "$filter.items": list,
   "$sort.items": list,

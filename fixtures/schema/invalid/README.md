@@ -12,13 +12,12 @@ These cases cover malformed expressions and bare expressions that require a wrap
 - [`exists`](exists.json) — An existence check takes an expression, so an unknown nested operator is rejected.
 - [`field`](field.json) — A field path must be a non-empty string.
 - [`filter`](filter.json) — Filter requires both items and a predicate expression.
-- [`match`](match.json) — The case table must be an object keyed by match values. A list is rejected.
+- [`lookup`](lookup.json) — The in expression must produce a dictionary. A literal list is rejected.
 - [`missing-required-argument`](missing-required-argument.json) — A conditional expression requires a then branch.
 - [`mixed-word-and-field`](mixed-word-and-field.json) — An operator object has exactly one key. A field lookup cannot be mixed with an ordinary property.
 - [`multiply`](multiply.json) — Multiplication takes a list of factors. A standalone number is rejected.
 - [`not`](not.json) — Negation takes an expression. Its nested field reference has an invalid numeric path.
 - [`or`](or.json) — The operand must be a valid expression. Boolean item types are checked separately from expression syntax.
-- [`position`](position.json) — Position format accepts number, letter, or roman. Binary is rejected.
 - [`round`](round.json) — The optional places argument must be an integer.
 - [`sort`](sort.json) — Sort requires items and accepts ascending or descending order.
 - [`subtract`](subtract.json) — The amounts argument must be a list of expressions. A single number is rejected.

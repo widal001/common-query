@@ -1,0 +1,33 @@
+{
+  "sample": {
+    "$lookup": {
+      "value": {
+        "$get": "status"
+      },
+      "in": {
+        "$get": "labels"
+      },
+      "else": "unassigned"
+    }
+  },
+  "literalTable": {
+    "$lookup": {
+      "value": "active",
+      "in": {
+        "$literal": {
+          "active": true
+        }
+      }
+    }
+  },
+  "computedTable": {
+    "$lookup": {
+      "value": "active",
+      "in": {
+        "active": {
+          "$get": "sku"
+        }
+      }
+    }
+  }
+}

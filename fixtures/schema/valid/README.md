@@ -11,11 +11,10 @@ These expressions cover the serialized vocabulary. The TypeSpec suite also nests
 - [`exists`](exists.json) — Presence checks accept any expression, including blank literals and nested expressions.
 - [`field`](field.json) — A direct reference, a nested path, list selectors, an output-root path, and a quoted field name.
 - [`filter`](filter.json) — Filter requires both items and a predicate expression.
-- [`match`](match.json) — A case table can include an explicit default and expression-valued entries.
+- [`lookup`](lookup.json) — The table can be a dynamic reference, literal dictionary or constructed object. Use an optional else expression for missing keys.
 - [`multiply`](multiply.json) — Multiplication takes a list of factors, including decimal strings.
 - [`not`](not.json) — Negation takes one expression, including the result of another boolean operator.
 - [`or`](or.json) — Disjunction takes a list of expressions. Its operands can include conjunction.
-- [`position`](position.json) — Default position arguments and each output encoding.
 - [`round`](round.json) — Rounding can use the default precision or specify integer decimal places.
 - [`sort`](sort.json) — Sort requires items and accepts ascending or descending order.
 - [`subtract`](subtract.json) — Subtraction has a starting expression and a list of amounts to subtract.

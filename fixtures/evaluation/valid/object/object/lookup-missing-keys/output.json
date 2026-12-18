@@ -1,0 +1,11 @@
+{
+  "exact": "Exact",
+  "null": null,
+  "false": false,
+  "own": "Own",
+  "fallback": "Unknown",
+  "missingTable": "Unknown",
+  "missingKey": "Unknown",
+  "literal": "Literal",
+  "lazy": "Exact"
+}

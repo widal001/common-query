@@ -43,14 +43,6 @@ for (const path of authoredPaths)
       validator.errorsText(validateQuery.errors),
     );
     const diagnostics = program.diagnostics.map(({ message }) => message);
-    if (path === "proposed/letter-activity-rows/query.tsp") {
-      // Position names the mapped list while the emitter only knows the item.
-      assert.deepEqual(diagnostics, [
-        "Get reference does not belong to the query source model.",
-      ]);
-      return;
-    }
-
     assert.deepEqual(diagnostics, []);
     const output = join(outputDir, "@common-query/core");
     const files = await readdir(output);

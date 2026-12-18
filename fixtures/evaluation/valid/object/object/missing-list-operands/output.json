@@ -1,0 +1,27 @@
+{
+  "all": false,
+  "any": true,
+  "not": true,
+  "selected": [
+    {
+      "ok": true,
+      "amount": 10
+    }
+  ],
+  "sum": 12,
+  "balance": 8,
+  "count": 3,
+  "items": [
+    10,
+    null,
+    2
+  ],
+  "nested": [
+    [
+      null,
+      null
+    ]
+  ],
+  "rounded": 3,
+  "external": null
+}

@@ -2,7 +2,7 @@ using CommonQuery.Semantics;
 
 namespace CommonQuery.Vocabulary;
 
-/** Invert a boolean value. */
+/** Invert a boolean value. A missing operand counts as false. */
 @expression(#{
   category: Category.logic,
   result: ResultShape.boolean,

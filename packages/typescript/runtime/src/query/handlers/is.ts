@@ -1,3 +1,4 @@
+import { compareDecimal, decimal } from "../decimal.js";
 import { like } from "../like.js";
 import { isDataObject } from "../value.js";
 import { order } from "../order.js";
@@ -16,6 +17,30 @@ export function evaluateIs(
   }
   const left = evaluate(argument.left, scope, `${location}.$is.left`);
   const right = evaluate(argument.right, scope, `${location}.$is.right`);
+  if (argument.as !== undefined) {
+    if (argument.as !== "decimal" || argument.operator === "like")
+      throw new Error(`${location}: invalid comparison interpretation`);
+    if (left == null || right == null) return false;
+    const a = decimal(left, location);
+    const compare = (item: unknown) =>
+      compareDecimal(a, decimal(item, location));
+    if (argument.operator === "in" && Array.isArray(right))
+      return right.some((item) => item != null && compare(item) === 0);
+    const result = compare(right);
+    switch (argument.operator) {
+      case "eq":
+        return result === 0;
+      case "lt":
+        return result < 0;
+      case "lte":
+        return result <= 0;
+      case "gt":
+        return result > 0;
+      case "gte":
+        return result >= 0;
+    }
+    throw new Error(`${location}: invalid comparison operator`);
+  }
   switch (argument.operator) {
     case "eq":
       return left !== undefined && right !== undefined && equal(left, right);

@@ -2,7 +2,7 @@
 
 [TypeSpec source](query.tsp)
 
-Only the selected conditional branch is evaluated. The skipped branches would fail because `invalidItems` is a Boolean. A blank condition and a false condition without an alternative both omit their output fields.
+Only the selected conditional branch is evaluated. The skipped branches would fail because `invalidItems` is a Boolean. A missing condition selects the alternative. A false condition without an alternative omits the output field.
 
 ## Input
 
@@ -58,6 +58,7 @@ Only the selected conditional branch is evaluated. The skipped branches would fa
 ```json
 {
   "selected": ["A", "B"],
+  "blank": "B",
   "fallback": "B"
 }
 ```

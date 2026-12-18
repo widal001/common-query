@@ -1,12 +1,4 @@
-using TypeSpec.Reflection;
-
 namespace CommonQuery.Expr;
-
-enum PositionFormat {
-  number,
-  letter,
-  roman,
-}
 
 /**
  * Evaluate `Return` for each item and collect the results in input order. If your
@@ -86,26 +78,3 @@ model By<Value, Order extends "asc" | "desc" = never> {}
  * Input `["",null,"A"]` gives you `3`.
  */
 model Count<Values> {}
-
-/**
- * Use this inside `Each` to label the current row. `Of` names the list
- * being mapped. The label is Start + index × Step, formatted as a number
- * by default. The emitter still needs to track the enclosing list to
- * support this template.
- *
- * @example Use this expression in `@value`
- * ```typespec
- * model Order { lines: string[]; }
- * alias LineNumber = Position<Order.lines, 1, 1>;
- * ```
- *
- * The planned expression is `{"$position":{"start":1,"step":1}}`.
- * For input `{"lines":["A","B"]}`, the positions in item scope would be
- * `1` and `2`.
- */
-model Position<
-  Of extends ModelProperty,
-  Start extends valueof int32 = 1,
-  Step extends valueof int32 = 1,
-  Format extends valueof PositionFormat = PositionFormat.number
-> {}

@@ -1,0 +1,17 @@
+{
+  "query": {
+    "commonQueryVersion": "0.1.0",
+    "query": {
+      "$and": [
+        true,
+        {
+          "$get": "flag"
+        }
+      ]
+    }
+  },
+  "input": {
+    "flag": null
+  },
+  "error": "expects a list of booleans"
+}

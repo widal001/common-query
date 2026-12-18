@@ -18,8 +18,8 @@ export function evaluate(
     itemIndex = index,
   ) => evaluate(expression, scope, path, root, transforms, itemIndex);
   if (Array.isArray(expression)) {
-    return expression.map(
-      (item, index) => child(item, scope, `${location}[${index}]`) ?? null,
+    return expression.map((item, index) =>
+      child(item, scope, `${location}[${index}]`),
     );
   }
   if (!isDataObject(expression)) return expression;

@@ -38,7 +38,7 @@ func evaluateEach(argument any, context Context) (any, error) {
 		if err != nil {
 			return nil, err
 		}
-		results[index] = value.ArrayItem(result)
+		results[index] = result
 	}
 	return results, nil
 }

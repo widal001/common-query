@@ -6,7 +6,12 @@ import {
 import { isDataObject } from "./value.js";
 import type { Transform, Transforms } from "./transform.js";
 
-const supportedFeatures = new Set(["filter", "sort", "computed-boolean-lists"]);
+const supportedFeatures = new Set([
+  "filter",
+  "sort",
+  "computed-boolean-lists",
+  "typed-comparisons",
+]);
 
 export function prepareQuery(query: unknown, transforms: Transforms) {
   if (!isDataObject(query) || !Object.hasOwn(query, "query"))

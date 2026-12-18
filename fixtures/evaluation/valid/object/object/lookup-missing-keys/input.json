@@ -1,0 +1,9 @@
+{
+  "labels": {
+    "A.1": "Exact",
+    "empty": null,
+    "false": false,
+    "__proto__": "Own"
+  },
+  "fallback": "Unknown"
+}

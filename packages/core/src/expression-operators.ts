@@ -24,8 +24,8 @@ export const named = new Map<
   string,
   [string, ScalarResult | undefined, string[]]
 >([
-  ["Is", ["$is", "boolean", ["left", "operator", "right"]]],
-  ["Match", ["$match", undefined, ["value", "case", "default"]]],
+  ["Is", ["$is", "boolean", ["left", "operator", "right", "as"]]],
+  ["Lookup", ["$lookup", undefined, ["value", "in", "else"]]],
   ["Subtract", ["$subtract", "numeric", ["value", "minus"]]],
   ["Divide", ["$divide", "numeric", ["value", "by"]]],
   ["Round", ["$round", "numeric", ["value", "places"]]],
@@ -74,6 +74,65 @@ export function compileOperator(
       operands[index] ? [[key, operands[index].json]] : [],
     ),
   );
+  if (name === "Is" && parts.as === "decimal") {
+    if (parts.operator === "like")
+      throw new Error("Decimal interpretation does not support like.");
+    const check = (type: Type | undefined): void => {
+      if (!type || (type.kind === "Intrinsic" && type.name === "unknown"))
+        return;
+      if (type.kind === "Union") {
+        for (const variant of type.variants.values()) check(variant.type);
+        return;
+      }
+      if (type.kind === "Intrinsic" && type.name === "null") return;
+      if (
+        !$(program).type.isAssignableTo(
+          type,
+          program.checker.getStdType("numeric"),
+        ) &&
+        !$(program).type.isAssignableTo(
+          type,
+          program.checker.getStdType("string"),
+        )
+      )
+        throw new Error("Decimal comparisons need numeric or string operands.");
+    };
+    check(operands[0] && knownType(program, operands[0]));
+    if (parts.operator === "in") {
+      for (const item of listItems(program, operands[2]!, "Is")) check(item);
+    } else {
+      check(operands[2] && knownType(program, operands[2]));
+    }
+    const checkLiteral = (value: unknown) => {
+      if (
+        typeof value === "string" &&
+        !/^[+-]?[0-9]+(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?$/.test(value)
+      )
+        throw new Error("Decimal comparison requires a valid decimal string.");
+    };
+    checkLiteral(parts.left);
+    if (Array.isArray(parts.right)) parts.right.forEach(checkLiteral);
+    else checkLiteral(parts.right);
+  }
+  if (name === "Round" && operands[1]) {
+    const places = knownType(program, operands[1]);
+    if (
+      places &&
+      !(places.kind === "Intrinsic" && places.name === "unknown") &&
+      !$(program).type.isAssignableTo(
+        places,
+        program.checker.getStdType("numeric"),
+      )
+    )
+      throw new Error("Round needs numeric decimal places.");
+    if (
+      typeof parts.places === "number" &&
+      (!Number.isInteger(parts.places) || Math.abs(parts.places) > 308)
+    )
+      throw new Error(
+        "Round needs integer decimal places between -308 and 308.",
+      );
+  }
   if (name === "Transform") {
     if (typeof parts.name !== "string" || !parts.name)
       throw new Error("Transform needs a nonempty name.");

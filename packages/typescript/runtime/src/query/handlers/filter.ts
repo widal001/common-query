@@ -21,6 +21,7 @@ export function evaluateFilter(
     const path = `${location}.$filter.where[${index}]`;
     const matches = evaluate(argument.where, item, path, index);
 
+    if (matches === undefined) return false;
     if (typeof matches !== "boolean")
       throw new Error(`${path}: expected a boolean`);
     return matches;

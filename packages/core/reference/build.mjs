@@ -38,7 +38,9 @@ for (const [model, semantics] of getAutoDecoratorTargets(
   const args = {};
   const cases = argumentModels(operator.type);
   const named = cases.length > 0;
-  const properties = named ? cases[0].properties.values() : [operator];
+  const properties = named
+    ? new Map([...cases].reverse().flatMap((c) => [...c.properties])).values()
+    : [operator];
   for (const property of properties) {
     const evaluation = getAutoDecoratorValue(
       program,
@@ -55,11 +57,24 @@ for (const [model, semantics] of getAutoDecoratorTargets(
       throw new Error(
         "Missing expected value for " + operator.name + "." + property.name,
       );
+    const maturity = getAutoDecoratorValue(
+      program,
+      "CommonQuery.Semantics.maturity",
+      property,
+    );
     args[named ? property.name : "value"] = {
       type,
-      required: !property.optional,
+      required:
+        !property.optional &&
+        (!named ||
+          cases.every(
+            (c) =>
+              c.properties.has(property.name) &&
+              !c.properties.get(property.name).optional,
+          )),
       description: getDoc(program, property),
       ...evaluation.metadata,
+      ...(maturity && { status: maturity.status }),
     };
   }
   expressions.push({
@@ -67,7 +82,7 @@ for (const [model, semantics] of getAutoDecoratorTargets(
     typeSpec: [
       ...new Set([
         model.node,
-        ...(named ? [operator.type.node, cases[0].node] : []),
+        ...(named ? [operator.type.node, ...cases.map((c) => c.node)] : []),
       ]),
     ]
       .map(sourceText)
@@ -79,10 +94,23 @@ for (const [model, semantics] of getAutoDecoratorTargets(
     arguments: args,
   });
 }
+const proposals = [];
+for (const [target, { status }] of getAutoDecoratorTargets(
+  program,
+  "CommonQuery.Semantics.maturity",
+)) {
+  if (target.kind !== "Model") continue;
+  const [operator] = target.properties.values();
+  proposals.push({
+    name: operator.name,
+    status,
+    schemaRef: `${schema}#/$defs/${target.name}`,
+  });
+}
 if (!expressions.length) throw new Error("No annotated expressions");
 await writeFile(
   "dist/reference.json",
-  JSON.stringify({ schema, expressions }, serializeEnum, 2) + "\n",
+  JSON.stringify({ schema, expressions, proposals }, serializeEnum, 2) + "\n",
 );
 
 // Auto decorators return compiler objects for enums, including cyclic AST references.
@@ -97,15 +125,17 @@ function sourceText(node) {
   return file.text.slice(pos, end);
 }
 
-// A union of instantiations of the same argument template (such as $is)
-// has a common set of fields. Operand unions take a single direct value.
+// Argument model variants share fields, with additional fields in some cases.
+// Operand unions take a single direct value.
 function argumentModels(type) {
   if (type.kind === "Model" && !type.indexer) return [type];
   if (type.kind !== "Union") return [];
   const variants = Array.from(type.variants.values(), (v) => v.type);
   return variants.every(
     (v) =>
-      v.kind === "Model" && v.node === variants[0].node && v.templateMapper,
+      v.kind === "Model" &&
+      v.templateMapper &&
+      [...variants[0].properties.keys()].every((key) => v.properties.has(key)),
   )
     ? variants
     : [];
@@ -113,11 +143,13 @@ function argumentModels(type) {
 
 function sharedType(cases, key) {
   const types = new Set(
-    cases.map((model) =>
-      getTypeName(model.properties.get(key).type, {
-        namespaceFilter: () => false,
-      }),
-    ),
+    cases
+      .filter((model) => model.properties.has(key))
+      .map((model) =>
+        getTypeName(model.properties.get(key).type, {
+          namespaceFilter: () => false,
+        }),
+      ),
   );
   return types.has("Expression") ? "Expression" : [...types].join(" | ");
 }

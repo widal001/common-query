@@ -23,7 +23,7 @@ def evaluate(
         result = []
         for i, item in enumerate(expression):
             value = child(item, scope, f"{location}[{i}]")
-            result.append(None if value is MISSING else value)
+            result.append(value)
         return result
     if not isinstance(expression, dict):
         return expression

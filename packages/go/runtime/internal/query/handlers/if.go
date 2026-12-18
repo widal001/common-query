@@ -6,7 +6,7 @@ import (
 	"github.com/widal001/common-query/packages/go/runtime/internal/query/value"
 )
 
-// evaluateIf evaluates only the selected branch. A missing condition produces no value.
+// evaluateIf evaluates only the selected branch. A missing condition selects the else branch.
 func evaluateIf(argument any, context Context) (any, error) {
 	scope, location := context.Scope, context.Location
 	parts, _ := argument.(map[string]any)
@@ -22,7 +22,7 @@ func evaluateIf(argument any, context Context) (any, error) {
 		return nil, err
 	}
 	if condition == value.Missing {
-		return value.Missing, nil
+		condition = false
 	}
 	matches, ok := condition.(bool)
 	if !ok {

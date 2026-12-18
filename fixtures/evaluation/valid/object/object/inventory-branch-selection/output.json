@@ -3,5 +3,6 @@
     "A",
     "B"
   ],
-  "fallback": "B"
+  "fallback": "B",
+  "blank": "B"
 }

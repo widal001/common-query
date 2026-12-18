@@ -1,0 +1,17 @@
+{
+  "query": {
+    "commonQueryVersion": "0.1.0",
+    "query": {
+      "$lookup": {
+        "value": {
+          "$get": "key"
+        },
+        "in": {}
+      }
+    }
+  },
+  "input": {
+    "key": 1
+  },
+  "error": "expects a string key"
+}

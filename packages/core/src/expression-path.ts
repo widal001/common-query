@@ -110,7 +110,7 @@ export function compilePath(
     };
   }
 
-  if (name === "Item" || name === "Slice" || name === "Position") {
+  if (name === "Item" || name === "Slice") {
     const source = visit(args[0], scope);
     if (
       source.type?.kind !== "Model" ||
@@ -144,7 +144,6 @@ export function compilePath(
         type: source.type,
       };
     }
-    throw new Error("Position requires target-list scope support.");
   }
 
   throw new Error("Unknown path template " + name);

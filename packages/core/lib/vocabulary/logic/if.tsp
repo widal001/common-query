@@ -2,7 +2,7 @@ using CommonQuery.Semantics;
 
 namespace CommonQuery.Vocabulary;
 
-/** Choose a branch based on a condition. A missing condition produces no value. */
+/** Choose a branch based on a condition. A missing condition selects the else branch. */
 @expression(#{
   category: Category.logic,
   result: ResultShape.value,

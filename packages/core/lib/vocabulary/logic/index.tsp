@@ -4,4 +4,4 @@ import "./and.tsp";
 import "./or.tsp";
 import "./not.tsp";
 import "./if.tsp";
-import "./match.tsp";
+import "./lookup.tsp";

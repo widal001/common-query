@@ -1,8 +1,8 @@
 {
   "sample": {
-    "$match": {
+    "$lookup": {
       "value": "active",
-      "case": [
+      "in": [
         "A"
       ]
     }

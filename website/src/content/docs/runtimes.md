@@ -65,3 +65,25 @@ JSON array. You can plug in your own format for that.
 ## Numeric precision
 
 Arithmetic accepts numbers and decimal strings such as `"19.95"`. Each operation returns a finite JSON number. Chained calculations can lose precision when an intermediate result is converted to binary64. Use `$round` to choose decimal places. Ties round away from zero. Division by zero and empty numeric strings are errors.
+
+### Missing values
+
+Missing values remain distinct from JSON null while a query is evaluated.
+A missing boolean operand counts as false. Sum and subtraction skip missing
+contributions, while a missing multiplication factor produces no value.
+A missing precision argument to `$round` defaults to zero. Missing array
+entries retain their positions and become null in returned JSON and in
+arguments passed to external transforms.
+
+### Decimal comparisons
+
+Use `as: "decimal"` in `$is` to compare numbers and decimal strings by exact
+numeric value. Ordinary comparisons remain type-sensitive.
+
+```json
+{ "$is": { "left": { "$get": "amount" }, "operator": "gt", "right": 0, "as": "decimal" } }
+```
+
+This experimental comparison mode requires the `typed-comparisons` feature.
+TypeSpec adds this requirement to emitted queries. Invalid present decimal
+operands report errors, and missing or null operands return false.

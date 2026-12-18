@@ -141,6 +141,6 @@ test("argument tables show evaluated types and preserve literal arguments", () =
     ),
   );
   assert.ok(page("filter").includes("`where` | `BooleanExpression` → boolean"));
-  assert.ok(page("round").includes("`places` | `int32`"));
+  assert.ok(page("round").includes("`places` | `IntegerExpression`"));
   assert.ok(page("count").includes("**Returns** a number."));
 });

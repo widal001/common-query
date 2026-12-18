@@ -1,0 +1,16 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Read item indices"
+  },
+  "query": {
+    "$each": {
+      "items": {
+        "$get": "$$INPUT"
+      },
+      "return": {
+        "$get": "$$INDEX"
+      }
+    }
+  }
+}

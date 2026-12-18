@@ -1,4 +1,4 @@
-import { isDataObject } from "../value.js";
+import { isDataObject, normalizeJson } from "../value.js";
 import type { EvaluationContext } from "./context.js";
 
 /** Evaluate a value, then call the named transform with literal options. */
@@ -20,7 +20,7 @@ export function evaluateTransform(
   if (value === undefined) return undefined;
   try {
     return transforms[argument.name](
-      value,
+      normalizeJson(value),
       (argument.params ?? {}) as Record<string, unknown>,
     );
   } catch (error) {

@@ -32,6 +32,12 @@ func evaluateIs(argument any, context Context) (any, error) {
 	if left == value.Missing || right == value.Missing {
 		return false, nil
 	}
+	if interpretation, present := parts["as"]; present {
+		if interpretation != "decimal" || op == "like" {
+			return nil, fmt.Errorf("%s: invalid comparison interpretation", context.Location)
+		}
+		return decimalComparison(left, right, op, context.Location)
+	}
 	switch op {
 	case "eq":
 		return equal(left, right), nil
@@ -116,4 +122,49 @@ func equal(left, right any) bool {
 	default:
 		return reflect.DeepEqual(left, right)
 	}
+}
+
+func decimalComparison(left, right any, op, location string) (bool, error) {
+	if left == nil || right == nil {
+		return false, nil
+	}
+	a, err := value.Decimal(left, location)
+	if err != nil {
+		return false, err
+	}
+	if op == "in" {
+		if items, ok := right.([]any); ok {
+			for _, item := range items {
+				if item == nil || item == value.Missing {
+					continue
+				}
+				b, err := value.Decimal(item, location)
+				if err != nil {
+					return false, err
+				}
+				if a.Cmp(b) == 0 {
+					return true, nil
+				}
+			}
+			return false, nil
+		}
+	}
+	b, err := value.Decimal(right, location)
+	if err != nil {
+		return false, err
+	}
+	comparison := a.Cmp(b)
+	switch op {
+	case "eq":
+		return comparison == 0, nil
+	case "lt":
+		return comparison < 0, nil
+	case "lte":
+		return comparison <= 0, nil
+	case "gt":
+		return comparison > 0, nil
+	case "gte":
+		return comparison >= 0, nil
+	}
+	return false, fmt.Errorf("%s: invalid comparison operator", location)
 }

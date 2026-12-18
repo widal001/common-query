@@ -142,7 +142,6 @@ export function compileExpression(
               [
                 "Item",
                 "Slice",
-                "Position",
                 "Each",
                 "Filter",
                 "Sort",
@@ -168,17 +167,7 @@ export function compileExpression(
     args: readonly Expression[],
     scope?: Type,
   ): CompiledExpression {
-    if (
-      [
-        "$$INPUT",
-        "$$CURRENT",
-        "Path",
-        "Get",
-        "Item",
-        "Slice",
-        "Position",
-      ].includes(name)
-    )
+    if (["$$INPUT", "$$CURRENT", "Path", "Get", "Item", "Slice"].includes(name))
       return compilePath(program, name, args, input, scope, visit);
     if (name === "Literal") {
       const value = visit(args[0]);

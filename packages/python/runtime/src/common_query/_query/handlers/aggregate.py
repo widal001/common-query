@@ -7,12 +7,15 @@ from ..decimal import as_number, decimal
 from .context import EvaluationContext
 
 
-def evaluate_count(argument: Any, context: EvaluationContext) -> int:
-    return len(_list(argument, context, "$count"))
+def evaluate_count(argument: Any, context: EvaluationContext) -> Any:
+    values = _list(argument, context, "$count")
+    return MISSING if values is MISSING else len(values)
 
 
-def evaluate_sum(argument: Any, context: EvaluationContext) -> float:
+def evaluate_sum(argument: Any, context: EvaluationContext) -> Any:
     values = _list(argument, context, "$sum")
+    if values is MISSING:
+        return MISSING
     return as_number(
         sum(
             (
@@ -28,6 +31,8 @@ def evaluate_sum(argument: Any, context: EvaluationContext) -> float:
 
 def evaluate_multiply(argument: Any, context: EvaluationContext) -> Any:
     values = _list(argument, context, "$multiply")
+    if values is MISSING or any(item is MISSING for item in values):
+        return MISSING
     if None in values:
         return None
     return as_number(
@@ -36,8 +41,10 @@ def evaluate_multiply(argument: Any, context: EvaluationContext) -> Any:
     )
 
 
-def _list(argument: Any, context: EvaluationContext, word: str) -> list[Any]:
+def _list(argument: Any, context: EvaluationContext, word: str) -> Any:
     values = context.evaluate(argument, context.scope, f"{context.location}.{word}")
+    if values is MISSING:
+        return MISSING
     if not isinstance(values, list):
         raise TypeError(f"{context.location}: {word} expects a list")
     return values

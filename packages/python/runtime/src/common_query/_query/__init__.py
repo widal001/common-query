@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from typing import Any
 
-from .blank import MISSING
+from .blank import MISSING, normalize_json
 from .evaluate import evaluate
 from .prepare import prepare_query
 from .transform import Transforms
@@ -22,5 +22,5 @@ def evaluate_query(
     expression, registered = prepare_query(query, transforms or {})
     value = evaluate(expression, input_data, "$", input_data, registered)
     return (
-        EvaluationResult(False) if value is MISSING else EvaluationResult(True, value)
+        EvaluationResult(False) if value is MISSING else EvaluationResult(True, normalize_json(value))
     )

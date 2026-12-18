@@ -25,6 +25,7 @@ var keywordHandlers = map[string]Handler{
 	"$if":        evaluateIf,
 	"$and":       evaluateAnd,
 	"$is":        evaluateIs,
+	"$lookup":    evaluateLookup,
 	"$count":     evaluateCount,
 	"$filter":    evaluateFilter,
 	"$multiply":  evaluateMultiply,

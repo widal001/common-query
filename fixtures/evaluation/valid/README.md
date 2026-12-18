@@ -142,7 +142,7 @@ All cases run in TypeScript, Python, and Go. The test hosts supply the transform
 - [Calculate a unit price](object/number/unit-price/README.md) (object → number)
   Divide one number by another. A zero divisor raises an error.
 - [Arithmetic boundaries](object/object/arithmetic-boundaries/README.md) (object → object)
-  Divide one by three and subtract an empty list. The missing adjustment causes both dependent fields to be omitted.
+  Divide one by three and subtract an empty list. The missing adjustment omits the ratio and leaves the balance unchanged.
 - [Count items in a nested array](object/number/count-nested-items/README.md) (object → number)
   Count all line item positions on an order, including an explicit null.
 - [Add values from sibling fields](object/number/sum-fields/README.md) (object → number)

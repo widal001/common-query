@@ -131,7 +131,7 @@ For Go, the general entry point is `EvaluateQuery(document, input any, options .
 
 ## Missing values and errors
 
-A lookup of an absent field produces no value. Object expressions omit properties whose expressions produce no value. Present values pass through unchanged, including JSON `null`, an empty string, and an empty array. A missing array item becomes `null` so the array keeps its positions.
+A lookup of an absent field produces no value. Object expressions omit properties whose expressions produce no value. Present values pass through unchanged, including JSON `null`, an empty string, and an empty array. A missing array item stays missing during evaluation and becomes `null` at the JSON boundary so the array keeps its positions.
 
 | Expression | Input | Result |
 |---|---|---|
@@ -160,7 +160,9 @@ Arithmetic accepts numbers and decimal strings. Empty strings are invalid. Each 
 | `$$CURRENT` | The current value. It starts as the input and becomes the current item inside `$each`, `$filter`, or `$sort`. |
 | `$$INPUT` | The original input, including from inside a nested `$each`, `$filter`, or `$sort`. |
 | `$$INDEX` | The zero-based position in the innermost collection. Missing outside a collection. |
-| `$$TARGET` | The output values in a query that supports target references. |
+| `$$TARGET` | Proposed. The output values in a query that supports target references. |
+| `$$DATA` | Reserved. Reference data provided by the caller. |
+| `$$DOCUMENT` | Reserved. Values stored with the query document. |
 
 - Scope names are special only at the start of a path. A later step such as `query.$field` reads that exact key. In constructed objects, double a leading dollar sign to emit it literally.
 - The evaluator leaves its input unchanged.
@@ -178,19 +180,18 @@ still needs a decision.
 
 ## Vocabulary
 
-The TypeScript, Python, and Go runtimes implement the expressions below except the schema-only proposals `$match` and `$position`.
+The TypeScript, Python, and Go runtimes implement the expressions below.
 
 | Word | Argument | Result |
 |---|---|---|
 | `$get` | path | The value at the path |
 | `$literal` | any JSON | That value |
-| `$position` | `{ start?, step?, format? }` | The current item's position, `start + index × step`, as `number`, `letter`, or `roman` |
 | `$is` | `{ left, operator, right }` | Use eq, lt, lte, gt, gte, in (array membership) or like (case-sensitive whole-string matching with % and _ wildcards). Use `$not` to negate a comparison. Guard missing operands with `$exists` when needed. |
 | `$exists` | expr | Whether the expression produces a value, including null or empty values |
 | `$and`, `$or` | An expression that evaluates to a list of booleans | Whether every or any entry is true, respectively |
 | `$not` | expr | Whether the entry doesn't hold |
-| `$if` | `{ condition, then, else? }` | The selected branch, or no value when the condition is missing or false with no `else` |
-| `$match` | `{ value, case, default? }` | The entry for the value, keyed as JSON writes it |
+| `$if` | `{ condition, then, else? }` | The selected branch, or no value when the condition is missing or false and there is no `else` |
+| `$lookup` | `{ value, in, else? }` | Read an exact key from a dictionary expression, or evaluate the fallback if absent |
 | `$sum` | list | The sum of the entries |
 | `$subtract` | `{ value, minus }` | Subtract one number or each number in a list from `value` |
 | `$multiply` | list | The product |
@@ -202,15 +203,20 @@ The TypeScript, Python, and Go runtimes implement the expressions below except t
 | `$sort` | `{ items, by? }` | Supply a nonempty list of `{ value, order? }` criteria. Ascending by default. Null and missing tie for last in either direction. Equal keys retain input order. |
 | `$transform` | `{ name, value, params? }` | The value, changed by a transform the program registered |
 
-The proposed `$position` would only be available in the mapping expression of an enclosing
-`$each`. The index is zero-based and belongs to the list that `$each`
-iterates. For example, if `$each` takes the result of `$filter`, the first
-remaining item has index zero. For ordinary indexing use `$$INDEX` in a mapping, filter predicate or sort key. See the
-[lettered activity rows fixture](fixtures/evaluation/proposed/letter-activity-rows/README.md).
+Use `$$INDEX` for collection positions. Arithmetic or a transform can derive other numbering formats.
+
+`$lookup` evaluates `value` and `in` in the enclosing scope.
+The `in` expression produces a dictionary, which can come from a literal,
+constructed object, or dynamic reference. Look up a single exact string key, so a
+code like `"A.1"` stays intact. A missing key produces no value unless an
+`else` expression is provided. An explicitly null entry is present and is
+returned unchanged. Use `else` for expression fallbacks consistently with
+`$if`. Future shared data and document constants can supply the dictionary
+through their ordinary references.
 
 To count only matching items, pass a `$filter` expression to `$count`.
 
-`$each`, `$filter`, and `$sort` preserve an empty input array as an empty result, and a missing source produces no value. A filter predicate must return a boolean. `$and` of an empty array is true, and `$or` of an empty array is false.
+`$each`, `$filter`, and `$sort` preserve an empty input array as an empty result, and a missing source produces no value. A filter predicate must return a boolean or missing. `$and` of an empty array is true, and `$or` of an empty array is false.
 
 The draft `$sort` supports one key per item. Keys must be all numbers or all strings. Numbers sort numerically and strings sort by Unicode code point. Missing keys, null keys, and mixed key types produce an error. An empty list returns an empty list. A global sort may need the full collection before it can return a result.
 
@@ -229,6 +235,97 @@ explicitly when they want to record a query revision. The emitted
 `commonQueryVersion` independently identifies the grammar the runtime should use.
 
 ## Open design work
+
+### Value interpretation and conversion
+
+An experimental optional `as` argument on `$is` specifies how
+both operands are interpreted. The first supported interpretation is `decimal`,
+which requires the `typed-comparisons` capability. The TypeSpec emitter adds
+this requirement automatically. Explore the same argument on each `$sort`
+criterion. Preserve type-sensitive equality and membership by default, so
+numeric-looking identifiers retain their meaning.
+
+```json
+{ "$is": { "left": { "$get": "amount" }, "operator": "gt", "right": 0, "as": "decimal" } }
+```
+
+Decimal interpretation compares exact numeric values using the existing
+decimal parsing rules. Date and datetime interpretation are anticipated, with
+calendar dates and instants treated separately. The first implementation
+supports equality, array membership and ordering.
+Date interpretations and typed sorting remain open.
+
+A future `$cast` expression could explicitly convert an output value using
+`{ value, type }`. Standard transforms are another option for conversions that
+change the serialized output. Defer choosing a conversion interface until there
+are concrete use cases beyond comparison and ordering.
+
+### Feature maturity
+
+Introduce structured maturity metadata in the core library so the schema,
+expression catalog and individual reference pages can communicate feature status
+from the same source. Use the following enum values:
+
+| Status | Meaning |
+|---|---|
+| `reserved` | A keyword set aside for future use, such as `$$PARENT`. |
+| `proposed` | Draft syntax and semantics available for review, such as `$pipe` and `$merge`. |
+| `experimental` | An implemented feature subject to change. |
+| `stable` | A supported feature with compatibility guarantees. |
+| `deprecated` | A supported feature intended for eventual removal. |
+
+Record runtime availability separately from maturity. Apply maturity to
+extensions to existing expressions, such as `as`, as well as whole expressions.
+The website should display their status and offer playground examples only where
+the selected runtime supports the feature. Required feature declarations remain
+the mechanism for checking runtime compatibility.
+
+### Missing boolean operands
+
+Agreed behavior for the next runtime revision: a missing value in a boolean
+context is false. This applies to individual operands of `$and` and `$or`, the
+operand of `$not`, the condition of `$if`, and the predicate of `$filter`.
+Consequently, `$not` of missing is true, a missing condition selects `else`
+(or produces no value when there is no `else`), and a missing predicate excludes
+the item. Explicit null and other present non-boolean values remain errors.
+Empty arrays retain their identities: `$and: []` is true and `$or: []` is false.
+A missing list as a whole produces no value.
+
+### Missing values in intermediate results
+
+Preserve missing entries and their positions in intermediate lists, including
+arrays of expressions and results of `$each`. Consuming handlers interpret missing
+entries according to their own semantics. Normalize missing list entries to null
+recursively at the public result boundary and when passing JSON values to external
+transforms. Missing object properties remain omitted. A missing transform input
+as a whole continues to propagate without invoking the transform.
+
+This direction is provisional until shared fixtures demonstrate consistent
+behavior across runtimes, readable implementations, and acceptable performance.
+If the additional distinction proves impractical, reconsider normalizing missing
+entries to null during list construction before stabilizing the behavior.
+
+### Missing arithmetic operands
+
+Skip missing additive contributions in `$sum` and missing deductions in
+`$subtract`. A missing starting value or multiplicative factor produces no value,
+as does a missing dividend, divisor, or value to round. A missing `places`
+argument to `$round` defaults to zero, just like an omitted argument. A missing
+list as a whole produces no value for list-only handlers. Since `minus` accepts
+a scalar or a list, an absent `minus` expression is treated as an absent
+deduction. Explicit null retains its existing arithmetic semantics. When both null and missing are present and an operation propagates
+missing, missing takes precedence regardless of operand order.
+
+### Invalid typed comparisons
+
+For the experimental `as` argument, TypeSpec diagnoses operands known to be
+incompatible with the selected interpretation at compile time. The runtime
+reports an error for a present non-null operand that cannot be interpreted as
+a decimal. Revisit this behavior before stabilization if practical usage
+suggests a better way to prevent silent incorrect comparisons. Missing operands
+continue to make comparisons false, independently of the selected type.
+
+### Other proposals
 
 - Input field paths match parsed keys exactly. Serialized query fields such as `commonQueryVersion` use the same spelling across languages. As a future consideration, callers may want an explicit step for converting key styles such as camelCase and snake_case at the data boundary. Any such conversion needs a rule for collisions, for example when both `userId` and `user_id` occur.
 - Object exclusion (`$exclude`) is deferred.

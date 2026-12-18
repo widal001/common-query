@@ -87,4 +87,4 @@ model Divide<Value, By> {}
  *
  * Input `2.26` gives you `2.3`.
  */
-model Round<Value, Places extends valueof int32 = 0> {}
+model Round<Value, Places = 0> {}

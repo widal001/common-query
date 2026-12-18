@@ -107,3 +107,11 @@ function ratioAsNumber(n: bigint, d: bigint, location: string) {
     );
   return result;
 }
+
+/** Compare two exact decimals without converting to binary64. */
+export function compareDecimal(a: Decimal, b: Decimal): number {
+  const scale = Math.max(a.scale, b.scale);
+  const left = a.digits * power(scale - a.scale);
+  const right = b.digits * power(scale - b.scale);
+  return left < right ? -1 : left > right ? 1 : 0;
+}

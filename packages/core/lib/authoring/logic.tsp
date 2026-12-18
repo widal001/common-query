@@ -2,7 +2,7 @@ namespace CommonQuery.Expr;
 
 /**
  * Compare two values using a CommonQuery comparison operator. The result
- * is Boolean.
+ * is Boolean. Pass As.decimal to interpret numeric strings as exact decimals.
  *
  * @example Use this expression in `@value`
  * ```typespec
@@ -20,7 +20,8 @@ namespace CommonQuery.Expr;
 model Is<
   Left,
   Operator extends Op | valueof CommonQuery.Vocabulary.Comparison,
-  Right
+  Right,
+  Interpretation extends As | valueof "decimal" = never
 > {}
 
 /**
@@ -116,22 +117,25 @@ model Not<Value> {}
 model If<Condition, Then, Else = never> {}
 
 /**
- * Look up Value in Case, using its JSON spelling as the key, and use
- * Default when there is no match. The emitter supports this expression.
- * The bundled runtimes do not evaluate it yet.
+ * Look up Value in In, an expression that produces a dictionary.
+ * Use Else when no entry is found, or omit it for a missing result.
  *
  * @example Use this expression in `@value`
  * ```typespec
- * alias Label = Match<$$INPUT<numeric>, #{ `1`: "ready" }, "waiting">;
+ * model Input { status: string; labels: Record<string>; }
+ * alias Label = Lookup<Input.status, Input.labels, "Unknown">;
  * ```
  *
  * Emitted expression
  * ```json
- * {"$match":{"value":{"$get":"$$INPUT"},"case":{"1":"ready"},"default":"waiting"}}
+ * {"$lookup":{"value":{"$get":"status"},"in":{"$get":"labels"},"else":"Unknown"}}
  * ```
  *
- * Under the grammar, input `1` gives you `"ready"`.
+ * Input `{"status":"A","labels":{"A":"Approved"}}` gives you `"Approved"`.
  */
-model Match<Value, Case extends valueof Record<unknown>, Default = never> {}
+model Lookup<Value, In, Else = never> {}
 
 enum Op { eq, lt, lte, gt, gte, in, like }
+
+/** Explicit interpretation of comparison operands. */
+enum As { decimal }

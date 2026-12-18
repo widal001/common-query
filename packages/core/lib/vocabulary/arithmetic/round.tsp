@@ -21,10 +21,10 @@ model RoundArguments {
   })
   value: NumericExpression;
 
-  /** Number of decimal places. Defaults to zero. */
+  /** Number of decimal places. Defaults to zero when omitted or missing. */
   @evaluation(#{
     scope: EvaluationScope.enclosing,
-    strategy: EvaluationStrategy.literal,
+    strategy: EvaluationStrategy.once,
   })
-  places?: int32;
+  places?: IntegerExpression;
 }

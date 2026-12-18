@@ -2,7 +2,7 @@ using CommonQuery.Semantics;
 
 namespace CommonQuery.Vocabulary;
 
-/** Check whether any entry in a list is true. An empty list returns false. */
+/** Check whether any entry in a list is true. Missing entries count as false. An empty list returns false. */
 @expression(#{
   category: Category.logic,
   result: ResultShape.boolean,

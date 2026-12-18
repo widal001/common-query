@@ -35,16 +35,18 @@ func evaluateSubtract(argument any, context Context) (any, error) {
 	if start == value.Missing {
 		return start, nil
 	}
+	present := make([]any, 0, len(amounts))
 	for _, item := range amounts {
 		if item == value.Missing {
-			return item, nil
+			continue
 		}
 		null = null || item == nil
+		present = append(present, item)
 	}
 	if null {
 		return nil, nil
 	}
-	return value.Subtract(start, amounts, path)
+	return value.Subtract(start, present, path)
 }
 
 func operands(argument any, left, right, path string, context Context) (any, any, error) {
@@ -57,16 +59,6 @@ func operands(argument any, left, right, path string, context Context) (any, any
 	first, err := context.Evaluate(a, context.Scope, path+"."+left)
 	if err != nil {
 		return nil, nil, err
-	}
-	if list, ok := b.([]any); ok && right == "minus" {
-		amounts := make([]any, len(list))
-		for i, expr := range list {
-			amounts[i], err = context.Evaluate(expr, context.Scope, fmt.Sprintf("%s.minus[%d]", path, i))
-			if err != nil {
-				return nil, nil, err
-			}
-		}
-		return first, amounts, nil
 	}
 	second, err := context.Evaluate(b, context.Scope, path+"."+right)
 	return first, second, err

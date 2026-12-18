@@ -62,7 +62,7 @@ func (e evaluator) evaluateList(items []any, scope any, location string) ([]any,
 		if err != nil {
 			return nil, err
 		}
-		result[index] = value.ArrayItem(itemResult)
+		result[index] = itemResult
 	}
 	return result, nil
 }

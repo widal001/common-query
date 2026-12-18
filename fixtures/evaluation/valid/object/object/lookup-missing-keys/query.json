@@ -1,0 +1,113 @@
+{
+  "commonQueryVersion": "0.1.0",
+  "metadata": {
+    "title": "Lookup exact keys and fallbacks"
+  },
+  "query": {
+    "exact": {
+      "$lookup": {
+        "value": "A.1",
+        "in": {
+          "$get": "labels"
+        }
+      }
+    },
+    "null": {
+      "$lookup": {
+        "value": "empty",
+        "in": {
+          "$get": "labels"
+        },
+        "else": {
+          "$get": "fallback"
+        }
+      }
+    },
+    "false": {
+      "$lookup": {
+        "value": "false",
+        "in": {
+          "$get": "labels"
+        },
+        "else": {
+          "$get": "fallback"
+        }
+      }
+    },
+    "own": {
+      "$lookup": {
+        "value": "__proto__",
+        "in": {
+          "$get": "labels"
+        }
+      }
+    },
+    "missing": {
+      "$lookup": {
+        "value": "toString",
+        "in": {
+          "$get": "labels"
+        }
+      }
+    },
+    "fallback": {
+      "$lookup": {
+        "value": "B",
+        "in": {
+          "$get": "labels"
+        },
+        "else": {
+          "$get": "fallback"
+        }
+      }
+    },
+    "missingTable": {
+      "$lookup": {
+        "value": "A",
+        "in": {
+          "$get": "missingTable"
+        },
+        "else": {
+          "$get": "fallback"
+        }
+      }
+    },
+    "missingKey": {
+      "$lookup": {
+        "value": {
+          "$get": "missingKey"
+        },
+        "in": {
+          "$get": "labels"
+        },
+        "else": {
+          "$get": "fallback"
+        }
+      }
+    },
+    "literal": {
+      "$lookup": {
+        "value": "code",
+        "in": {
+          "$literal": {
+            "code": "Literal"
+          }
+        }
+      }
+    },
+    "lazy": {
+      "$lookup": {
+        "value": "A.1",
+        "in": {
+          "$get": "labels"
+        },
+        "else": {
+          "$divide": {
+            "value": 1,
+            "by": 0
+          }
+        }
+      }
+    }
+  }
+}

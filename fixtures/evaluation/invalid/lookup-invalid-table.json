@@ -1,0 +1,17 @@
+{
+  "query": {
+    "commonQueryVersion": "0.1.0",
+    "query": {
+      "$lookup": {
+        "value": "A",
+        "in": {
+          "$get": "table"
+        }
+      }
+    }
+  },
+  "input": {
+    "table": []
+  },
+  "error": "expects a dictionary"
+}

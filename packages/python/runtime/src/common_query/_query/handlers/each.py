@@ -22,5 +22,5 @@ def evaluate_each(argument: Any, context: EvaluationContext) -> Any:
     results = []
     for i, item in enumerate(items):
         value = context.evaluate(argument["return"], item, f"{location}[{i}]", i)
-        results.append(None if value is MISSING else value)
+        results.append(value)
     return results

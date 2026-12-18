@@ -17,8 +17,7 @@ export function evaluateEach(
   if (!Object.hasOwn(argument, "return")) return items;
 
   // Retain the position of missing results in the output list.
-  return items.map(
-    (item, index) =>
-      evaluate(argument.return, item, `${location}[${index}]`, index) ?? null,
+  return items.map((item, index) =>
+    evaluate(argument.return, item, `${location}[${index}]`, index),
   );
 }

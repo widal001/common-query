@@ -27,6 +27,9 @@ func evaluateRound(argument any, context Context) (any, error) {
 		if err != nil {
 			return nil, err
 		}
+		if digits == value.Missing {
+			digits = float64(0)
+		}
 		places, ok = value.Number(digits)
 		if !ok || math.Trunc(places) != places || math.Abs(places) > 308 {
 			return nil, fmt.Errorf("%s: invalid decimal places", context.Location)

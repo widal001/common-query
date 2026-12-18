@@ -1,6 +1,6 @@
 from typing import Any
 
-from ..blank import MISSING
+from ..blank import MISSING, normalize_json
 from .context import EvaluationContext
 
 
@@ -20,6 +20,6 @@ def evaluate_transform(argument: Any, context: EvaluationContext) -> Any:
     if value is MISSING:
         return MISSING
     try:
-        return context.transforms[name](value, params)
+        return context.transforms[name](normalize_json(value), params)
     except (TypeError, ValueError, KeyError) as error:
         raise ValueError(f"{location}: transform {name} failed: {error}") from error

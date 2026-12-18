@@ -7,12 +7,17 @@ export function demo(
   input: unknown,
   query: unknown,
   expected: unknown,
+  features?: string[],
 ) {
   const example: Example = {
     id,
     title,
     input,
-    query: { commonQueryVersion: "0.1.0", query },
+    query: {
+      commonQueryVersion: "0.1.0",
+      query,
+      ...(features && { requires: { features } }),
+    },
     hint: "Edit the input or query to see how the result changes.",
   };
   return { ...example, expected };

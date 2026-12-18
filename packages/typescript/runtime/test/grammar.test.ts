@@ -54,7 +54,7 @@ test("scalar and computed deductions preserve null and missing", () => {
       },
       { fees: ["1.1", 2] },
     ),
-  ).toEqual({ present: true, value: { a: 10, b: 7, c: null } });
+  ).toEqual({ present: true, value: { a: 10, b: 7, c: null, d: 10.1 } });
   expect(() => run(minus(""))).toThrow();
 });
 test("boolean lists are eager and if branches are lazy", () => {

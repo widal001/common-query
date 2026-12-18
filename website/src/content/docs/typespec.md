@@ -51,6 +51,8 @@ Notice where `@value(Row.sku)` ends up. It becomes `{"$get": "sku"}`
 under `code`. Pass the whole query and `{"sku": "A123"}` to a runtime
 and you'll get back `{"code": "A123"}`. [Run this query](/runtimes/#run-an-emitted-query)
 
+See [paths and scopes](/paths/) for the scope accessors used in emitted queries.
+
 ## Decorators
 
 | Decorator | Where it goes | What it declares |

@@ -21,6 +21,8 @@ union IsArguments {
   ComparisonCase<"like", StringExpression>,
   ComparisonCase<Ordering, NumberExpression>,
   ComparisonCase<Ordering, StringExpression>,
+  DecimalComparisonCase<"eq" | Ordering, NumericExpression>,
+  DecimalComparisonCase<"in", NumericListExpression>,
 }
 
 model ComparisonCase<Operator, Left, Right = Left> {
@@ -46,4 +48,32 @@ model ComparisonCase<Operator, Left, Right = Left> {
     strategy: EvaluationStrategy.once,
   })
   right: Right;
+}
+
+model DecimalComparisonCase<Operator, Right> {
+  /** Compare a number or decimal string. */
+  @evaluation(#{
+    expected: OperandShape.operatorDependent,
+    scope: EvaluationScope.enclosing,
+    strategy: EvaluationStrategy.once,
+  })
+  left: NumericExpression;
+  @evaluation(#{
+    scope: EvaluationScope.enclosing,
+    strategy: EvaluationStrategy.literal,
+  })
+  operator: Operator;
+  @evaluation(#{
+    expected: OperandShape.operatorDependent,
+    scope: EvaluationScope.enclosing,
+    strategy: EvaluationStrategy.once,
+  })
+  right: Right;
+  /** Experimental. Interpret the operands as exact decimal values. Requires typed-comparisons. */
+  @evaluation(#{
+    scope: EvaluationScope.enclosing,
+    strategy: EvaluationStrategy.literal,
+  })
+  @maturity(FeatureStatus.experimental)
+  as: "decimal";
 }

@@ -35,7 +35,7 @@ func prepareQuery(document any, transforms map[string]Transform) (any, map[strin
 		}
 		for _, feature := range features {
 			switch feature {
-			case "filter", "sort", "computed-boolean-lists":
+			case "filter", "sort", "computed-boolean-lists", "typed-comparisons":
 			default:
 				return nil, nil, fmt.Errorf("unsupported required feature: %v", feature)
 			}

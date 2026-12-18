@@ -32,6 +32,7 @@ import {
   type QueryTarget,
 } from "./mapping.js";
 import { type Expression } from "./expression.js";
+import { expressionFeatures } from "./features.js";
 
 export const $lib = createTypeSpecLibrary({
   name: "@common-query/core",
@@ -201,6 +202,14 @@ function compileQueries(program: Program): Documents {
         namespace = namespace.namespace;
       }
       let requires = entry.requires;
+      const features = expressionFeatures(query);
+      if (features.length) {
+        const declared = (requires?.features ?? []) as string[];
+        requires = {
+          ...requires,
+          features: [...new Set([...declared, ...features])],
+        };
+      }
       if (registry) {
         if (requires?.transforms)
           throw new Error(

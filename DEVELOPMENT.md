@@ -40,7 +40,7 @@ All three runtimes execute the shared saved-query cases through their public eva
 - [x] General decoded JSON evaluation, separate presence information, and one public evaluation entry point per runtime.
 - [x] `$$INPUT`, `$$CURRENT`, `$$INDEX`, indexed paths and quoted keys, and shared nested-scope coverage.
 - [x] Filter, stable sort, computed Boolean lists, array-length count, comparisons, presence-based `$exists`, arithmetic used by the fixtures, and named transform dispatch.
-- [ ] Extend runtime coverage to vocabulary words without evaluation cases yet, including `$position` and `$match`. Add shared fixtures as their semantics solidify.
+- [ ] Extend runtime coverage to proposed vocabulary as its semantics solidify.
 - [x] Check version compatibility, required capabilities, and declared transform contracts at the public evaluation boundary. Shared invalid fixtures exercise these checks across runtimes.
 
 ## Website
@@ -52,6 +52,13 @@ TypeScript runtime before generating the expression pages. Edit the
 server after changing those inputs to regenerate the pages. The generated
 `website/src/content/docs/expressions/` and `website/public/reference/`
 directories are ignored by Git.
+
+### Website follow-up
+
+- [ ] Move per-expression page rendering from `website/scripts/render-expression.mjs`
+  into typed Astro components or TypeScript modules under `website/src/components/`.
+  Keep expression pages available during `astro dev` hot reloads, with editor
+  syntax highlighting and IntelliSense for the page layout.
 
 ### Website deployment
 

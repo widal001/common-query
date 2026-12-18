@@ -437,3 +437,57 @@ test("checks registered transform call types", async (t) => {
     ],
   );
 });
+
+test("decimal comparisons diagnose known incompatible operands", async (t) => {
+  const { program } = await compileDocument(
+    t,
+    `
+    using CommonQuery.Expr;
+    model Input { flag: boolean; }
+    @query(Versions.v0_1_0)
+    @input(Input)
+    @value(Is<Input.flag, Op.gt, 0, As.decimal>)
+    scalar InvalidType extends boolean;
+
+    @query(Versions.v0_1_0)
+    @input(Input)
+    @value(Is<"invalid", Op.eq, 0, As.decimal>)
+    scalar InvalidLiteral extends boolean;
+    `,
+  );
+  assert.deepEqual(
+    program.diagnostics.map((d) => d.message),
+    [
+      "Decimal comparisons need numeric or string operands.",
+      "Decimal comparison requires a valid decimal string.",
+    ],
+  );
+});
+
+test("lookup authoring accepts a dynamic table and else expression", async (t) => {
+  const { program, output } = await compileDocument(
+    t,
+    `
+    using CommonQuery.Expr;
+    model Input { code: string; labels: Record<string>; fallback: string; }
+    @query(Versions.v0_1_0)
+    @input(Input)
+    @value(Lookup<Input.code, Input.labels, Input.fallback>)
+    scalar Label extends string;
+    `,
+  );
+  assert.deepEqual(
+    program.diagnostics.map((d) => d.message),
+    [],
+  );
+  const document = JSON.parse(
+    await readFile(join(output, "Label.query.json"), "utf8"),
+  );
+  assert.deepEqual(document.query, {
+    $lookup: {
+      value: { $get: "code" },
+      in: { $get: "labels" },
+      else: { $get: "fallback" },
+    },
+  });
+});

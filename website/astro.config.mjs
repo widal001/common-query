@@ -29,6 +29,7 @@ export default defineConfig({
           label: "Expressions",
           items: [
             { label: "Browse expressions", slug: "expressions" },
+            { label: "Proposed vocabulary", slug: "proposals" },
             ...groups.map(({ title, entries }) => ({
               label: title,
               items: entries.map(({ name, href }) => ({
@@ -41,6 +42,7 @@ export default defineConfig({
         {
           label: "Reference",
           items: [
+            { label: "Paths and scopes", slug: "paths" },
             { label: "TypeSpec", slug: "typespec" },
             { label: "TypeSpec examples", slug: "typespec-examples" },
             { label: "Runtimes", slug: "runtimes" },

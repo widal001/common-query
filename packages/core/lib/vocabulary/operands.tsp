@@ -4,7 +4,7 @@ namespace CommonQuery.Vocabulary;
 union DynamicExpression {
   Get,
   If,
-  Match,
+  Lookup,
   Transform,
 }
 
@@ -22,24 +22,32 @@ union BooleanExpression {
   DynamicExpression,
 }
 
-/** Comparisons distinguish JSON numbers from numeric strings. */
-union NumberExpression {
-  numeric,
-  LiteralOf<numeric>,
+/** Comparisons distinguish JSON numbers from numeric strings by default. */
+union ComputedNumber {
   Count,
   Sum,
   Subtract,
   Multiply,
   Divide,
   Round,
-  Position,
   DynamicExpression,
+}
+
+union NumberExpression {
+  numeric,
+  LiteralOf<numeric>,
+  ComputedNumber,
+}
+
+union IntegerExpression {
+  int32,
+  LiteralOf<int32>,
+  ComputedNumber,
 }
 
 union StringExpression {
   string,
   LiteralOf<string>,
-  Position,
   DynamicExpression,
 }
 
@@ -58,6 +66,13 @@ union ComputedList {
   Each,
   Filter,
   Sort,
+  DynamicExpression,
+}
+
+/** An expression that produces a JSON object. */
+union ObjectExpression {
+  Structure,
+  LiteralOf<Record<unknown>>,
   DynamicExpression,
 }
 

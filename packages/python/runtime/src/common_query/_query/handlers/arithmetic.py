@@ -20,8 +20,9 @@ def evaluate_subtract(argument: Any, context: EvaluationContext) -> Any:
     start, amounts = _operands(argument, "value", "minus", path, context)
     if not isinstance(amounts, list):
         amounts = [amounts]
-    if start is MISSING or MISSING in amounts:
+    if start is MISSING:
         return MISSING
+    amounts = [amount for amount in amounts if amount is not MISSING]
     if start is None or None in amounts:
         return None
     return subtract(decimal(start, path), [decimal(v, path) for v in amounts], path)
@@ -34,10 +35,5 @@ def _operands(
         raise ValueError(f"{path}: invalid operands")
     return (
         context.evaluate(argument[left], context.scope, f"{path}.{left}"),
-        [
-            context.evaluate(v, context.scope, f"{path}.minus[{i}]")
-            for i, v in enumerate(argument[right])
-        ]
-        if right == "minus" and isinstance(argument[right], list)
-        else context.evaluate(argument[right], context.scope, f"{path}.{right}"),
+        context.evaluate(argument[right], context.scope, f"{path}.{right}"),
     )

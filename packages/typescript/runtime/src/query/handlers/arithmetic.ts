@@ -16,8 +16,10 @@ export function evaluateSubtract(
 ) {
   const path = context.location + ".$subtract";
   const [start, items] = operands(argument, "value", "minus", path, context);
-  const amounts = Array.isArray(items) ? items : [items];
-  if (start === undefined || amounts.includes(undefined)) return undefined;
+  const amounts = (Array.isArray(items) ? items : [items]).filter(
+    (item) => item !== undefined,
+  );
+  if (start === undefined) return undefined;
   if (start === null || amounts.includes(null)) return null;
   return subtract(
     decimal(start, path),
@@ -40,10 +42,6 @@ function operands(
   )
     throw new Error(path + ": invalid operands");
   return [left, right].map((key) =>
-    key === "minus" && Array.isArray(argument[key])
-      ? argument[key].map((item, i) =>
-          evaluate(item, scope, path + ".minus[" + i + "]"),
-        )
-      : evaluate(argument[key], scope, path + "." + key),
+    evaluate(argument[key], scope, path + "." + key),
   );
 }

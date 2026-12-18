@@ -18,5 +18,5 @@ func Evaluate(document, input any, transforms map[string]Transform) (any, bool, 
 	if err != nil || result == value.Missing {
 		return nil, false, err
 	}
-	return result, true, nil
+	return value.NormalizeJSON(result), true, nil
 }

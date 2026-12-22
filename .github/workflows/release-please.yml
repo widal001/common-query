@@ -16,7 +16,7 @@ jobs:
     if: vars.PACKAGE_RELEASE_ENABLED == 'true'
     runs-on: ubuntu-latest
     steps:
-      - uses: googleapis/release-please-action@v5.0.0
+      - uses: googleapis/release-please-action@v5.0.4
         id: release
         with:
           token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
